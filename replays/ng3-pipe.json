@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 1030,
+  "inputs": [
+    { "from": 120, "to": 120, "buttons": ["Start"] },
+    { "from": 380, "to": 380, "buttons": ["Start"] },
+    { "from": 520, "to": 1030, "buttons": ["Right"] },
+    { "from": 746, "to": 774, "buttons": ["A"] },
+    { "from": 931, "to": 972, "buttons": ["A"] },
+    { "from": 765, "to": 765, "buttons": ["B"] },
+    { "from": 803, "to": 803, "buttons": ["B"] },
+    { "from": 855, "to": 855, "buttons": ["B"] },
+    { "from": 912, "to": 912, "buttons": ["B"] },
+    { "from": 969, "to": 969, "buttons": ["B"] },
+    { "from": 1025, "to": 1025, "buttons": ["B"] }
+  ],
+  "checkpoints": [
+    { "frame": 780, "action": "hang" },
+    { "frame": 809, "action": "slash" },
+    { "frame": 813, "event": "pickup", "score": 1000 }
+  ]
+}

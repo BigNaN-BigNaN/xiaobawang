@@ -1,0 +1,32 @@
+{
+  "name": "fc-stage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run src",
+    "replay": "tsx scripts/replay-cli.ts",
+    "smoke": "tsx scripts/replay-cli.ts --smoke",
+    "build:assets": "tsx scripts/build-assets.ts"
+  },
+  "dependencies": {
+    "@nesjs/core": "2.7.0",
+    "ajv": "^8.17.1",
+    "fflate": "^0.8.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.2.1",
+    "@types/node": "^24",
+    "@types/pngjs": "^6",
+    "@types/three": "0.180.0",
+    "pngjs": "^7",
+    "prettier": "^3",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,40 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local ROMs & scratch assets (never commit copyrighted ROMs or large binaries)
+temp/
+roms-local/
+
+# Test & automation artifacts
+coverage/
+playwright-report/
+test-results/
+
+# NaN-Studio runtime & ephemeral workspace data
+.nan-studio/runtime/
+.ns/ux-shots/
+.ns/ux-browser/
+.ns/synced-assets/
+.ns/attachments/
+
+# Environment & OS files
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+
+*.nes
+*.NES
+*.zip
+*.state
+
+.verify/
+.ns/
+
+!public/roms/thwaite.nes
+!public/roms/driar.nes
+!public/roms/240pee.nes
+!public/roms/annalog.nes

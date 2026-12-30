@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>小霸王 · FC/NES 2.5D PBR 重制工坊</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <strong><i>///</i> 小霸王</strong
+        ><small>FC / NES　·　2.5D PBR 重制工坊</small><span class="fill"></span
+        ><button id="local" class="primary">忍者龙剑传 3</button
+        ><select id="library">
+          <option value="">内置卡带</option></select
+        ><button id="open">＋ 打开卡带</button
+        ><input hidden id="rom" type="file" accept=".nes,.zip" />
+      </header>
+      <nav>
+        <b id="title">拖入 NES / ZIP 开始</b><span class="fill"></span>
+        <div id="layouts">
+          <button class="on">并排</button><button>上下</button
+          ><button>仅原版</button><button>仅 3D</button>
+        </div>
+        <button id="mute">声音</button
+        ><input aria-label="音量" id="volume" type="range" value="35" />
+      </nav>
+      <section id="screens" data-view="0">
+        <article>
+          <label><i>01</i> 原版 <small>PPU　256 × 240</small></label
+          ><canvas id="nes" width="256" height="240"></canvas>
+        </article>
+        <article>
+          <label><i>02</i> 高清重制 <small id="mode">WEBGL 2</small></label>
+          <div id="stage"><canvas id="gl"></canvas></div>
+        </article>
+      </section>
+      <section class="row" id="lens">
+        <span>镜头</span>偏航<input
+          id="yaw"
+          type="range"
+          min="-30"
+          max="30"
+          value="0"
+        />俯仰<input
+          id="pitch"
+          type="range"
+          min="-25"
+          max="25"
+          value="0"
+        />缩放<input
+          id="zoom"
+          type="range"
+          min="70"
+          max="600"
+          value="100"
+        /><button id="action">默认动作视角</button
+        ><button id="close">角色近景特写</button
+        ><button id="resetCam">一键复位</button
+        ><button id="voxel">CHR 体素</button>
+      </section>
+      <div id="warn" role="alert"></div>
+      <section id="deck">
+        <div id="pad">
+          <div class="cross">
+            <button data-bit="4">▲</button><button data-bit="6">◀</button
+            ><button data-bit="7">▶</button><button data-bit="5">▼</button>
+          </div>
+          <div class="center">
+            <em>FAMILY COMPUTER</em>
+            <div>
+              <button data-bit="2">SELECT</button
+              ><button data-bit="3">START</button>
+            </div>
+          </div>
+          <button data-bit="1">B</button><button data-bit="0">A</button>
+          <footer>
+            方向键 / WASD　 Shift · Enter　 Z / K 攻击　 X / J 跳跃
+          </footer>
+        </div>
+        <div id="transport">
+          <div class="row">
+            <button class="primary" id="play">播放</button
+            ><button id="step">+1 帧</button><button id="restart">重播</button
+            ><select id="speed">
+              <option>0.5x</option>
+              <option selected>1x</option>
+              <option>2x</option>
+              <option>4x</option></select
+            ><input type="range" id="seek" min="0" value="0" disabled /><output
+              id="count"
+              >0 帧</output
+            >
+          </div>
+          <div class="row">
+            <button id="demo" class="on">示范回放</button
+            ><button id="watch">▶ 导入脚本看他玩</button
+            ><input hidden type="file" id="json" accept=".json" /><button
+              id="rec"
+            >
+              ● 开始录制</button
+            ><button id="save">存盘</button><button id="load">读盘</button
+            ><button id="reset">复位</button>
+          </div>
+          <output id="status">等待载入</output>
+        </div>
+      </section>
+      <details id="debug">
+        <summary>实时观察　 /　 PPU　·　CHR BANK　·　OAM　·　RAM</summary>
+        <pre id="ppu"></pre>
+        <section id="inspect">
+          <div>
+            <b id="banks"></b
+            ><canvas width="256" height="128" id="chr"></canvas>
+            <div id="palette"></div>
+          </div>
+          <pre id="ram"></pre>
+          <pre id="oam"></pre>
+        </section>
+      </details>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

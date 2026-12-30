@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 1100,
+  "inputs": [
+    { "from": 120, "to": 120, "buttons": ["Start"] },
+    { "from": 380, "to": 380, "buttons": ["Start"] },
+    { "from": 520, "to": 1100, "buttons": ["Right"] },
+    { "from": 781, "to": 781, "buttons": ["B"] },
+    { "from": 1020, "to": 1099, "buttons": ["A"] }
+  ],
+  "checkpoints": [
+    { "frame": 856, "event": "hurt" },
+    { "frame": 1055, "action": "climb" }
+  ]
+}

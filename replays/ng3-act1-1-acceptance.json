@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 1410,
+  "inputs": [
+    {
+      "from": 150,
+      "to": 150,
+      "buttons": ["Start"]
+    },
+    {
+      "from": 410,
+      "to": 410,
+      "buttons": ["Start"]
+    },
+    {
+      "from": 715,
+      "to": 735,
+      "buttons": ["Down"]
+    },
+    {
+      "from": 738,
+      "to": 755,
+      "buttons": ["Left"]
+    },
+    {
+      "from": 758,
+      "to": 760,
+      "buttons": ["B"]
+    },
+    {
+      "from": 775,
+      "to": 1272,
+      "buttons": ["Right"]
+    },
+    {
+      "from": 928,
+      "to": 929,
+      "buttons": ["B"]
+    },
+    {
+      "from": 945,
+      "to": 975,
+      "buttons": ["A"]
+    },
+    {
+      "from": 964,
+      "to": 965,
+      "buttons": ["B"]
+    },
+    {
+      "from": 1105,
+      "to": 1270,
+      "buttons": ["Up"]
+    },
+    {
+      "from": 1125,
+      "to": 1143,
+      "buttons": ["A"]
+    },
+    {
+      "from": 1215,
+      "to": 1240,
+      "buttons": ["A"]
+    },
+    {
+      "from": 1300,
+      "to": 1410,
+      "buttons": ["Right"]
+    },
+    {
+      "from": 1317,
+      "to": 1318,
+      "buttons": ["B"]
+    },
+    {
+      "from": 1345,
+      "to": 1372,
+      "buttons": ["A"]
+    }
+  ],
+  "checkpoints": [
+    {
+      "frame": 1,
+      "phase": "boot"
+    },
+    {
+      "frame": 100,
+      "phase": "story"
+    },
+    {
+      "frame": 200,
+      "phase": "title"
+    },
+    {
+      "frame": 500,
+      "phase": "act-card"
+    },
+    {
+      "frame": 680,
+      "phase": "playing",
+      "action": "fall",
+      "hp": 16
+    },
+    {
+      "frame": 720,
+      "phase": "playing",
+      "action": "crouch",
+      "x": 48,
+      "y": 196
+    },
+    {
+      "frame": 755,
+      "action": "run",
+      "x": 40,
+      "y": 192
+    },
+    {
+      "frame": 759,
+      "event": "slash",
+      "action": "slash",
+      "x": 40
+    },
+    {
+      "frame": 928,
+      "event": "slash",
+      "worldX": 124
+    },
+    {
+      "frame": 935,
+      "event": "kill",
+      "kills": 1,
+      "score": 100
+    },
+    {
+      "frame": 945,
+      "event": "jump"
+    },
+    {
+      "frame": 961,
+      "action": "hang",
+      "worldX": 148
+    },
+    {
+      "frame": 964,
+      "event": "slash"
+    },
+    {
+      "frame": 971,
+      "event": "break"
+    },
+    {
+      "frame": 971,
+      "event": "pickup",
+      "score": 1100
+    },
+    {
+      "frame": 1135,
+      "action": "climb",
+      "y": 165,
+      "worldX": 264
+    },
+    {
+      "frame": 1246,
+      "action": "run",
+      "y": 96,
+      "worldX": 304
+    },
+    {
+      "frame": 1317,
+      "event": "slash",
+      "worldX": 370
+    },
+    {
+      "frame": 1322,
+      "event": "kill",
+      "kills": 2,
+      "score": 1200
+    },
+    {
+      "frame": 1345,
+      "event": "jump"
+    },
+    {
+      "frame": 1393,
+      "action": "run",
+      "y": 176,
+      "worldX": 459
+    },
+    {
+      "frame": 1410,
+      "phase": "playing",
+      "action": "run",
+      "y": 176,
+      "worldX": 484,
+      "hp": 16,
+      "kills": 2,
+      "score": 1200,
+      "hash": "9a3fbcfe135408aed1a48f0a976defea63150dc11af46a5c5c4c49078b10be2e"
+    }
+  ]
+}

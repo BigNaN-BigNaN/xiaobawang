@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 1050,
+  "inputs": [
+    { "from": 120, "to": 120, "buttons": ["Start"] },
+    { "from": 380, "to": 380, "buttons": ["Start"] },
+    { "from": 520, "to": 864, "buttons": ["Right"] },
+    { "from": 781, "to": 781, "buttons": ["B"] },
+    { "from": 830, "to": 864, "buttons": ["A"] },
+    { "from": 865, "to": 879, "buttons": ["Down"] },
+    { "from": 880, "to": 889, "buttons": ["Right"] },
+    { "from": 890, "to": 890, "buttons": ["Start"] },
+    { "from": 891, "to": 929, "buttons": ["Right"] },
+    { "from": 930, "to": 930, "buttons": ["Start"] },
+    { "from": 931, "to": 1050, "buttons": ["Right"] }
+  ],
+  "checkpoints": [
+    { "frame": 100, "phase": "story" },
+    { "frame": 200, "phase": "title" },
+    { "frame": 500, "phase": "act-card" },
+    { "frame": 680, "phase": "playing", "hp": 16 },
+    { "frame": 775, "action": "run" },
+    { "frame": 785, "action": "slash" },
+    { "frame": 790, "kills": 1, "score": 100 },
+    { "frame": 840, "action": "jump" },
+    { "frame": 900, "phase": "paused" },
+    { "frame": 1050, "phase": "playing" },
+    { "frame": 788, "event": "kill" },
+    {
+      "frame": 1050,
+      "hash": "b3c7a7a69beee5e1fa048bef88c74e8c252f1fb543b8818ed4186b32df56f5d2"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 1200,
+  "inputs": [
+    {
+      "from": 120,
+      "to": 120,
+      "buttons": [
+        "Start"
+      ]
+    },
+    {
+      "from": 380,
+      "to": 380,
+      "buttons": [
+        "Start"
+      ]
+    },
+    {
+      "from": 520,
+      "to": 1200,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 781,
+      "to": 781,
+      "buttons": [
+        "B"
+      ]
+    },
+    {
+      "from": 798,
+      "to": 828,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 819,
+      "to": 819,
+      "buttons": [
+        "B"
+      ]
+    },
+    {
+      "from": 958,
+      "to": 1150,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 980,
+      "to": 995,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 1070,
+      "to": 1095,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 1115,
+      "to": 1145,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 1155,
+      "to": 1155,
+      "buttons": [
+        "B"
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "frame": 1,
+      "phase": "boot"
+    },
+    {
+      "frame": 100,
+      "phase": "story"
+    },
+    {
+      "frame": 200,
+      "phase": "title"
+    },
+    {
+      "frame": 500,
+      "phase": "act-card"
+    },
+    {
+      "frame": 680,
+      "phase": "playing",
+      "x": 117,
+      "hp": 16
+    },
+    {
+      "frame": 775,
+      "action": "run",
+      "worldX": 115
+    },
+    {
+      "frame": 781,
+      "event": "slash"
+    },
+    {
+      "frame": 788,
+      "event": "kill",
+      "kills": 1,
+      "score": 100
+    },
+    {
+      "frame": 798,
+      "event": "jump"
+    },
+    {
+      "frame": 814,
+      "action": "hang"
+    },
+    {
+      "frame": 819,
+      "event": "slash"
+    },
+    {
+      "frame": 827,
+      "event": "break"
+    },
+    {
+      "frame": 827,
+      "event": "pickup",
+      "score": 1100
+    },
+    {
+      "frame": 900,
+      "action": "hang",
+      "worldX": 216
+    },
+    {
+      "frame": 991,
+      "action": "climb",
+      "y": 165
+    },
+    {
+      "frame": 1050,
+      "action": "climb",
+      "y": 112
+    },
+    {
+      "frame": 1102,
+      "action": "run",
+      "worldX": 304
+    },
+    {
+      "frame": 1155,
+      "action": "slash"
+    },
+    {
+      "frame": 1200,
+      "phase": "playing",
+      "worldX": 451,
+      "hp": 16,
+      "kills": 1,
+      "score": 1100,
+      "hash": "b5218e9ceb79bf08816d16d4577a63c40de6a43c6a044739eb084cfe4afd5b74"
+    }
+  ]
+}

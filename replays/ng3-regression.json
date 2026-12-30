@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 950,
+  "inputs": [
+    { "from": 320, "to": 320, "buttons": ["Start"] },
+    { "from": 580, "to": 580, "buttons": ["Start"] },
+    { "from": 870, "to": 910, "buttons": ["Down"] },
+    { "from": 911, "to": 950, "buttons": ["Left"] }
+  ],
+  "checkpoints": [
+    { "frame": 300, "phase": "story" },
+    { "frame": 400, "phase": "title" },
+    { "frame": 900, "phase": "playing", "action": "crouch" }
+  ]
+}
