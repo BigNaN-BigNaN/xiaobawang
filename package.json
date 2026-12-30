@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "preview": "vite preview",
+    "build:portable": "vite build --config vite.portable.config.ts",
     "dev": "vite",
     "build": "vite build",
     "typecheck": "tsc --noEmit",

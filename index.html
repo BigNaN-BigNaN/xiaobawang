@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
     <title>小霸王 · FC/NES 2.5D PBR 重制工坊</title>
   </head>
   <body>
@@ -24,6 +25,7 @@
         </div>
         <button id="mute">声音</button
         ><input aria-label="音量" id="volume" type="range" value="35" />
+        <button id="full">沉浸全屏</button>
       </nav>
       <section id="screens" data-view="0">
         <article>
@@ -32,15 +34,18 @@
         </article>
         <article>
           <label><i>02</i> 高清重制 <small id="mode">WEBGL 2</small></label>
-          <div id="stage"><canvas id="gl"></canvas></div>
+          <div id="stage">
+            <canvas id="gl"></canvas
+            ><canvas hidden id="hud" width="1280" height="210"></canvas>
+          </div>
         </article>
       </section>
       <section class="row" id="lens">
         <span>镜头</span>偏航<input
           id="yaw"
           type="range"
-          min="-30"
-          max="30"
+          min="-90"
+          max="90"
           value="0"
         />俯仰<input
           id="pitch"
@@ -57,6 +62,15 @@
         /><button id="action">默认动作视角</button
         ><button id="close">角色近景特写</button
         ><button id="resetCam">一键复位</button
+        ><select id="portrait">
+          <option value="">近景三视图</option>
+          <option value="0-0">角色侧面</option>
+          <option value="0-45">角色45°</option>
+          <option value="0-90">角色正面</option>
+          <option value="1-0">Boss侧面</option>
+          <option value="1-45">Boss45°</option>
+          <option value="1-90">Boss正面</option></select
+        ><button id="hudMode">高清 HUD</button
         ><button id="voxel">CHR 体素</button>
       </section>
       <div id="warn" role="alert"></div>
@@ -94,17 +108,38 @@
           </div>
           <div class="row">
             <button id="demo" class="on">示范回放</button
+            ><button id="crossing">Act 1 跨关回放</button
             ><button id="watch">▶ 导入脚本看他玩</button
             ><input hidden type="file" id="json" accept=".json" /><button
               id="rec"
             >
               ● 开始录制</button
+            ><select id="slot" title="F1–F5 存盘，Shift + F1–F5 读盘">
+              <option value="1">槽 1</option>
+              <option value="2">槽 2</option>
+              <option value="3">槽 3</option>
+              <option value="4">槽 4</option>
+              <option value="5">槽 5</option></select
             ><button id="save">存盘</button><button id="load">读盘</button
             ><button id="reset">复位</button>
           </div>
           <output id="status">等待载入</output>
         </div>
       </section>
+      <div class="row">
+        <span id="gamepad">手柄未连接</span
+        ><label><input id="turboA" type="checkbox" />A 连发</label
+        ><label><input id="turboB" type="checkbox" />B 连发</label> F1–F5 存盘 ·
+        Shift + F1–F5 读盘
+      </div>
+      <details>
+        <summary>自定义键位 · 点击后按键</summary>
+        <div class="row" id="bindings"></div>
+      </details>
+      <details>
+        <summary>关卡与 Boss 速通传送门</summary>
+        <div class="row" id="warps"></div>
+      </details>
       <details id="debug">
         <summary>实时观察　 /　 PPU　·　CHR BANK　·　OAM　·　RAM</summary>
         <pre id="ppu"></pre>

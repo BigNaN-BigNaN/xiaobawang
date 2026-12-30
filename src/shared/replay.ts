@@ -1,4 +1,4 @@
-﻿import type { SaveState } from "./index";
+import type { SaveState } from "./index";
 export const buttons = [
   "A",
   "B",
@@ -46,15 +46,33 @@ export const replaySchema = obj(
     version: { const: 1 },
     romSha256: hash,
     frames: frame,
-    initialState: obj({
-      version: { const: 1 },
-      romSha256: hash,
-      memory: str,
-      inputs: {
-        type: "array",
-        items: { ...integer, minimum: 0, maximum: 255 },
-      },
-    }),
+    initialState: {
+      oneOf: [
+        obj(
+          {
+            version: { const: 1 },
+            romSha256: hash,
+            memory: str,
+            inputs: {
+              type: "array",
+              items: { ...integer, minimum: 0, maximum: 255 },
+            },
+          },
+          ["version", "romSha256", "inputs"],
+        ),
+        obj({
+          version: { const: 2 },
+          romSha256: hash,
+          frame: { ...integer, minimum: 0, maximum: Number.MAX_SAFE_INTEGER },
+          memory: {
+            ...str,
+            minLength: 4,
+            maxLength: 8388608,
+            pattern: "^[A-Za-z0-9+/]+={0,2}$",
+          },
+        }),
+      ],
+    },
     inputs: {
       type: "array",
       items: obj({

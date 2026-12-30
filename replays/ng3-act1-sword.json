@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 1300,
+  "inputs": [
+    {
+      "from": 120,
+      "to": 120,
+      "buttons": [
+        "Start"
+      ]
+    },
+    {
+      "from": 380,
+      "to": 380,
+      "buttons": [
+        "Start"
+      ]
+    },
+    {
+      "from": 520,
+      "to": 1209,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 781,
+      "to": 781,
+      "buttons": [
+        "B"
+      ]
+    },
+    {
+      "from": 798,
+      "to": 828,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 819,
+      "to": 819,
+      "buttons": [
+        "B"
+      ]
+    },
+    {
+      "from": 958,
+      "to": 1150,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 980,
+      "to": 995,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 1070,
+      "to": 1095,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 1115,
+      "to": 1145,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 1155,
+      "to": 1155,
+      "buttons": [
+        "B"
+      ]
+    },
+    {
+      "from": 1172,
+      "to": 1199,
+      "buttons": [
+        "A"
+      ]
+    },
+    {
+      "from": 1175,
+      "to": 1175,
+      "buttons": [
+        "B"
+      ]
+    },
+    {
+      "from": 1215,
+      "to": 1215,
+      "buttons": [
+        "B"
+      ]
+    },
+    {
+      "from": 1215,
+      "to": 1215,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 1245,
+      "to": 1245,
+      "buttons": [
+        "B"
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "frame": 1205,
+      "event": "sword_upgrade"
+    },
+    {
+      "frame": 1219,
+      "event": "ninpo"
+    },
+    {
+      "frame": 1245,
+      "event": "slash"
+    },
+    {
+      "frame": 1300,
+      "hash": "bcebab2d7069d10f00b9255b798b7efe4e1e49f6041eef3e96b5ad08942721e3"
+    }
+  ]
+}

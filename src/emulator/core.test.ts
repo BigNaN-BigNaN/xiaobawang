@@ -220,7 +220,7 @@ it("showcase partitions visible sprites and preserves distinctive CHR", async ()
         check(0xc3, 3, "pipe", 194);
       }
       if (f === 1102) {
-        check(0xe0, 3, "unknown");
+        check(0xe0, 3, "specimen");
         check(0xa0, 1, "wall", 194);
         check(0xa2, 1, "wall", 202);
       }
@@ -236,15 +236,15 @@ it("showcase partitions visible sprites and preserves distinctive CHR", async ()
         check(0x9b, 1, "rock", 202);
         check(0xa0, 3, "pipe");
         check(0x8f, 2, "wall");
-        check(0xe0, 3, "unknown");
+        check(0xe0, 3, "specimen");
       }
     }
     if (f === 680 || f === 1050) {
       const tiles = s.playfield;
       for (const [id, semantic] of (f === 680
         ? [
-            [0xac, "unknown"],
-            [0xb1, "unknown"],
+            [0xac, "door"],
+            [0xb1, "door"],
             [0x9c, "rock"],
             [0xc0, "steel"],
             [0xf6, "lab"],
@@ -253,9 +253,10 @@ it("showcase partitions visible sprites and preserves distinctive CHR", async ()
             [0xff, "sky"],
           ]
         : [
-            [0x40, "unknown"],
-            [0xe0, "unknown"],
-            [0xca, "wall"],
+            [0x40, "specimen"],
+            [0x41, "specimen"],
+            [0xe0, "specimen"],
+            [0xca, "chamber"],
           ]) as [number, string][])
         expect(
           tiles.some((t) => t.tile === id && t.semantic === semantic),
@@ -269,6 +270,15 @@ it("showcase partitions visible sprites and preserves distinctive CHR", async ()
           .every((t) => t.semantic === "sky"),
       ).toBe(true);
     }
+    if (f === 775)
+      expect(s.hud).toMatchObject({
+        stageLabel: "1-1A",
+        heroHp: 16,
+        heroMaxHp: 16,
+        ninpo: 10,
+        ninpoMax: 40,
+        lives: 2,
+      });
     if (f === 785)
       expect(s.entities.find((e) => e.kind === "guard")).toMatchObject({
         facing: -1,
@@ -304,3 +314,53 @@ it("showcase partitions visible sprites and preserves distinctive CHR", async ()
     if (c.frame === 930) expect(adapter.read(c.debug()).hero?.facing).toBe(-1);
   }
 }, 60000);
+it("routes synthetic HUD signatures for every room, including pause and missing HUD", async () => {
+  const core = await createCore(await loadCartridge(readFileSync(localPath)));
+  core.step();
+  const d = core.debug({ full: false }),
+    adapter = adapterFor(NG3)!;
+  d.ram[0x17] = 0;
+  d.ram[0x18] = 64;
+  const page = d.lines[20].nametables[1];
+  const themes = [
+    "lab",
+    "canyon",
+    "forest",
+    "cavern",
+    "factory",
+    "fortress",
+    "ark",
+  ];
+  for (const paused of [false, true]) {
+    d.ram[0x6d] = paused ? 3 : 0;
+    page.fill(0xff);
+    expect(adapter.read(d).presentationMode).toBe("stage3d");
+    for (let act = 1; act <= 7; act++) {
+      const last = act === 1 ? 2 : act === 7 ? 6 : 3;
+      for (let sub = 1; sub <= last; sub++) {
+        for (const suffix of act === 1 && sub === 1 ? ["A", "B"] : [""]) {
+          d.ram[0x5f] =
+            act === 1 ? (sub === 2 ? 3 : suffix === "B" ? 1 : 0) : 255;
+          page[854] = act;
+          page[856] = sub;
+          page[857] = suffix ? suffix.charCodeAt(0) - 55 : 255;
+          const s = adapter.read(d);
+          expect(s.stageId).toBe(act + "-" + sub + suffix);
+          expect(s.theme).toBe(themes[act - 1]);
+          expect(s.presentationMode).toBe("stage3d");
+          expect(s.phase).toBe(paused ? "paused" : "playing");
+          expect(s.isBossRoom).toBe(act === 7 ? sub >= 4 : sub === last);
+        }
+      }
+    }
+  }
+  for (const [a, b] of [
+    [80, 82],
+    [4, 6],
+    [76, 78],
+  ]) {
+    d.ram[0x17] = a;
+    d.ram[0x18] = b;
+    expect(adapter.read(d).presentationMode).toBe("theater");
+  }
+});

@@ -1,0 +1,3807 @@
+{
+  "units": "NES pixels; +X forward, +Y up, +Z camera",
+  "totalBytes": 9586888,
+  "models": [
+    {
+      "id": "ryu",
+      "file": "ryu.glb",
+      "bytes": 1362092,
+      "sha256": "4f225b79482e386ff6688e4db1813c8c45f7acc9c5466e9d4eb0537e130ac325",
+      "anchor": "actor center, pelvis y=-1",
+      "min": [
+        -18.546907167484868,
+        -18.649999976158142,
+        -5.605500030517578
+      ],
+      "max": [
+        32.99865692138672,
+        14.450000047683716,
+        5.605500030517578
+      ],
+      "size": [
+        51.546,
+        33.1,
+        11.211
+      ],
+      "joints": [
+        "root",
+        "pelvis",
+        "torso",
+        "head",
+        "contactShadow",
+        "armL",
+        "forearmL",
+        "legL",
+        "shinL",
+        "shoulderL",
+        "wristL",
+        "ankleL",
+        "armR",
+        "forearmR",
+        "legR",
+        "shinR",
+        "shoulderR",
+        "wristR",
+        "ankleR",
+        "swordPivot",
+        "scarfTail1",
+        "scarfSeg1",
+        "scarfSeg2",
+        "scarfTail2",
+        "scarfSeg3",
+        "scarfSeg4",
+        "scarfSeg5",
+        "katanaBlade",
+        "swordBladeNormal",
+        "swordBladePower"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "root",
+          "translation": [
+            0,
+            -1,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "translation": [
+            0.32,
+            13.25,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "contactShadow",
+          "parent": "root",
+          "translation": [
+            0,
+            -18.2,
+            5.8
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armL",
+          "parent": "torso",
+          "translation": [
+            0,
+            8,
+            -3.55
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "forearmL",
+          "parent": "armL",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legL",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            -1.57
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinL",
+          "parent": "legL",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shoulderL",
+          "parent": "armL",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wristL",
+          "parent": "forearmL",
+          "translation": [
+            0,
+            -5.72,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ankleL",
+          "parent": "shinL",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armR",
+          "parent": "torso",
+          "translation": [
+            0,
+            8,
+            3.55
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "forearmR",
+          "parent": "armR",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legR",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            1.57
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinR",
+          "parent": "legR",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shoulderR",
+          "parent": "armR",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wristR",
+          "parent": "forearmR",
+          "translation": [
+            0,
+            -5.72,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ankleR",
+          "parent": "shinR",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "swordPivot",
+          "parent": "forearmR",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "scarfTail1",
+          "parent": "torso",
+          "translation": [
+            -1.7,
+            10.12,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "scarfSeg1",
+          "parent": "scarfTail1",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0.12775833770160386,
+            0.9918053272430648
+          ]
+        },
+        {
+          "name": "scarfSeg2",
+          "parent": "scarfSeg1",
+          "translation": [
+            -3.4,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0.04353469611306713,
+            0.9990519156852375
+          ]
+        },
+        {
+          "name": "scarfTail2",
+          "parent": "scarfSeg2",
+          "translation": [
+            -3.4,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "scarfSeg3",
+          "parent": "scarfTail2",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.11306257157844102,
+            0.9935878697468432
+          ]
+        },
+        {
+          "name": "scarfSeg4",
+          "parent": "scarfSeg3",
+          "translation": [
+            -3.4,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            -0.08197258170052937,
+            0.996634584915329
+          ]
+        },
+        {
+          "name": "scarfSeg5",
+          "parent": "scarfSeg4",
+          "translation": [
+            -3.4,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0.08530445960575525,
+            0.9963549313228545
+          ]
+        },
+        {
+          "name": "katanaBlade",
+          "parent": "swordPivot",
+          "translation": [
+            2.93,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "swordBladeNormal",
+          "parent": "katanaBlade",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "swordBladePower",
+          "parent": "katanaBlade",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "cloth_albedo",
+        "cloth_normal",
+        "cloth_ORM",
+        "lacquer_albedo",
+        "lacquer_normal",
+        "lacquer_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "guard",
+      "file": "guard.glb",
+      "bytes": 724416,
+      "sha256": "115df56434571139e1f9c2f5ad819ba245f4e4d136136b0dd02fd5de59ea9f69",
+      "anchor": "actor center, pelvis y=-1",
+      "min": [
+        -5.116583347320557,
+        -18.649999976158142,
+        -6.4099999523162845
+      ],
+      "max": [
+        11.149999618530273,
+        14.97000002861023,
+        6.4210473155975345
+      ],
+      "size": [
+        16.267,
+        33.62,
+        12.831
+      ],
+      "joints": [
+        "root",
+        "pelvis",
+        "torso",
+        "head",
+        "contactShadow",
+        "armL",
+        "forearmL",
+        "legL",
+        "shinL",
+        "shoulderL",
+        "wristL",
+        "ankleL",
+        "armR",
+        "forearmR",
+        "legR",
+        "shinR",
+        "shoulderR",
+        "wristR",
+        "ankleR",
+        "swordPivot"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "root",
+          "translation": [
+            0,
+            -1,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "translation": [
+            0.32,
+            13.25,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "contactShadow",
+          "parent": "root",
+          "translation": [
+            0,
+            -18.2,
+            5.8
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armL",
+          "parent": "torso",
+          "translation": [
+            0,
+            8,
+            -4.36
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "forearmL",
+          "parent": "armL",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legL",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            -1.57
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinL",
+          "parent": "legL",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shoulderL",
+          "parent": "armL",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wristL",
+          "parent": "forearmL",
+          "translation": [
+            0,
+            -5.72,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ankleL",
+          "parent": "shinL",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armR",
+          "parent": "torso",
+          "translation": [
+            0,
+            8,
+            4.36
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "forearmR",
+          "parent": "armR",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legR",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            1.57
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinR",
+          "parent": "legR",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shoulderR",
+          "parent": "armR",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wristR",
+          "parent": "forearmR",
+          "translation": [
+            0,
+            -5.72,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ankleR",
+          "parent": "shinR",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "swordPivot",
+          "parent": "forearmR",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "cloth_albedo",
+        "cloth_normal",
+        "cloth_ORM",
+        "lacquer_albedo",
+        "lacquer_normal",
+        "lacquer_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "crawler",
+      "file": "crawler.glb",
+      "bytes": 357124,
+      "sha256": "f1ab7a449b9ef9a3ab4551ac063dbecdf8dd2cc06ef27bb1177ba1451b8df0db",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -15.09000015258789,
+        -10.09000015258789,
+        -7.850000023841858
+      ],
+      "max": [
+        15.09000015258789,
+        4.670000076293945,
+        7.860000014305115
+      ],
+      "size": [
+        30.18,
+        14.76,
+        15.71
+      ],
+      "joints": [
+        "root",
+        "foot-1_-1",
+        "piston-1_-1",
+        "foot-1_1",
+        "piston-1_1",
+        "foot1_-1",
+        "piston1_-1",
+        "foot1_1",
+        "piston1_1"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "foot-1_-1",
+          "parent": "root",
+          "translation": [
+            -4,
+            0,
+            -4
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "piston-1_-1",
+          "parent": "foot-1_-1",
+          "translation": [
+            -6,
+            2,
+            -2
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "foot-1_1",
+          "parent": "root",
+          "translation": [
+            4,
+            0,
+            -4
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "piston-1_1",
+          "parent": "foot-1_1",
+          "translation": [
+            6,
+            2,
+            -2
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "foot1_-1",
+          "parent": "root",
+          "translation": [
+            -4,
+            0,
+            4
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "piston1_-1",
+          "parent": "foot1_-1",
+          "translation": [
+            -6,
+            2,
+            2
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "foot1_1",
+          "parent": "root",
+          "translation": [
+            4,
+            0,
+            4
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "piston1_1",
+          "parent": "foot1_1",
+          "translation": [
+            6,
+            2,
+            2
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "flyer",
+      "file": "flyer.glb",
+      "bytes": 322968,
+      "sha256": "34053e4ee1a27b5d03debcaead5d0e57f580a49dcca5c05c6fa913db00488036",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -10.023000717163086,
+        -4.980000019073486,
+        -13.037044525146484
+      ],
+      "max": [
+        5.315986156463623,
+        6.033729076385498,
+        13.037044525146484
+      ],
+      "size": [
+        15.339,
+        11.014,
+        26.074
+      ],
+      "joints": [
+        "root",
+        "wingL",
+        "wingR"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wingL",
+          "parent": "root",
+          "translation": [
+            -1,
+            1,
+            -2
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wingR",
+          "parent": "root",
+          "translation": [
+            -1,
+            1,
+            2
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "gunner",
+      "file": "gunner.glb",
+      "bytes": 738404,
+      "sha256": "812ba1eeac652d850797f94173a620754945a6396e66e4cb1876271c19a7a1e9",
+      "anchor": "actor center, pelvis y=-1",
+      "min": [
+        -6.116583347320557,
+        -18.649999976158142,
+        -6.4099999523162845
+      ],
+      "max": [
+        10.149999618530273,
+        14.97000002861023,
+        6.4210473155975345
+      ],
+      "size": [
+        16.267,
+        33.62,
+        12.831
+      ],
+      "joints": [
+        "root",
+        "pelvis",
+        "torso",
+        "head",
+        "contactShadow",
+        "armL",
+        "forearmL",
+        "legL",
+        "shinL",
+        "shoulderL",
+        "wristL",
+        "ankleL",
+        "armR",
+        "forearmR",
+        "legR",
+        "shinR",
+        "shoulderR",
+        "wristR",
+        "ankleR",
+        "swordPivot",
+        "shoulderCannon"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "root",
+          "translation": [
+            0,
+            -1,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "torso",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "torso",
+          "translation": [
+            0.32,
+            13.25,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "contactShadow",
+          "parent": "root",
+          "translation": [
+            0,
+            -18.2,
+            5.8
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armL",
+          "parent": "torso",
+          "translation": [
+            0,
+            8,
+            -4.36
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "forearmL",
+          "parent": "armL",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legL",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            -1.57
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinL",
+          "parent": "legL",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shoulderL",
+          "parent": "armL",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wristL",
+          "parent": "forearmL",
+          "translation": [
+            0,
+            -5.72,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ankleL",
+          "parent": "shinL",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armR",
+          "parent": "torso",
+          "translation": [
+            0,
+            8,
+            4.36
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "forearmR",
+          "parent": "armR",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legR",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            0,
+            1.57
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinR",
+          "parent": "legR",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shoulderR",
+          "parent": "armR",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wristR",
+          "parent": "forearmR",
+          "translation": [
+            0,
+            -5.72,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ankleR",
+          "parent": "shinR",
+          "translation": [
+            0,
+            -8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "swordPivot",
+          "parent": "forearmR",
+          "translation": [
+            0,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shoulderCannon",
+          "parent": "torso",
+          "translation": [
+            -1,
+            11,
+            4.9
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "cloth_albedo",
+        "cloth_normal",
+        "cloth_ORM",
+        "lacquer_albedo",
+        "lacquer_normal",
+        "lacquer_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "boss_mantis",
+      "file": "boss_mantis.glb",
+      "bytes": 1484676,
+      "sha256": "325be31a0366c741ac57cccf328bc3033cb1ad4d988fa856a4a91a2e1d38d0ee",
+      "anchor": "pelvis at origin; sole Y = -38.0669",
+      "min": [
+        -29.99278450012207,
+        -38.06691360473633,
+        -22.13897132873535
+      ],
+      "max": [
+        44.202603340148926,
+        37.31729507446289,
+        22.13897132873535
+      ],
+      "size": [
+        74.195,
+        75.384,
+        44.278
+      ],
+      "joints": [
+        "root",
+        "pelvis",
+        "thorax",
+        "chest",
+        "head",
+        "weakCore",
+        "abdomen0",
+        "abdomen1",
+        "abdomen2",
+        "abdomen3",
+        "abdomen4",
+        "abdomen5",
+        "wingR",
+        "legR",
+        "shinR",
+        "armR",
+        "scytheR",
+        "wingL",
+        "legL",
+        "shinL",
+        "armL",
+        "scytheL"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "pelvis",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "thorax",
+          "parent": "pelvis",
+          "translation": [
+            0,
+            8,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "chest",
+          "parent": "thorax",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "head",
+          "parent": "chest",
+          "translation": [
+            5,
+            15,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "weakCore",
+          "parent": "chest",
+          "translation": [
+            10,
+            -1,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0.7071067811865476,
+            0,
+            0.7071067811865476
+          ]
+        },
+        {
+          "name": "abdomen0",
+          "parent": "chest",
+          "translation": [
+            -6,
+            -6,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "abdomen1",
+          "parent": "chest",
+          "translation": [
+            -9,
+            -7.83,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "abdomen2",
+          "parent": "chest",
+          "translation": [
+            -12,
+            -9.66,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "abdomen3",
+          "parent": "chest",
+          "translation": [
+            -15,
+            -11.49,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "abdomen4",
+          "parent": "chest",
+          "translation": [
+            -18,
+            -13.32,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "abdomen5",
+          "parent": "chest",
+          "translation": [
+            -21,
+            -15.15,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wingR",
+          "parent": "chest",
+          "translation": [
+            -5,
+            6,
+            6
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legR",
+          "parent": "pelvis",
+          "translation": [
+            -3,
+            1,
+            8
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinR",
+          "parent": "legR",
+          "translation": [
+            16,
+            -10,
+            5
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armR",
+          "parent": "chest",
+          "translation": [
+            3,
+            6,
+            11
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "scytheR",
+          "parent": "armR",
+          "translation": [
+            31,
+            5,
+            4
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "wingL",
+          "parent": "chest",
+          "translation": [
+            -5,
+            6,
+            -6
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "legL",
+          "parent": "pelvis",
+          "translation": [
+            -3,
+            1,
+            -8
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "shinL",
+          "parent": "legL",
+          "translation": [
+            16,
+            -10,
+            -5
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "armL",
+          "parent": "chest",
+          "translation": [
+            3,
+            6,
+            -11
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "scytheL",
+          "parent": "armL",
+          "translation": [
+            31,
+            5,
+            -4
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive",
+        "scarred_albedo",
+        "scarred_normal",
+        "scarred_ORM"
+      ]
+    },
+    {
+      "id": "container",
+      "file": "container.glb",
+      "bytes": 132224,
+      "sha256": "efd9d96762bf8f162c8431a30d088f313e99b65f0669784d1e1fd531940b39f5",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -6.837637901306152,
+        -6.837637901306152,
+        -5.5
+      ],
+      "max": [
+        6.837637901306152,
+        6.837637901306152,
+        5.5
+      ],
+      "size": [
+        13.675,
+        13.675,
+        11
+      ],
+      "joints": [
+        "root",
+        "runes"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "runes",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "pickup_orb",
+      "file": "pickup_orb.glb",
+      "bytes": 107868,
+      "sha256": "04f36fc56a8acda82aa9a93680848c641dd6f70e59ebfc1d017a9cca8ae666c6",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -6.837637901306152,
+        -6.837637901306152,
+        -4
+      ],
+      "max": [
+        6.837637901306152,
+        6.837637901306152,
+        4
+      ],
+      "size": [
+        13.675,
+        13.675,
+        8
+      ],
+      "joints": [
+        "root",
+        "runes"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "runes",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "ninpo_shuriken",
+      "file": "ninpo_shuriken.glb",
+      "bytes": 60108,
+      "sha256": "d0cae6affe1f0cce8dafd28200cd9fd0ec6e619b2f9e1025b12b0bf81e44921c",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -6.114383220672607,
+        -6.114383220672607,
+        -0.6668395400047302
+      ],
+      "max": [
+        6.114383220672607,
+        6.114383220672607,
+        0.7465063333511353
+      ],
+      "size": [
+        12.229,
+        12.229,
+        1.413
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM"
+      ]
+    },
+    {
+      "id": "ninpo_windmill",
+      "file": "ninpo_windmill.glb",
+      "bytes": 57564,
+      "sha256": "36ef30d81e274f439c06a312ef28330bc4b6a3387114e05f8f5bc04b555e26f1",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -9.957402229309082,
+        -12.135968208312988,
+        -0.6668395400047302
+      ],
+      "max": [
+        11.062710762023926,
+        9.404918670654297,
+        0.7465063333511353
+      ],
+      "size": [
+        21.02,
+        21.541,
+        1.413
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM"
+      ]
+    },
+    {
+      "id": "ninpo_fire_dragon",
+      "file": "ninpo_fire_dragon.glb",
+      "bytes": 135228,
+      "sha256": "81015f48e908970036010fbc3f04f5defdf04ab42449f2f3c536ac11c56490ab",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -11.155619621276855,
+        -5.091090679168701,
+        -6.320171356201172
+      ],
+      "max": [
+        8.127047538757324,
+        7.061247825622559,
+        6.311081409454346
+      ],
+      "size": [
+        19.283,
+        12.152,
+        12.631
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "ninpo_fire_wheel",
+      "file": "ninpo_fire_wheel.glb",
+      "bytes": 93484,
+      "sha256": "243ad5334f8c891fdb29963d0f6bfd0510e834edfce49d2bf0c6e62de3ff882f",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -13.485156059265137,
+        -13.485156059265137,
+        -0.8660253882408142
+      ],
+      "max": [
+        13.485156059265137,
+        13.485156059265137,
+        0.8660253882408142
+      ],
+      "size": [
+        26.97,
+        26.97,
+        1.732
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "ninpo_vacuum",
+      "file": "ninpo_vacuum.glb",
+      "bytes": 57536,
+      "sha256": "97aae3f612a14b1259aded68bd6ce8094b9ad31db931a21f90d0588893410e33",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -9.209729194641113,
+        -13.427735328674316,
+        -0.46850380301475525
+      ],
+      "max": [
+        6.546689987182617,
+        14.461545944213867,
+        0.5199999809265137
+      ],
+      "size": [
+        15.756,
+        27.889,
+        0.989
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "chamber",
+      "file": "chamber.glb",
+      "bytes": 1000320,
+      "sha256": "eb90d4bbd34143d93fbf7a729c9a617a9d6fa6c829ec9e32a5482afa11f715e3",
+      "anchor": "8x8 tile center",
+      "min": [
+        -4,
+        -4,
+        -4
+      ],
+      "max": [
+        4,
+        4,
+        4
+      ],
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "joints": [
+        "root",
+        "specimenBody"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "specimenBody",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            0.18,
+            0.18,
+            0.18
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "cloth_albedo",
+        "cloth_normal",
+        "cloth_ORM",
+        "lacquer_albedo",
+        "lacquer_normal",
+        "lacquer_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive",
+        "glass_albedo",
+        "glass_normal",
+        "glass_ORM"
+      ]
+    },
+    {
+      "id": "specimen",
+      "file": "specimen.glb",
+      "bytes": 722256,
+      "sha256": "7481726beb320f4faf8c1baa6e67d0afddf20bacf7fe88c649d66ad6d946570b",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -9.485346794128418,
+        -14.423580169677734,
+        -5
+      ],
+      "max": [
+        9.328951835632324,
+        11.915170669555664,
+        5.600000381469727
+      ],
+      "size": [
+        18.814,
+        26.339,
+        10.6
+      ],
+      "joints": [
+        "root",
+        "specimenBody"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "specimenBody",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "cloth_albedo",
+        "cloth_normal",
+        "cloth_ORM",
+        "lacquer_albedo",
+        "lacquer_normal",
+        "lacquer_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive",
+        "glass_albedo",
+        "glass_normal",
+        "glass_ORM"
+      ]
+    },
+    {
+      "id": "floor_deck",
+      "file": "floor_deck.glb",
+      "bytes": 319508,
+      "sha256": "917cf3c294c13bd7c112d30e9500caecdc7d387af1b83979670db4785e043f2e",
+      "anchor": "top center",
+      "min": [
+        -16,
+        -30.5,
+        -11.5
+      ],
+      "max": [
+        16,
+        0.15968340635299683,
+        12
+      ],
+      "size": [
+        32,
+        30.66,
+        23.5
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "copper_albedo",
+        "copper_normal",
+        "copper_ORM",
+        "stone_albedo",
+        "stone_normal",
+        "stone_ORM",
+        "warning_albedo",
+        "warning_normal",
+        "warning_ORM"
+      ]
+    },
+    {
+      "id": "steel_girder",
+      "file": "steel_girder.glb",
+      "bytes": 141804,
+      "sha256": "3c1f228389f20b3acdc90fff066b0b22bfc8995de0c74ec5ef2023b3817ca282",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -15.899999618530273,
+        -16,
+        -3.5
+      ],
+      "max": [
+        15.899999618530273,
+        16,
+        5
+      ],
+      "size": [
+        31.8,
+        32,
+        8.5
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "copper_albedo",
+        "copper_normal",
+        "copper_ORM"
+      ]
+    },
+    {
+      "id": "wall_block",
+      "file": "wall_block.glb",
+      "bytes": 38280,
+      "sha256": "6c23cdf7516b3c16fdd86e8b582b7ecdce4ee5f3e6cc2806042416fd7ca9b748",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -7.989999771118164,
+        -3.990000009536743,
+        -2.440000057220459
+      ],
+      "max": [
+        7.989999771118164,
+        3.990000009536743,
+        2.8350000381469727
+      ],
+      "size": [
+        15.98,
+        7.98,
+        5.275
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM"
+      ]
+    },
+    {
+      "id": "overhead_pipe",
+      "file": "overhead_pipe.glb",
+      "bytes": 42028,
+      "sha256": "74525cf2c7218106c388b935234d9b21ffde9bbf8b04ac6c8ced413c7c9a408d",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -16,
+        -4.71999979019165,
+        -4.71999979019165
+      ],
+      "max": [
+        16,
+        4.71999979019165,
+        5
+      ],
+      "size": [
+        32,
+        9.44,
+        9.72
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM"
+      ]
+    },
+    {
+      "id": "copper_pipe",
+      "file": "copper_pipe.glb",
+      "bytes": 98716,
+      "sha256": "3523a260485bc43436dc50a1a63ee305ce3c409d9e05827c0f59f9e8ed194ebe",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -16,
+        -4.019999980926514,
+        -4.019999980926514
+      ],
+      "max": [
+        16,
+        4.019999980926514,
+        4.199999809265137
+      ],
+      "size": [
+        32,
+        8.04,
+        8.22
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "copper_albedo",
+        "copper_normal",
+        "copper_ORM"
+      ]
+    },
+    {
+      "id": "valve",
+      "file": "valve.glb",
+      "bytes": 135476,
+      "sha256": "a5a4e57972deb69e1ed457b9c8ce287fbb090a45558c771a302783d95f44afa0",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -7.429999828338623,
+        -8,
+        -5
+      ],
+      "max": [
+        7.429999828338623,
+        8,
+        7.300000190734863
+      ],
+      "size": [
+        14.86,
+        16,
+        12.3
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "copper_albedo",
+        "copper_normal",
+        "copper_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "bracket",
+      "file": "bracket.glb",
+      "bytes": 38420,
+      "sha256": "99d7f8cf526278062644d3eb2f2d9ac3f98a130d924dab42fb57a0e90d3f73ba",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -3.9000000953674316,
+        -2.0899999141693115,
+        -2.5
+      ],
+      "max": [
+        3.9000000953674316,
+        4,
+        3.299999952316284
+      ],
+      "size": [
+        7.8,
+        6.09,
+        5.8
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM"
+      ]
+    },
+    {
+      "id": "lab_backdrop",
+      "file": "lab_backdrop.glb",
+      "bytes": 625376,
+      "sha256": "d2d1cc0dd3f2124fb2e94c3d60897513813b5b6adf5e82c628f9f913b4a00b2f",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -64,
+        -112,
+        -31
+      ],
+      "max": [
+        66,
+        112,
+        6.300000190734863
+      ],
+      "size": [
+        130,
+        224,
+        37.3
+      ],
+      "joints": [
+        "root",
+        "windows",
+        "fence",
+        "ducts"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "windows",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            -28
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "fence",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "ducts",
+          "parent": "root",
+          "translation": [
+            0,
+            0,
+            -14
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "crt",
+      "file": "crt.glb",
+      "bytes": 329692,
+      "sha256": "303b2ed10ed09a0bc0f0ef3a2d12e034929d43615987accc419d257cef182a69",
+      "anchor": "screen plane",
+      "min": [
+        -116.5,
+        -109,
+        -26
+      ],
+      "max": [
+        116.5,
+        109,
+        1.5
+      ],
+      "size": [
+        233,
+        218,
+        27.5
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "stone_albedo",
+        "stone_normal",
+        "stone_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "fg_truss",
+      "file": "fg_truss.glb",
+      "bytes": 78700,
+      "sha256": "9b862950ceb9ea0abac7766b3230bfde30b7ffd95b5806fb265327827a551b81",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -48.50239562988281,
+        -22.441640853881836,
+        -3
+      ],
+      "max": [
+        48.50239562988281,
+        7,
+        3
+      ],
+      "size": [
+        97.005,
+        29.442,
+        6
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM"
+      ]
+    },
+    {
+      "id": "door_airlock",
+      "file": "door_airlock.glb",
+      "bytes": 102984,
+      "sha256": "16b7fd581575cc9ba337b6101f899b6f3e23235c89d8a90f2b67c20b19e43121",
+      "anchor": "door seam center",
+      "min": [
+        -28.09000015258789,
+        -32.09000015258789,
+        -3.0899999141693115
+      ],
+      "max": [
+        28.09000015258789,
+        32.09000015258789,
+        4.5
+      ],
+      "size": [
+        56.18,
+        64.18,
+        7.59
+      ],
+      "joints": [
+        "root",
+        "doorL",
+        "doorR"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "doorL",
+          "parent": "root",
+          "translation": [
+            -14,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "name": "doorR",
+          "parent": "root",
+          "translation": [
+            14,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    },
+    {
+      "id": "boss_arena_act1",
+      "file": "boss_arena_act1.glb",
+      "bytes": 279636,
+      "sha256": "f4173d234b8e7d6d181bb50057ebf8cdc9d2044af87d9eb64e0d4e1632b25515",
+      "anchor": "model pivot (0,0,0)",
+      "min": [
+        -150,
+        -168,
+        -58
+      ],
+      "max": [
+        150,
+        120,
+        11
+      ],
+      "size": [
+        300,
+        288,
+        69
+      ],
+      "joints": [
+        "root"
+      ],
+      "pivots": [
+        {
+          "name": "root",
+          "parent": null,
+          "translation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "textures": [
+        "metal_albedo",
+        "metal_normal",
+        "metal_ORM",
+        "energy_albedo",
+        "energy_normal",
+        "energy_ORM",
+        "energy_emissive"
+      ]
+    }
+  ]
+}

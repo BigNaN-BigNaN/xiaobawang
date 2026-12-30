@@ -62,6 +62,9 @@ async function replay() {
     option("--dump-frames")
       ?.split(/[,\s]+/)
       .map(Number) ?? [];
+  const audit = args.includes("--audit-act1"),
+    seen = new Set<string>(),
+    tiles = new Map<string, Set<string>>();
   let prev: EmulatorDebugSnapshot | undefined,
     phase = "",
     kills = 0,
@@ -75,12 +78,50 @@ async function replay() {
     }
     const d = c.debug(),
       s = a?.read(d, prev);
+    if (audit && s && d.frame >= 680 && d.frame <= 5999) {
+      const expected =
+        d.frame < 1970
+          ? "1-1A"
+          : d.frame < 4196
+            ? "1-1B"
+            : d.frame < 4930
+              ? "1-1C"
+              : "1-2";
+      assert.equal(s.presentationMode, "stage3d", String(d.frame));
+      assert.equal(s.stageId, expected, String(d.frame));
+      for (const actor of s.entities) {
+        assert.notEqual(actor.kind, "unknown", String(d.frame));
+        seen.add(expected + " " + actor.typeId.toString(16) + " " + actor.kind);
+      }
+      if (d.frame === 5101 || d.frame === 5106)
+        assert(
+          s.boss?.parts?.some(
+            (a) =>
+              a.slot === 22 &&
+              a.kind === "boss_projectile" &&
+              a.oamIndices.length > 0,
+          ),
+        );
+      for (const t of s.playfield) {
+        assert.notEqual(t.semantic, "unknown");
+        const key = expected + " " + t.semantic;
+        if (!tiles.has(key)) tiles.set(key, new Set());
+        tiles.get(key)!.add(t.palette + "/" + (t.tile & 255).toString(16));
+      }
+      if (d.frame === 5069) assert.equal(s.boss?.hitFlash, 6);
+      if (d.frame === 5488) assert.equal(s.boss?.hp, 0);
+    }
     prev = d;
     if (dump.includes(f)) png(String(f), c.rgba);
     const events: string[] = s?.events.map((e) => e.type) ?? [];
     kills += events.filter((e) => e === "kill").length;
     const status = {
       frame: f,
+      stage: s?.stageId,
+      mode: s?.presentationMode,
+      bossHp: s?.boss?.hp,
+      sword: s?.hero?.swordLevel,
+      ninpoType: s?.hero?.ninpoType,
       phase: s?.phase ?? "unknown",
       action: s?.hero?.action,
       hp: s?.hero?.hp,
@@ -128,6 +169,10 @@ async function replay() {
           grid: s?.playfield,
         }),
       );
+  }
+  if (audit) {
+    console.log([...seen].sort().join("\n"));
+    for (const [key, set] of tiles) console.log(key, [...set].sort().join(" "));
   }
   console.log(
     "PASS",

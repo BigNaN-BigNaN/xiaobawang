@@ -1,15 +1,26 @@
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { FXAAShader } from "three/examples/jsm/shaders/FXAAShader.js";
+import { mantis } from "./mantis";
+import { pose, blades } from "./pose";
+import { atmosphere } from "./themes";
+import { resource } from "../ui/resources";
+declare const __MODELS__: { id: string }[];
+import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import {
   sampleSprite,
-  type Actor,
   type RemasterFrameState as State,
   type EmulatorDebugSnapshot as Debug,
 } from "../shared";
 import { grid } from "../emulator/ng3";
 
 const sizes: Record<string, number[]> = {
+  door_airlock: [56, 64, -12],
   floor_deck: [32, 240, 0],
   steel_girder: [16, 16, -16],
   wall_block: [16, 8, -28],
@@ -20,174 +31,45 @@ const sizes: Record<string, number[]> = {
   overhead_pipe: [32, 8, -2],
   copper_pipe: [32, 8, -20],
 };
-function pose(model: T.Object3D, a: Actor, state: State) {
-  const get = (id: string) => model.getObjectByName(id)!;
-  const f = state.frame,
-    wave = Math.sin(f * 0.36);
-  model.position.set(a.x, 120 - a.y, 6);
-  model.scale.set(a.facing, 1, 1);
-  if (a.kind === "container") {
-    model.rotation.y = f * 0.035;
-    get("runes").rotation.z = f * 0.06;
-    get("runes").scale.setScalar(1 + 0.08 * wave);
-    return;
-  }
-  if (a.kind === "crawler") {
-    for (const s of [-1, 1])
-      for (const t of [-1, 1]) {
-        const key = s + "_" + t;
-        get("foot" + key).rotation.z = wave * s * t * 0.32;
-        get("piston" + key).rotation.z = -wave * s * t * 0.55;
-      }
-    return;
-  }
-  const hero = a === state.hero,
-    act = hero ? state.hero!.action : "run",
-    slash = act === "slash",
-    low = act === "crouch",
-    hangSlash = hero && a.typeId === 0x0f,
-    airSlash = hero && a.typeId === 0x12,
-    hanging = act === "hang" || hangSlash,
-    high = hanging || act === "climb",
-    air = act === "jump" || act === "fall" || airSlash;
-  get("contactShadow").visible = !high && !air;
-  const stride = act === "run" ? wave * (hero ? 0.9 : 0.56) : 0.33;
-  const body = get("torso"),
-    hip = get("pelvis");
-  body.rotation.z =
-    act === "hurt"
-      ? 0.52
-      : high
-        ? 0.06
-        : low
-          ? -0.31
-          : slash
-            ? -0.56
-            : act === "run"
-              ? -0.39
-              : -0.14;
-  body.rotation.y = slash && !hangSlash ? -0.45 : 0.24;
-  hip.rotation.z = act === "jump" ? (-Math.PI * 2 * (f % 24)) / 24 : 0;
-  hip.position.y = low ? -10 : high ? -3 : air ? 0 : -1;
-  get("head").rotation.z = -body.rotation.z * 0.75;
-  if (hero) {
-    get("scarfTail1").rotation.z = -body.rotation.z + 0.25 * wave;
-    get("scarfTail2").rotation.z = 0.42 * Math.sin(f * 0.35 - 1);
-  }
-  if (air && !airSlash) {
-    body.rotation.z = -0.87;
-    hip.rotation.z = act === "jump" ? (-Math.PI * 2 * ((f + 9) % 24)) / 24 : 0;
-  }
-  if (hanging) {
-    const pipe = state.playfield.find(
-      (t) =>
-        t.semantic === "pipe" &&
-        t.palette === 1 &&
-        (t.tile & 255) !== 0xbe &&
-        a.x >= t.x &&
-        a.x < t.x + 8 &&
-        Math.abs(t.y - a.y) < 32,
-    );
-    // Keep the crown below the pipe radius while the raised glove overlaps its underside.
-    hip.position.y = pipe ? a.y - (pipe.y + 2) - 20.3 : -1;
-  }
-  for (const side of ["L", "R"]) {
-    const s = side === "R" ? 1 : -1;
-    const arm = get("arm" + side),
-      elbow = get("forearm" + side),
-      leg = get("leg" + side),
-      shin = get("shin" + side);
-    leg.rotation.z = low
-      ? 1.35 + s * 0.42
-      : high
-        ? 0.85 + s * wave * 0.55
-        : air
-          ? 1.15 + s * 0.8
-          : stride * s + 0.21;
-    shin.rotation.z = low
-      ? -2.55
-      : high || air
-        ? -1.6
-        : -0.42 - Math.max(0, -stride * s) * 0.68;
-    arm.rotation.z = high
-      ? 2.44 + s * wave * 0.24
-      : slash
-        ? s === 1
-          ? 1.96
-          : -0.94
-        : -0.48 - s * stride;
-    elbow.rotation.z = slash ? 0.6 : 1.28;
-    if (low) {
-      leg.rotation.z = s === 1 ? 1.8 : 0.74;
-      shin.rotation.z = s === 1 ? -1.93 : -2.46;
-      arm.rotation.z = s === 1 ? 0.94 : -0.44;
-      elbow.rotation.z = s === 1 ? 1.36 : 1.78;
-    }
-    if (air) {
-      leg.rotation.z = 1.88 + s * 0.36;
-      shin.rotation.z = -2.46;
-      if (!airSlash) {
-        arm.rotation.z = 1.05 + s * 0.43;
-        elbow.rotation.z = 1.6;
-      }
-    }
-    if (high) {
-      arm.rotation.z = hanging ? 2.91 + s * 0.42 : 1.32 + s * wave * 0.51;
-      elbow.rotation.z = hanging ? 0.38 : 0.7;
-      leg.rotation.z = hanging ? 0.48 + s * 0.27 : 1.34 + s * wave * 0.4;
-      shin.rotation.z = hanging ? -1.15 : -1.32;
-      if (!hanging) hip.position.y = -1;
-      if (hangSlash && s === 1) {
-        arm.rotation.z = 0.83;
-        elbow.rotation.z = 0.65;
-      }
-    }
-    if (s === 1) {
-      const sword = get("swordPivot");
-      sword.rotation.z =
-        (slash
-          ? 0.14 + (3 - state.hero!.slashFrame) * 0.32
-          : hero
-            ? act === "run"
-              ? -3.12
-              : -2.76
-            : 0.84) -
-        body.rotation.z -
-        arm.rotation.z -
-        elbow.rotation.z;
-      sword.visible = !low && ((!high && !air) || hangSlash || airSlash);
-    }
-  }
-  // Align grounded feet after flexion. Airborne positions stay anchored to RAM.
-  if (!air && !high) {
-    let sole = Infinity;
-    for (const side of ["L", "R"]) {
-      const l = get("leg" + side).rotation.z,
-        k = l + get("shin" + side).rotation.z;
-      sole = Math.min(
-        sole,
-        -8 * Math.cos(l) -
-          9.65 * Math.cos(k) +
-          Math.sin(k) -
-          2.7 * Math.abs(Math.sin(k)),
-      );
-    }
-    hip.position.y = -(hero ? 20 : 18) - sole;
-  }
-}
-
 export async function stage(
   canvas: HTMLCanvasElement,
   source: HTMLCanvasElement,
-  invalidate: () => void,
+  perf: { renderer: string; software: boolean },
 ) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true });
+  const gl = renderer.getContext(),
+    info = gl.getExtension("WEBGL_debug_renderer_info");
+  perf.renderer = gl.getParameter(info?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER);
+  perf.software = /swift_?shader|llvmpipe|softpipe|software rasterizer/i.test(
+    perf.renderer,
+  );
+  const shadowSize = perf.software ? 512 : 1024;
   renderer.setSize(768, 720, false);
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
   const scene = new T.Scene(),
-    cam = new T.OrthographicCamera(-128, 128, 120, -120, 1, 850);
+    cam = new T.PerspectiveCamera(26, 256 / 240, 1, 1600);
+  const D = 120 / Math.tan(T.MathUtils.degToRad(13));
+  const composer = new EffectComposer(
+    renderer,
+    new T.WebGLRenderTarget(768, 720, {
+      samples: perf.software ? 0 : 4,
+      type: T.HalfFloatType,
+    }),
+  );
+  composer.addPass(new RenderPass(scene, cam));
+  const bloom = new UnrealBloomPass(new T.Vector2(384, 360), 0.46, 0.35, 0.83);
+  // EffectComposer.addPass resets a pass to the full target dimensions.
+  composer.addPass(bloom);
+  bloom.setSize(384, 360);
+  composer.addPass(new OutputPass());
+  if (perf.software) {
+    const aa = new ShaderPass(FXAAShader);
+    aa.uniforms.resolution.value.set(1 / 768, 1 / 720);
+    composer.addPass(aa);
+  }
+
   const background = new T.Color();
   scene.background = background;
   const pm = new T.PMREMGenerator(renderer),
@@ -201,7 +83,7 @@ export async function stage(
   key.position.set(-90, 170, 160);
   rim.position.set(95, 90, -80);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(shadowSize, shadowSize);
   Object.assign(key.shadow.camera, {
     left: -190,
     right: 190,
@@ -210,27 +92,79 @@ export async function stage(
   });
   key.shadow.normalBias = 0.18;
   scene.add(key, rim, new T.HemisphereLight(0x3a5d8a, 0x2a1a18, 0.42));
+  const atmosphereAt = atmosphere(scene, key, rim);
   const loader = new GLTFLoader(),
     assets: Record<string, T.Group> = {};
   const loadModel = async (name: string) => {
-    const g = (await loader.loadAsync("/assets/models/" + name + ".glb")).scene;
+    const g = (
+      await loader.parseAsync(
+        await (await resource("/assets/models/" + name + ".glb")).arrayBuffer(),
+        "",
+      )
+    ).scene;
     g.traverse((o) => {
       if (o instanceof T.Mesh) {
+        if (
+          name === "overhead_pipe" &&
+          o.material instanceof T.MeshStandardMaterial &&
+          o.material.name === "chrome"
+        ) {
+          const steel = o.material.clone();
+          steel.color.multiplyScalar(0.62);
+          steel.roughness = Math.max(0.48, steel.roughness);
+          steel.envMapIntensity = 0.58;
+          steel.emissiveIntensity = 0.5;
+          o.material = steel;
+        }
+        if (name === "ryu" && o.material instanceof T.MeshStandardMaterial) {
+          const m = o.material;
+          if (m.name === "blueSteelBlade") m.emissive.setRGB(0.025, 0.42, 0.95);
+          if (m.name === "ionEdge" || m.name === "giltRune")
+            m.emissiveIntensity = 5;
+        }
         o.castShadow = true;
         o.receiveShadow = true;
       }
     });
     assets[name] = g;
   };
-  for (const name of ["ryu", "guard", "crawler", "container"])
-    void loadModel(name)
-      .then(invalidate)
-      .catch((e) => console.warn(name, e));
+  function placeholder() {
+    const g = new T.Group();
+    g.userData.placeholder = true;
+    g.add(
+      new T.Mesh(
+        new T.IcosahedronGeometry(4, 1),
+        new T.MeshStandardMaterial({
+          color: 0x407391,
+          metalness: 0.65,
+          roughness: 0.28,
+        }),
+      ),
+      new T.Mesh(
+        new T.TorusGeometry(5, 0.64),
+        new T.MeshStandardMaterial({ emissive: 0xff6019 }),
+      ),
+    );
+    return g;
+  }
   await Promise.all(
-    "floor_deck steel_girder overhead_pipe copper_pipe valve bracket chamber wall_block lab_backdrop crt"
-      .split(" ")
-      .map(loadModel),
+    __MODELS__.map((m) =>
+      loadModel(m.id).catch(() => (assets[m.id] = placeholder())),
+    ),
   );
+  for (const id of [
+    ...Object.keys(sizes),
+    "ryu",
+    "crt",
+    "lab_backdrop",
+    "specimen",
+    "fg_truss",
+    "boss_mantis",
+    "boss_arena_act1",
+    "pickup_orb",
+    "door_airlock",
+  ])
+    assets[id] ??= placeholder();
   const crt = assets.crt,
     world = new T.Group();
   scene.add(crt, world);
@@ -239,19 +173,6 @@ export async function stage(
   tex.magFilter = T.NearestFilter;
   tex.minFilter = T.NearestFilter;
   tex.generateMipmaps = false;
-  const overlay = new T.Scene(),
-    flat = new T.OrthographicCamera(-1, 1, 1, -1, 0, 2);
-  flat.position.z = 1;
-  overlay.add(
-    new T.Mesh(
-      new T.PlaneGeometry(2, 2),
-      new T.MeshBasicMaterial({
-        map: tex,
-        toneMapped: false,
-        depthTest: false,
-      }),
-    ),
-  );
   const glass = new T.PlaneGeometry(201, 188, 48, 40),
     v = glass.attributes.position;
   for (let i = 0; i < v.count; i++)
@@ -261,14 +182,23 @@ export async function stage(
     glass,
     new T.MeshBasicMaterial({ map: tex, toneMapped: false }),
   );
+  screen.material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <map_fragment>",
+      "#include <map_fragment>\ndiffuseColor.rgb*=1.12+.075*sin(vMapUv.y*1507.96);",
+    );
+  };
   screen.position.y = 3;
   const sheen = new T.Mesh(
     glass,
     new T.MeshPhysicalMaterial({
       transparent: true,
-      opacity: 0.065,
-      roughness: 0.21,
-      metalness: 1,
+      opacity: 0.026,
+      depthWrite: false,
+      color: 0x799aba,
+      roughness: 0.86,
+      metalness: 0.04,
+      envMapIntensity: 0.12,
     }),
   );
   sheen.position.set(0, 3, 0.1);
@@ -293,7 +223,7 @@ export async function stage(
     indices: number[] = [];
   for (let i = 0; i <= 72; i++) {
     const u = i / 72,
-      a = -0.79 + u * 1.97,
+      a = -0.22 + u * 1.35,
       taper = Math.sin(Math.PI * u);
     for (const [j, depth] of [1, 0.36, 0.09, 0].entries()) {
       const r = 31 - depth * 8 * taper;
@@ -361,14 +291,19 @@ export async function stage(
     ),
     halo = new T.Mesh(new T.RingGeometry(9, 10, 40), glow(0x50ffda));
   world.add(sparks, halo);
-  const pixels = new T.InstancedMesh(
-    new T.BoxGeometry(1, 1, 1),
-    new T.MeshStandardMaterial({ roughness: 0.58 }),
-    70000,
-  );
-  pixels.frustumCulled = false;
+  let pixels: T.InstancedMesh | undefined;
+  function voxelPool() {
+    const pixels = new T.InstancedMesh(
+      new T.BoxGeometry(1, 1, 1),
+      new T.MeshStandardMaterial({ roughness: 0.58 }),
+      70000,
+    );
+    pixels.frustumCulled = false;
+    world.add(pixels);
+    return pixels;
+  }
   sparks.frustumCulled = false;
-  world.add(pixels);
+
   const transform = new T.Object3D(),
     color = new T.Color();
   let blackBackdrop = false;
@@ -380,6 +315,7 @@ export async function stage(
     index: number,
     z: number,
   ) {
+    if (!pixels) return;
     const rgb = d.rgb[(d.lines[y]?.palette ?? d.palette)[index] & 63];
     if (blackBackdrop && z < 0 && rgb === 0) return;
     const depth = 1 + (index & 3) * 0.3;
@@ -394,6 +330,7 @@ export async function stage(
   }
   const pools = new Map<string, T.Group>(),
     batches = new Map<string, T.InstancedMesh[]>();
+  const matrix = new T.Matrix4();
   function moduleAt(
     name: string,
     x: number,
@@ -406,10 +343,14 @@ export async function stage(
     let batch = batches.get(name);
     if (!batch) {
       batch = [];
+      assets[name].updateMatrixWorld(true);
       assets[name].traverse((o) => {
         if (o instanceof T.Mesh) {
-          const m = new T.InstancedMesh(o.geometry, o.material, 1100);
+          const mat = o.material;
+
+          const m = new T.InstancedMesh(o.geometry, mat, 1024);
           m.frustumCulled = false;
+          m.userData.local = o.matrixWorld.clone();
           m.count = 0;
           m.receiveShadow = true;
           m.castShadow = name !== "wall_block";
@@ -420,12 +361,14 @@ export async function stage(
       batches.set(name, batch);
     }
     transform.position.set(x, 120 - y, z);
-    transform.scale.set(w, h, 1);
+    transform.scale.set(w, h, name === "chamber" ? 2.5 : 1);
     transform.rotation.z = angle;
     transform.updateMatrix();
     for (const m of batch) {
-      m.setMatrixAt(m.count++, transform.matrix);
-      m.instanceMatrix.needsUpdate = true;
+      m.setMatrixAt(
+        m.count++,
+        matrix.multiplyMatrices(transform.matrix, m.userData.local),
+      );
     }
     transform.rotation.z = 0;
   }
@@ -434,6 +377,103 @@ export async function stage(
     world.add(o);
     return o;
   });
+  const cells = new Map<number, State["playfield"][number]>(),
+    used = new Set<number>(),
+    focus = new T.Vector3();
+  const bossModel = assets.boss_mantis.clone(),
+    arena = assets.boss_arena_act1.clone(),
+    truss = assets.fg_truss.clone();
+  arena.position.set(128, 0, -72);
+  arena.scale.setScalar(1.17);
+  const steam = Array.from(
+    { length: 12 },
+    () =>
+      new T.Sprite(
+        new T.SpriteMaterial({
+          map: glowMap,
+          color: 0x95cdff,
+          transparent: true,
+          opacity: 0.08,
+          depthWrite: false,
+          blending: T.AdditiveBlending,
+        }),
+      ),
+  );
+  world.add(bossModel, arena, truss, ...steam);
+  const updateBoss = mantis(world, bossModel, D);
+  const bolt = new T.Group();
+  bolt.add(
+    new T.Mesh(
+      new T.IcosahedronGeometry(3, 2),
+      new T.MeshStandardMaterial({
+        emissive: new T.Color(4, 0.15, 0.04),
+        metalness: 0.6,
+      }),
+    ),
+  );
+  assets.boss_projectile = bolt;
+  // Each strip records the vertical extent of a visible tile column.
+  const columns = () => ({
+    top: new Int16Array(33),
+    bottom: new Int16Array(33),
+  });
+  const doors = columns(),
+    signs = columns(),
+    tanks = columns();
+  const panel = document.createElement("canvas");
+  panel.width = 256;
+  panel.height = 96;
+  const pen = panel.getContext("2d")!;
+  pen.fillStyle = "#071a23";
+  pen.fillRect(0, 0, 256, 96);
+  pen.strokeStyle = "#66ffed";
+  pen.lineWidth = 5;
+  pen.strokeRect(4, 4, 248, 88);
+  pen.fillStyle = "#aafff9";
+  pen.font = "bold 76px Arial";
+  pen.fillText("EXIT", 20, 75);
+  pen.fillStyle = "#ff3247";
+  pen.fillRect(211, 24, 20, 48);
+  const map = new T.CanvasTexture(panel);
+  map.colorSpace = T.SRGBColorSpace;
+  const sign = new T.Group();
+  sign.add(
+    new T.Mesh(
+      new T.PlaneGeometry(1, 1),
+      new T.MeshBasicMaterial({ map, color: new T.Color(1.7, 1.7, 1.7) }),
+    ),
+  );
+  assets.exit = sign;
+  // Prime the same lights, HDR target and shader variants used by the stage.
+  // In particular, the untextured plasma bolt first appears mid-combat.
+  if (!perf.software) {
+    const warm = new T.Group();
+    for (const [id, asset] of Object.entries(assets)) {
+      if (
+        id === "crt" ||
+        id === "lab_backdrop" ||
+        (id.startsWith("boss_") && id !== "boss_projectile")
+      )
+        continue;
+      if (id in sizes && id !== "vertical") moduleAt(id, 128, 120, 0);
+      else warm.add(asset);
+    }
+    warm.position.x = 128;
+    world.add(warm);
+    cam.position.set(128, 0, D);
+    const target = composer.readBuffer;
+    renderer.setRenderTarget(target);
+    try {
+      await renderer.compileAsync(scene, cam);
+      renderer.render(scene, cam);
+    } finally {
+      renderer.setRenderTarget(null);
+      world.remove(warm);
+      warm.clear();
+      for (const batch of batches.values()) for (const m of batch) m.count = 0;
+    }
+  }
+  const grip = new T.Vector3();
   return (
     d: Debug,
     state: State | undefined,
@@ -445,28 +485,79 @@ export async function stage(
     pickupAge: number,
   ) => {
     const theater = state ? state.presentationMode === "theater" : !voxel,
-      stage = state?.presentationMode === "stage3d";
+      stage = !!state && !theater && !voxel;
+    const tankLight = atmosphereAt(
+      stage ? state!.theme : "theater",
+      d.frame,
+      stage,
+      state?.worldX,
+    );
     blackBackdrop = !theater && !stage;
     background.setHex(blackBackdrop ? 0 : 0x080e1d);
     crt.visible = theater;
     world.visible = !theater;
-    tex.needsUpdate = theater || !!state?.splitY;
+    tex.needsUpdate = theater;
     const hero = state?.hero,
-      focus =
-        close && hero
-          ? new T.Vector3(hero.x + hero.facing * 10, 120 - hero.y, 4)
-          : new T.Vector3(theater ? 0 : 128, 0, 0);
+      boss = state?.boss,
+      target = document
+        .querySelector<HTMLSelectElement>("#portrait")!
+        .value.startsWith("1-")
+        ? boss
+        : hero;
+    const portrait =
+      stage &&
+      close &&
+      !!target &&
+      !!document.querySelector<HTMLSelectElement>("#portrait")!.value;
+    // Leave the top 42 pixels clear for the HUD, including the raised blade and wings.
+    if (portrait && target === boss)
+      focus.set(target.x, 120 - target.y + 31, 0);
+    else if (portrait && hero?.action === "slash")
+      focus.set(
+        hero.x + 10 * hero.facing * Math.cos(yaw),
+        120 - hero.y + 14,
+        0,
+      );
+    else if (close && target) focus.set(target.x, 120 - target.y + 2, 0);
+    else focus.set(theater ? 0 : 128, 0, 0);
     cam.position
-      .set(400 * Math.sin(yaw), 400 * Math.sin(pitch), 400 * Math.cos(yaw))
+      .setFromSphericalCoords(D, Math.PI / 2 - pitch, portrait ? 0 : yaw)
       .add(focus);
     cam.lookAt(focus);
-    cam.zoom = zoom;
+    cam.zoom = close && !target ? 1 : zoom;
     cam.updateProjectionMatrix();
     key.target.position.copy(focus);
     key.target.updateMatrixWorld();
     key.position.set(-90, 170, 160).add(focus);
     if (!theater) {
-      pixels.count = 0;
+      if (voxel) pixels ??= voxelPool();
+      if (pixels) {
+        pixels.visible = voxel;
+        pixels.count = 0;
+      }
+      const frame = d.frame;
+      arena.visible =
+        !portrait && stage && !!state?.isBossRoom && state.act === 1;
+      updateBoss(
+        state,
+        portrait,
+        stage && state?.act === 1 && (!portrait || target === boss),
+        yaw,
+      );
+      truss.visible = stage && !close && state?.theme !== "canyon";
+      truss.position.set(
+        317 - (((((state?.worldX ?? 0) * 1.2) % 380) + 380) % 380),
+        -104,
+        54,
+      );
+      steam.forEach((o, i) => {
+        o.visible = !portrait && stage && state?.theme === "lab";
+        const a = (frame + i * 13) % 140;
+        o.position.set(55 + 12 * Math.sin(i + a * 0.02), -110 + a * 0.62, 38);
+        o.scale.setScalar(12 + a * 0.28);
+        o.material.opacity = 0.09 * (1 - a / 140);
+      });
+
       flash.intensity = 0;
       sparks.count = 0;
       halo.visible = trail.visible = false;
@@ -475,24 +566,109 @@ export async function stage(
       batches.forEach((b) => b.forEach((m) => (m.count = 0)));
       const scroll = state?.scrollX ?? 0;
       back.forEach((o, i) => {
-        o.visible = stage;
-        o.position.set(i * 128 - (scroll % 128), -18, -48);
+        o.visible = stage && !arena.visible && state?.theme !== "canyon";
+        o.scale.setScalar(1.26);
+        o.position.set(
+          (i - 1) * 161 - (((state?.worldX ?? scroll) * 0.36) % 161),
+          -18,
+          -122,
+        );
       });
-      const tiles = state?.playfield ?? grid(d, false);
-      const cells = new Map(tiles.map((t) => [t.y * 512 + t.x, t]));
-      const used = new Set<number>();
+      const tiles = portrait ? [] : (state?.playfield ?? grid(d, false));
+      cells.clear();
+      used.clear();
+      for (const c of [doors, signs, tanks]) {
+        c.top.fill(256);
+        c.bottom.fill(0);
+      }
+      const origin = tiles[0]?.x ?? 0;
+      for (const t of tiles) {
+        cells.set(t.y * 512 + t.x, t);
+        if (t.semantic !== "door" && t.semantic !== "specimen") continue;
+        const id = t.tile & 255;
+        const c =
+          t.semantic === "specimen"
+            ? tanks
+            : id === 0xac || id === 0xb1
+              ? signs
+              : doors;
+        const i = (t.x - origin) >> 3;
+        c.top[i] = Math.min(c.top[i], t.y);
+        c.bottom[i] = Math.max(c.bottom[i], t.y + 8);
+      }
+      function place(c: typeof doors, gap: number) {
+        for (let i = 0; i < 33; i++) {
+          if (!c.bottom[i]) continue;
+          const first = i;
+          let top = c.top[i],
+            bottom = c.bottom[i];
+          // Airlock jambs can be separated from the central seam by two blank tiles.
+          for (let j = i + 1; j < 33 && j <= i + gap + 1; j++) {
+            if (!c.bottom[j] || c.top[j] > bottom || c.bottom[j] < top)
+              continue;
+            top = Math.min(top, c.top[j]);
+            bottom = Math.max(bottom, c.bottom[j]);
+            i = j;
+          }
+          const x = origin + 4 * (first + i + 1),
+            y = (top + bottom) / 2;
+          const z =
+            c === doors ? -12 : c === signs ? -4 : arena.visible ? -19 : -12;
+          // Project each recessed pivot back onto its NES pixel center.
+          const k = 1 - z / D,
+            cx = 128 + (x - 128) * k,
+            cy = 120 + (y - 120) * k;
+          if (c === doors) moduleAt("door_airlock", cx, cy, z, k, k);
+          else if (c === signs) moduleAt("exit", cx, cy, z, 25 * k, 9 * k);
+          else {
+            moduleAt(
+              "chamber",
+              cx,
+              arena.visible ? cy : cy - 5 * k,
+              z,
+              (arena.visible ? 5.8 : 7.5) * k,
+              (arena.visible ? 8 : 8.5) * k,
+            );
+            tankLight.position.set(x, 120 - y, 7);
+          }
+        }
+      }
+      if (stage) {
+        place(doors, 2);
+        place(signs, 0);
+        place(tanks, 0);
+      }
       function family(t: (typeof tiles)[number]) {
         const id = t.tile & 255;
         switch (t.semantic) {
+          case "door":
+            return;
           case "rock":
             return "floor_deck";
           case "steel":
             return "steel_girder";
           case "wall":
-            return t.palette === 2 ? "wall_block" : "chamber";
+            return "wall_block";
+          case "chamber":
+            return;
+          case "unknown":
+            if (state?.theme === "canyon")
+              return t.palette === 3 &&
+                ((id >= 0x50 && id <= 0x5f) ||
+                  (state.stageId === "2-1" &&
+                    id >= 0xbd &&
+                    id !== 0xbe &&
+                    id <= 0xcb))
+                ? "floor_deck"
+                : undefined;
+            return "wall_block";
           case "pipe":
             if (t.palette === 1)
-              return id === 0xbe ? "bracket" : "overhead_pipe";
+              return id === 0xbe
+                ? "bracket"
+                : [0xc1, 0xc3, 0xc4, 0xc6].includes(id)
+                  ? "overhead_pipe"
+                  : "vertical";
             if ([0xd9, 0xa0, 0xdb, 0xa2].includes(id)) return "valve";
             return [0xc1, 0xc3, 0xc4, 0xc6].includes(id)
               ? "copper_pipe"
@@ -560,6 +736,7 @@ export async function stage(
             continue;
           }
         }
+        if (stage) continue;
         const data = d.sampleTile(t.tile, t.clipTop);
         for (let row = t.clipTop; row < t.clipBottom; row++) {
           for (let i = 0, j; i < 8; i = j) {
@@ -572,26 +749,42 @@ export async function stage(
         }
       }
       let lamp = 0;
-      const sprites = state ? [...state.rawSprites] : d.oam;
-
-      if (state && hero)
+      const sprites = voxel ? d.oam : [];
+      if (stage && state && hero)
         for (const a of [hero, ...state.entities]) {
-          if (!a.isSpecializedModel || !a.oamIndices.length) continue;
-          const asset = assets[a === hero ? "ryu" : a.kind];
-          if (!asset) {
-            for (const i of a.oamIndices) sprites.push(d.oam[i]);
+          if (
+            a !== hero &&
+            (a.kind === "boss_mantis" ||
+              a.kind === "explosion" ||
+              (!a.oamIndices.length &&
+                !["flyer", "gunner", "boss_projectile"].includes(a.kind)))
+          )
             continue;
-          }
-          const id = a.kind + a.slot;
+          const name =
+            a === hero
+              ? "ryu"
+              : (a.kind === "projectile" ? "ninpo_" + hero.ninpoType : a.kind)
+                  .replace("vacuum_wave", "vacuum")
+                  .replace("invincible_wheel", "fire_wheel");
+          const asset =
+            assets[name] ?? assets["ninpo_" + name] ?? assets.pickup_orb;
+          const id = name + a.slot;
           let model = pools.get(id);
           if (!model) {
             model = asset.clone();
+            if (a === hero) blades(model, hero.swordLevel === 2);
             if (a === hero || a.kind === "guard") {
               const contact = new T.Sprite(contactMaterial);
-              contact.name = "contactShadow";
+
               contact.scale.set(34, 4.6, 1);
-              contact.position.set(0, -18.2, 5.8);
-              model.add(contact);
+              let anchor = model.getObjectByName("contactShadow");
+              if (!anchor) {
+                anchor = new T.Group();
+                anchor.name = "contactShadow";
+                anchor.position.set(0, -18.2, 5.8);
+                model.add(anchor);
+              }
+              anchor.add(contact);
             }
             if (a.kind === "container") {
               const mist = new T.Sprite(aura);
@@ -601,30 +794,41 @@ export async function stage(
             world.add(model);
             pools.set(id, model);
           }
-          model.visible = true;
-          pose(model, a, state);
+          model.visible = !portrait || a === target;
+          if (a === hero) model.rotation.y = portrait ? -yaw : 0;
+          pose(model, a, state, tiles);
+          if (name.startsWith("ninpo_")) model.rotation.z = d.frame * 0.24;
+          if (portrait) continue;
           if (a.kind === "container" && lamp < 4) {
             const l = lamps[lamp++];
             l.position.copy(model.position);
             l.position.z += 8;
             l.intensity = 210 + 90 * Math.sin(d.frame * 0.22);
           }
-          if (a === hero && hero.action === "slash") {
+          if (
+            !model.userData.placeholder &&
+            a === hero &&
+            hero.action === "slash"
+          ) {
             trail.visible = true;
             trail.children.forEach((m, i) => {
-              const theta = -0.62 + ((i * 13 + d.frame) % 38) * 0.047,
+              const theta = -0.2 + ((i * 13 + d.frame) % 38) * 0.035,
                 r = 27 + ((i * 7 + d.frame) % 10);
               m.position.set(r * Math.cos(theta), r * Math.sin(theta), 0.2);
               m.rotation.z = theta + 1.5;
             });
-            const grip = model
-              .getObjectByName("swordPivot")!
-              .getWorldPosition(new T.Vector3());
+            model.getObjectByName("swordPivot")!.getWorldPosition(grip);
+            const sf = Math.max(0, Math.min(3, hero.slashFrame));
             const arcY =
-              hero.typeId === 0x0f || hero.typeId === 0x12 ? grip.y : 121 - a.y;
+              hero.typeId === 0x0f ||
+              [0x12, 0x13, 0x14, 0x15].includes(hero.typeId)
+                ? grip.y
+                : 121 - a.y;
             trail.position.set(a.x + 5 * a.facing, arcY, 14);
-            trail.scale.x = a.facing;
-            trail.rotation.z = a.facing * (3 - hero.slashFrame) * 0.29;
+            const size = hero.swordLevel === 2 ? 1.4263 : 1;
+            trail.scale.set(a.facing * size, size, 1);
+            bladeGlow.color.setRGB(size > 1 ? 2 : 1, 1.65, 2.45);
+            trail.rotation.z = a.facing * (3 - sf) * 0.19;
             flash.position.set(a.x + 22 * a.facing, arcY, 17);
             flash.color.setHex(0x47dcff);
             flash.intensity = 720;
@@ -638,17 +842,26 @@ export async function stage(
             relief(d, y, s.x + (i & 7), 1, p, 16 - s.index * 0.025);
         });
       }
-      pixels.instanceMatrix.needsUpdate = true;
-      if (pixels.instanceColor) pixels.instanceColor.needsUpdate = true;
-      if (state && hero) {
+      if (pixels && voxel) pixels.instanceMatrix.needsUpdate = true;
+      if (pixels?.instanceColor) pixels.instanceColor.needsUpdate = true;
+      if (!portrait && state && hero && boss?.hp !== 0) {
         const event = state.events.find(
           (e) => e.type !== "slash" && e.type !== "jump",
         );
         const blast = state.entities.find((e) => e.kind === "explosion");
-        if (event || blast || hero.action === "hurt" || pickupAge < 10) {
-          const target = event
-            ? (state.entities.find((a) => a.slot === event.slot) ?? hero)
-            : (blast ?? hero);
+
+        if (
+          boss?.hitFlash ||
+          event ||
+          blast ||
+          hero.action === "hurt" ||
+          pickupAge < 10
+        ) {
+          const target = boss?.hitFlash
+            ? { x: bossModel.position.x, y: 120 - bossModel.position.y }
+            : event
+              ? (state.entities.find((a) => a.slot === event.slot) ?? hero)
+              : (blast ?? hero);
           const pickup = pickupAge < 10,
             hurt = event?.type === "hurt" || hero.action === "hurt";
           flash.color.setHex(hurt ? 0xff1329 : pickup ? 0x32ffd1 : 0xff7824);
@@ -676,20 +889,18 @@ export async function stage(
         }
       }
     }
-    renderer.render(scene, cam);
-    if (state?.splitY) {
-      // Composite the exact PPU rows in the same framebuffer, independent of camera.
-      renderer.autoClear = false;
-      renderer.setScissorTest(true);
-      renderer.setScissor(
-        0,
-        canvas.height - state.splitY * 3,
-        canvas.width,
-        state.splitY * 3,
-      );
-      renderer.render(overlay, flat);
-      renderer.setScissorTest(false);
-      renderer.autoClear = true;
-    }
+    if (stage)
+      for (const batch of batches.values())
+        for (const mesh of batch) {
+          mesh.visible = mesh.count > 0;
+          if (mesh.count) {
+            mesh.instanceMatrix.clearUpdateRanges();
+            mesh.instanceMatrix.addUpdateRange(0, mesh.count * 16);
+            mesh.instanceMatrix.needsUpdate = true;
+          }
+        }
+    const start = performance.now();
+    composer.render();
+    return performance.now() - start;
   };
 }

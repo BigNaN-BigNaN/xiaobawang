@@ -1,6 +1,36 @@
+import { connect } from "./ui/audio";
+import { resource, offline } from "./ui/resources";
+import { hud } from "./ui/hud";
+declare const __ROMS__: typeof import("../public/roms/manifest.json");
+const libraryItems = __ROMS__;
+import { portals, observeVisit, resetVisits } from "./ui/warps";
+const perf = {
+  renderer: "",
+  software: false,
+  steps: 0,
+  simMs: 0,
+  simTotalMs: 0,
+  prepMs: 0,
+  scriptMs: 0,
+  renderMs: 0,
+  totalMs: 0,
+  maxScriptMs: 0,
+  peakFrame: 0,
+  peakSimMs: 0,
+  peakPrepMs: 0,
+  frames: 0,
+  ms: 0,
+  max: 0,
+  fps: 0,
+  over12: 0,
+};
+let sample = performance.now(),
+  samples = 0,
+  pixel = false;
 import "./ui/style.css";
 import { el, inspect } from "./ui/debug";
 import { createCore } from "./emulator";
+import crossing from "../replays/ng3-act1-full.json";
 import showcase from "../replays/ng3-act1-1-showcase.json";
 import { adapterFor, createFallbackFrameState } from "./emulator/ng3";
 import { loadCartridge } from "./cartridge";
@@ -12,7 +42,7 @@ import type {
   SaveState,
 } from "./shared";
 import { stage } from "./remaster";
-Object.assign(window, { fc: { createCore, loadCartridge } });
+Object.assign(window, { fc: { perf, createCore, loadCartridge } });
 const input = (id: string) => el<HTMLInputElement>(id),
   canvas = (id: string) => el<HTMLCanvasElement>(id);
 const nes = canvas("nes"),
@@ -34,12 +64,16 @@ let playing = false,
   passed = 0;
 let replay: ReturnType<typeof parseReplay> | undefined,
   recording: { start: SaveState; inputs: number[] } | undefined,
-  saved: { data: SaveState; kills: number } | undefined;
+  slots = new Map<string, { data: SaveState; kills: number }>();
+const cache = new Map<
+  number,
+  { data: SaveState; kills: number; passed: number; mask: number }
+>();
+let cached: typeof replay;
+
 const warn = (e: unknown) =>
   (el("warn").textContent = e instanceof Error ? e.message : String(e));
-stage(canvas("gl"), nes, () => {
-  if (render && !busy) draw();
-})
+stage(canvas("gl"), nes, perf)
   .then((r) => {
     render = r;
     draw();
@@ -47,19 +81,25 @@ stage(canvas("gl"), nes, () => {
   .catch((e) => warn("3D 初始化失败，原版仍可用 " + e));
 let audio: AudioContext | undefined,
   gain: GainNode | undefined,
-  next = 0,
+  feed: ((a: Float32Array) => void) | undefined,
   muted = false;
 function sound() {
   if (!audio) {
-    audio = new AudioContext();
+    audio = new AudioContext({ sampleRate: 44100 });
     gain = audio.createGain();
     gain.connect(audio.destination);
+    void connect(audio, gain).then((fn) => (feed = fn));
     volume();
   }
   if (audio.state === "suspended") void audio.resume();
 }
 function volume() {
-  if (gain) gain.gain.value = muted ? 0 : +input("volume").value / 100;
+  if (gain)
+    gain.gain.setTargetAtTime(
+      muted ? 0 : +input("volume").value / 100,
+      audio!.currentTime,
+      0.01,
+    );
 }
 input("volume").oninput = volume;
 el("mute").onclick = () => {
@@ -70,16 +110,13 @@ el("mute").onclick = () => {
 function queue(samples: Float32Array) {
   if (!audio || !gain || !samples.length || muted || audio.state !== "running")
     return;
-  const b = audio.createBuffer(1, samples.length, 44100),
-    s = audio.createBufferSource();
-  b.getChannelData(0).set(samples);
-  s.buffer = b;
-  s.playbackRate.value = speed();
-  s.connect(gain);
-  next = Math.max(next, audio.currentTime + 0.012);
-  if (next > audio.currentTime + 0.2) return;
-  s.start(next);
-  next += b.duration / speed();
+  const rate = speed();
+  if (rate === 1) feed?.(samples);
+  else {
+    const out = new Float32Array(Math.round(samples.length / rate));
+    for (let i = 0; i < out.length; i++) out[i] = samples[Math.floor(i * rate)];
+    feed?.(out);
+  }
 }
 addEventListener("pointerdown", sound);
 const keys: Record<string, number> = {
@@ -101,8 +138,57 @@ const keys: Record<string, number> = {
 };
 const held = new Map<string | number, number>(),
   pad = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-bit]"));
+let capture = -1,
+  gameMask = 0;
+try {
+  const stored = localStorage.getItem("fc.keys");
+  if (stored) {
+    const parsed = JSON.parse(stored);
+    for (const k in keys) delete keys[k];
+    Object.assign(keys, parsed);
+  }
+} catch {}
+function labels() {
+  el("bindings").replaceChildren();
+  ["A", "B", "SELECT", "START", "↑", "↓", "←", "→"].forEach((name, i) => {
+    const b = document.createElement("button");
+    b.textContent =
+      name +
+      " · " +
+      (i === capture
+        ? "按键…"
+        : Object.keys(keys)
+            .filter((k) => keys[k] === i)
+            .join("/") || "未绑定");
+    b.onclick = () => {
+      capture = i;
+      labels();
+    };
+    el("bindings").append(b);
+  });
+}
+labels();
+function poll() {
+  gameMask = 0;
+  const g = navigator.getGamepads?.().find(Boolean);
+  const name = g ? "手柄 · " + g.id : "手柄未连接";
+  if (el("gamepad").textContent !== name) el("gamepad").textContent = name;
+  if (!g) return;
+  [0, 1, 8, 9, 12, 13, 14, 15].forEach((b, i) => {
+    if (g.buttons[b]?.pressed) gameMask |= 1 << i;
+  });
+  const [x, y] = g.axes;
+  gameMask |=
+    (x < -0.5 ? 64 : x > 0.5 ? 128 : 0) | (y < -0.5 ? 16 : y > 0.5 ? 32 : 0);
+}
 function controls() {
-  return Array.from(held.values()).reduce((v, b) => v | (1 << b), 0);
+  let v = gameMask;
+  for (const bit of held.values()) v |= 1 << bit;
+  if ((core?.frame ?? 0) % 4 >= 2) {
+    if (input("turboA").checked) v &= ~1;
+    if (input("turboB").checked) v &= ~2;
+  }
+  return v;
 }
 function lights() {
   for (const b of pad)
@@ -112,6 +198,29 @@ function lights() {
     );
 }
 addEventListener("keydown", (e) => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/^F[1-5]$/.test(e.code)) {
+    e.preventDefault();
+    if (!e.repeat) {
+      input("slot").value = e.code.slice(1);
+      el(e.shiftKey ? "load" : "save").click();
+    }
+    return;
+  }
+  if (capture >= 0) {
+    e.preventDefault();
+    if (e.code !== "Escape") {
+      for (const k in keys) if (keys[k] === capture) delete keys[k];
+      keys[e.code] = capture;
+      try {
+        localStorage.setItem("fc.keys", JSON.stringify(keys));
+      } catch {}
+    }
+    capture = -1;
+    labels();
+    return;
+  }
+  if (playing && /^(Arrow|Space)/.test(e.code)) e.preventDefault();
   if (e.ctrlKey || e.metaKey || e.altKey || !(e.code in keys)) return;
   e.preventDefault();
   sound();
@@ -143,25 +252,28 @@ function draw() {
   img.data.set(core.rgba);
   ctx.putImageData(img, 0, 0);
 
+  hud(state, nes, pixel);
   const mode =
     state?.presentationMode ?? (voxel ? "voxel-fallback" : "theater");
   el("mode").textContent =
     mode === "theater"
       ? "CRT 剧场"
       : mode === "stage3d"
-        ? "ACT 1-1A　/　PBR"
+        ? "ACT " + state?.stageId + " / PBR"
         : "CHR 体素";
-  if (el("screens").dataset.view !== "2")
-    render?.(
-      debug,
-      state ?? (voxel ? createFallbackFrameState(debug) : undefined),
-      voxel,
-      (+input("yaw").value * Math.PI) / 180,
-      (+input("pitch").value * Math.PI) / 180,
-      +input("zoom").value / 100,
-      close,
-      debug.frame - lastPickup,
-    );
+  const renderMs =
+    el("screens").dataset.view === "2"
+      ? 0
+      : (render?.(
+          debug,
+          state ?? (voxel ? createFallbackFrameState(debug) : undefined),
+          voxel,
+          (+input("yaw").value * Math.PI) / 180,
+          (+input("pitch").value * Math.PI) / 180,
+          +input("zoom").value / 100,
+          close,
+          debug.frame - lastPickup,
+        ) ?? 0);
   lights();
   seek.disabled = !replay;
   seek.max = String(replay?.masks.length ?? 1);
@@ -185,10 +297,17 @@ function draw() {
   el("rec").classList.toggle("on", !!recording);
   el("voxel").hidden = !!state;
   if (el<HTMLDetailsElement>("debug").open) inspect(debug, state);
+  return renderMs;
+}
+function snapshot(c: EmulatorCore) {
+  return c.debug({ full: voxel || el<HTMLDetailsElement>("debug").open });
 }
 function refresh() {
+  resetVisits(false);
+  feed?.(new Float32Array());
+
   lastPickup = -Infinity;
-  debug = core!.debug();
+  debug = snapshot(core!);
   state = adapterFor(core!.cartridge.sha256)?.read(debug);
 }
 async function advance(audible = false) {
@@ -199,10 +318,17 @@ async function advance(audible = false) {
   }
   mask = replay ? replay.masks[idx++] : controls();
   recording?.inputs.push(mask);
+  const start = performance.now();
   core.step(mask);
   const prev = replay && idx === 1 ? undefined : debug;
-  debug = core.debug();
+  debug = snapshot(core);
   state = adapterFor(core.cartridge.sha256)?.read(debug, prev);
+  if (state) observeVisit(core, state);
+  if (audible) {
+    perf.simTotalMs += performance.now() - start;
+    perf.steps++;
+  }
+
   if (audible) queue(core.audio);
   const events = state?.events.map((e) => e.type) ?? [];
   if (events.includes("pickup")) lastPickup = debug.frame;
@@ -232,6 +358,10 @@ async function advance(audible = false) {
     }
     passed++;
   }
+  if (idx % 300 === 0) {
+    cache.set(idx, { data: core.save(), kills, passed, mask });
+    if (cache.size > 48) cache.delete(cache.keys().next().value!);
+  }
   if (idx === replay.masks.length) playing = false;
 }
 let last = performance.now(),
@@ -239,6 +369,10 @@ let last = performance.now(),
 const speed = () => parseFloat(input("speed").value);
 async function run(task: () => Promise<void>, clear = true) {
   if (busy) return;
+  const begin = performance.now();
+  if (!clear) {
+    perf.simTotalMs = perf.steps = 0;
+  }
   busy = true;
   if (clear) warn("");
   try {
@@ -251,14 +385,46 @@ async function run(task: () => Promise<void>, clear = true) {
     if (clear) {
       last = performance.now();
       debt = 0;
+      sample = last;
+      samples = 0;
+      perf.fps = 0;
     }
-    draw();
+    const prepStart = performance.now();
+    const renderMs = draw();
+    if (!clear) {
+      perf.renderMs = renderMs ?? 0;
+      const end = performance.now();
+      perf.totalMs = perf.ms = end - begin;
+      perf.simMs = perf.simTotalMs / Math.max(1, perf.steps);
+      perf.prepMs = end - prepStart - perf.renderMs;
+      perf.scriptMs = perf.simMs + perf.prepMs;
+      if (perf.scriptMs > perf.maxScriptMs) {
+        perf.maxScriptMs = perf.scriptMs;
+        perf.peakFrame = core?.frame ?? 0;
+        perf.peakSimMs = perf.simMs;
+        perf.peakPrepMs = perf.prepMs;
+      }
+      perf.max = Math.max(perf.max, perf.ms);
+      perf.frames++;
+      if (perf.scriptMs > 12) perf.over12++;
+      samples++;
+      if (end - sample >= 1000) {
+        perf.fps = (samples * 1000) / (end - sample);
+        sample = end;
+        samples = 0;
+      }
+    }
   }
 }
 function tick(now: number) {
   requestAnimationFrame(tick);
+  poll();
   if (!busy && playing && core) {
-    debt += Math.min(100, now - last) * 0.06 * speed();
+    const rate = speed();
+    // Bound catch-up work without skipping any emulated inputs.
+    debt += Math.max(0, Math.min(100, now - last)) * 0.06 * rate;
+    const limit = Math.ceil(2 * rate);
+    if (debt >= limit + 1) debt = limit + (debt % 1);
     if (debt >= 1)
       void run(async () => {
         while (debt >= 1 && playing) {
@@ -282,32 +448,36 @@ async function openCart(data: string | File, title: string) {
   protect();
   let blob: Blob;
   if (typeof data === "string") {
-    const res = await fetch(data);
+    const res = await resource(data);
     if (!res.ok || res.headers.get("content-type")?.includes("text/html"))
       throw Error("未找到卡带，请拖入本地 .nes 或 .zip");
     blob = await res.blob();
   } else blob = data;
   const cart = await loadCartridge(blob);
   core = await createCore(cart);
+  resetVisits(true);
   voxel = false;
   el("voxel").textContent = "CHR 体素";
   leave();
-  saved = undefined;
+  slots.clear();
   refresh();
   playing = true;
   el("title").textContent = title + "　 /　Mapper " + cart.mapper;
 }
-el("local").hidden = !import.meta.env.DEV;
+el("local").hidden = !!offline;
 el("local").onclick = () =>
   run(() => openCart("/__local-rom/ng3", "忍者龙剑传 3 · 黄泉方舟"));
 const library = el<HTMLSelectElement>("library");
-fetch("/roms/manifest.json")
-  .then((r) => r.json())
-  .then((list) => {
-    for (const item of list)
-      library.add(new Option(item.title + " · M" + item.mapper, item.url));
-  })
-  .catch(warn);
+for (const item of libraryItems)
+  library.add(new Option(item.title + " · M" + item.mapper, item.url));
+void run(async () => {
+  if (!offline)
+    try {
+      await openCart("/__local-rom/ng3", "忍者龙剑传 3 · 黄泉方舟");
+      return;
+    } catch {}
+  await openCart(libraryItems[0].url, libraryItems[0].title);
+});
 library.onchange = () => {
   const url = library.value,
     title = library.selectedOptions[0].text.split(" ·")[0];
@@ -317,10 +487,22 @@ library.onchange = () => {
 async function restart(target = 0) {
   if (!core) return;
   protect();
-  const init = replay?.replay.initialState;
+  if (cached !== replay) {
+    cache.clear();
+    cached = replay;
+  }
+  const start = Math.max(0, ...[...cache.keys()].filter((i) => i <= target));
+  const cp = cache.get(start);
+  const init = cp?.data ?? replay?.replay.initialState;
   if (init) await core.restore(init);
   else await core.reset();
   idx = kills = passed = mask = 0;
+  if (cp) {
+    idx = start;
+    kills = cp.kills;
+    passed = cp.passed;
+    mask = cp.mask;
+  }
   refresh();
   while (idx < target && replay) {
     await advance();
@@ -330,18 +512,21 @@ async function restart(target = 0) {
     }
   }
 }
-el("demo").onclick = () =>
-  run(async () => {
+function demo(script: typeof crossing | typeof showcase) {
+  return run(async () => {
     protect();
     if (core?.cartridge.sha256 !== showcase.romSha256) {
-      if (!import.meta.env.DEV)
+      if (!!offline)
         throw Error("请先拖入《忍者龙剑传 3》本地卡带，再点击示范回放");
       await openCart("/__local-rom/ng3", "忍者龙剑传 3 · 黄泉方舟");
     }
-    replay = parseReplay(showcase, core!.cartridge.sha256);
+    replay = parseReplay(script, core!.cartridge.sha256);
     await restart();
     playing = true;
   });
+}
+el("demo").onclick = () => demo(showcase);
+el("crossing").onclick = () => demo(crossing);
 function file(f?: File) {
   if (!f) return;
   void run(async () => {
@@ -403,11 +588,12 @@ seek.oninput = () => {
   el("count").textContent = seek.value + " / " + seek.max;
 };
 bind("save", () => {
-  saved = { data: core!.save(), kills };
+  slots.set(input("slot").value, { data: core!.save(), kills });
   warn("已存盘 F" + core!.frame);
 });
 bind("load", async () => {
   protect();
+  const saved = slots.get(input("slot").value);
   if (!saved) throw Error("暂无存盘");
   leave();
   await core!.restore(saved.data);
@@ -451,6 +637,7 @@ el("layouts")
 for (const id of ["yaw", "pitch", "zoom"]) input(id).oninput = draw;
 for (const id of ["action", "close", "resetCam"])
   el(id).onclick = () => {
+    input("portrait").value = "";
     close = id === "close";
     input("zoom").value = close ? "360" : "100";
     input("yaw").value = close ? "10" : "0";
@@ -458,8 +645,56 @@ for (const id of ["action", "close", "resetCam"])
     draw();
   };
 el("voxel").onclick = () => {
+  if (state) return;
   voxel = !voxel;
+  if (core) debug = snapshot(core);
   el("voxel").textContent = voxel ? "CRT 剧场" : "CHR 体素";
   draw();
 };
-el<HTMLDetailsElement>("debug").ontoggle = draw;
+el<HTMLDetailsElement>("debug").ontoggle = () => {
+  if (core) debug = snapshot(core);
+  draw();
+};
+el("full").onclick = () => el("screens").requestFullscreen().catch(warn);
+el("hudMode").onclick = () => {
+  pixel = !pixel;
+  el("hudMode").textContent = pixel ? "原版像素 HUD" : "高清 HUD";
+  draw();
+};
+input("portrait").onchange = () => {
+  const [boss, angle] = input("portrait").value.split("-");
+  if (angle && !(boss === "1" ? state?.boss : state?.hero)) {
+    input("portrait").value = "";
+    warn("当前帧未检测到该角色");
+    return;
+  }
+  close = !!angle;
+  input("yaw").value = String(
+    Number(angle || 0) *
+      (boss === "1" ? (state?.boss?.facing ?? 1) : (state?.hero?.facing ?? 1)),
+  );
+  input("pitch").value = "0";
+  input("zoom").value = close
+    ? boss === "1"
+      ? "195"
+      : state?.hero?.action === "slash"
+        ? "255"
+        : "480"
+    : "100";
+  draw();
+};
+portals((fn) =>
+  run(async () => {
+    protect();
+    if (!core || !state) throw Error("请先载入目标卡带");
+    playing = false;
+    input("portrait").value = "";
+    close = false;
+    input("yaw").value = input("pitch").value = "0";
+    input("zoom").value = "100";
+    await fn(core);
+    leave();
+    refresh();
+    playing = true;
+  }),
+);

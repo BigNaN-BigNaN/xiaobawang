@@ -1,4 +1,4 @@
-﻿import { NES } from "@nesjs/core";
+import { NES } from "@nesjs/core";
 import type {
   Cartridge,
   EmulatorCore,
@@ -12,26 +12,27 @@ export async function createCore(cart: Cartridge): Promise<EmulatorCore> {
   await core.reset();
   return core;
 }
-function encode(data: Uint8Array) {
-  let s = "";
-  for (let i = 0; i < data.length; i += 8192)
-    s += String.fromCharCode(...data.subarray(i, i + 8192));
-  return btoa(s);
+import { pack, unpack, encode } from "./snapshot";
+
+function equalBytes(a: Uint8Array, b: ArrayLike<number>) {
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
+  return true;
 }
 class Core implements EmulatorCore {
   constructor(readonly cartridge: Cartridge) {}
   private nes!: NES;
-  private inputs: number[] = [];
+  private count = 0;
+  private rgb: number[] = [];
   private samples: number[] = [];
   private lines: Raster[] = [];
   rgba: Uint8Array = new Uint8Array(256 * 240 * 4);
   audio: Float32Array = new Float32Array();
   get frame() {
-    return this.inputs.length;
+    return this.count;
   }
   async reset() {
     const n = (this.nes = new NES({ audioSampleRate: 44100 }));
-    this.inputs = [];
+    this.count = 0;
     this.lines = [];
     this.rgba = new Uint8Array(245760);
     this.audio = new Float32Array();
@@ -43,6 +44,24 @@ class Core implements EmulatorCore {
     await n.loadROM(new Uint8Array(this.cartridge.bytes));
     // Isolate the version-pinned core's private raster data here. ppuRead clocks A12!
     const { ppu: p, mapper: m } = n as any;
+    this.rgb = n.getPalette().map((c) => c & 0xffffff);
+    // Snapshot physical tables lazily. Mirrored pages share one immutable
+    // copy until a PPU write. Never call ppuRead (MMC3 A12 side effects).
+    const pages = new Map<number[], Uint8Array>();
+    const write = m.ppuWrite.bind(m);
+    m.ppuWrite = (addr: number, value: number) => {
+      const a = addr & 0x3fff;
+      if (a >= 0x2000 && a < 0x3f00) pages.delete(m["nt" + ((a >> 10) & 3)]);
+      write(addr, value);
+    };
+    function page(t: number[]) {
+      let copy = pages.get(t);
+      if (!copy) {
+        copy = Uint8Array.from(t);
+        pages.set(t, copy);
+      }
+      return copy;
+    }
     const clock = p.clockLine.bind(p);
     p.clockLine = (y: number) => {
       if (y >= 0 && y < 240) {
@@ -60,10 +79,16 @@ class Core implements EmulatorCore {
           prev && prev.banks.every((b, i) => m.chr_map[i] === b * 1024)
             ? prev.banks
             : Array.from(m.chr_map as number[], (b) => b / 1024);
+        if (!y) pages.clear();
+        const old = prev?.nametables;
         const nametables =
-          prev && y % 8 !== 0 && banks === prev.banks
-            ? prev.nametables
-            : [m.nt0, m.nt1, m.nt2, m.nt3].map((t) => Uint8Array.from(t));
+          old &&
+          pages.get(m.nt0) === old[0] &&
+          pages.get(m.nt1) === old[1] &&
+          pages.get(m.nt2) === old[2] &&
+          pages.get(m.nt3) === old[3]
+            ? old
+            : [page(m.nt0), page(m.nt1), page(m.nt2), page(m.nt3)];
         this.lines[y] = {
           y,
           x,
@@ -72,7 +97,10 @@ class Core implements EmulatorCore {
           bg: p.bgpattern ? 256 : 0,
           sprite: p.sprpattern ? 256 : 0,
           height: p.spritesize ? 16 : 8,
-          palette: Uint8Array.from(p.pal),
+          palette:
+            prev && equalBytes(prev.palette, p.pal)
+              ? prev.palette
+              : p.pal.slice(),
           nametables,
         };
       }
@@ -82,27 +110,29 @@ class Core implements EmulatorCore {
   step(mask = 0) {
     if (!Number.isInteger(mask) || mask < 0 || mask > 255)
       throw Error("invalid button mask");
-    this.samples = [];
+    this.samples.length = 0;
     this.lines = [];
     this.nes.setInput(1, mask);
     this.nes.runFrame();
-    this.inputs.push(mask);
+    this.count++;
     this.audio = Float32Array.from(this.samples);
   }
-  debug(): EmulatorDebugSnapshot {
+  debug({ full = true }: { full?: boolean } = {}): EmulatorDebugSnapshot {
     const { mapper: m, ppu: p, cpuram, cpu } = this.nes as any;
     const lines = this.lines,
-      chr = m.cram ? Uint8Array.from(m.cram) : m.chr;
+      chr = m.cram || m.haschrram ? Uint8Array.from(m.cram ?? m.chr) : m.chr;
     const chrBanks = Array.from(m.chr_map as number[], (v) => v / 1024);
     return {
       frame: this.frame,
       ram: Uint8Array.from(cpuram.wram),
-      cpu: { ...cpu.getCPUState() },
-      ppu: Object.fromEntries(
-        Object.entries(p).filter(
-          ([, v]) => typeof v === "number" || typeof v === "boolean",
-        ),
-      ) as Record<string, number | boolean>,
+      cpu: !full ? {} : { ...cpu.getCPUState() },
+      ppu: !full
+        ? {}
+        : (Object.fromEntries(
+            Object.entries(p).filter(
+              ([, v]) => typeof v === "number" || typeof v === "boolean",
+            ),
+          ) as Record<string, number | boolean>),
       oam: Array.from({ length: 64 }, (_, index) => {
         const k = index * 4,
           y = p.OAM[k] + 1;
@@ -116,9 +146,11 @@ class Core implements EmulatorCore {
           visible: p.spritesOn && y < 240,
         };
       }),
-      rgb: this.nes.getPalette().map((c) => c & 0xffffff),
+      rgb: full ? this.rgb.slice() : this.rgb,
       palette: Uint8Array.from(p.pal),
-      nametables: [m.nt0, m.nt1, m.nt2, m.nt3].map((t) => Uint8Array.from(t)),
+      nametables: full
+        ? [m.nt0, m.nt1, m.nt2, m.nt3].map((t) => Uint8Array.from(t))
+        : [],
       chrBanks,
       lines,
       sampleTile(tile, y) {
@@ -134,19 +166,31 @@ class Core implements EmulatorCore {
   }
   save(): SaveState {
     return {
-      version: 1,
+      version: 2,
+      frame: this.frame,
       romSha256: this.cartridge.sha256,
-      inputs: this.inputs.slice(),
-      memory: encode(this.nes.createBinarySaveState()),
+      memory: pack(this.nes, this.frame, this.rgba, this.audio, this.lines),
     };
   }
   async restore(s: SaveState) {
-    if (s.version !== 1 || s.romSha256 !== this.cartridge.sha256)
+    if (s.romSha256 !== this.cartridge.sha256)
       throw Error("state ROM/version mismatch");
-    // Rebuild non-serialized APU filter and mapper latches at the exact frame boundary.
+    if (s.version === 2) {
+      const restored = unpack(this.nes, s.frame, s.memory);
+      this.rgba = restored.rgba;
+      this.audio = restored.audio;
+      this.lines = restored.lines;
+      this.count = s.frame;
+      return;
+    }
+    if (s.version !== 1) throw Error("state ROM/version mismatch");
     await this.reset();
     for (const input of s.inputs) this.step(input);
-    if (this.save().memory !== s.memory) throw Error("state diverged");
+    if (
+      s.memory !== undefined &&
+      encode(this.nes.createBinarySaveState()) !== s.memory
+    )
+      throw Error("state diverged");
   }
   hash() {
     const state = this.nes.createBinarySaveState(),

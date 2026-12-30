@@ -1,4 +1,4 @@
-﻿export const NG3 =
+export const NG3 =
   "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36";
 export interface Cartridge {
   bytes: Uint8Array;
@@ -8,12 +8,19 @@ export interface Cartridge {
   chrSize: number;
 }
 export type LoadCartridge = (data: Uint8Array | Blob) => Promise<Cartridge>;
-export interface SaveState {
-  version: 1;
-  romSha256: string;
-  inputs: number[];
-  memory: string;
-}
+export type SaveState =
+  | {
+      version: 2;
+      frame: number;
+      romSha256: string;
+      /** Base64 binary frame snapshot, @nesjs/core 2.7.0 */ memory: string;
+    }
+  | {
+      version: 1;
+      romSha256: string;
+      inputs: number[];
+      memory?: string;
+    };
 export interface Raster {
   y: number;
   x: number;
@@ -56,10 +63,11 @@ export interface EmulatorCore {
   reset(): Promise<void>;
   save(): SaveState;
   restore(s: SaveState): Promise<void>;
-  debug(): EmulatorDebugSnapshot;
+  debug(options?: { full?: boolean }): EmulatorDebugSnapshot;
   hash(): Promise<string>;
 }
 export type Phase =
+  | "ending"
   | "boot"
   | "title"
   | "story"
@@ -93,11 +101,29 @@ export interface Actor {
   isSpecializedModel: boolean;
 }
 export interface Hero extends Actor {
+  maxHp: number;
+  swordLevel: 1 | 2;
+  ninpoType: NinpoType;
+  wallSide?: -1 | 0 | 1;
   action: Action;
   slashFrame: number;
   invincible: number;
 }
 export type Semantic =
+  | "lava"
+  | "water"
+  | "spikes"
+  | "laser"
+  | "conveyor"
+  | "moving_platform"
+  | "chamber"
+  | "specimen"
+  | "door"
+  | "foliage"
+  | "cavern"
+  | "factory"
+  | "fortress"
+  | "ark"
   | "rock"
   | "steel"
   | "wall"
@@ -118,10 +144,87 @@ export interface Tile {
   semantic: Semantic;
 }
 export interface FrameEvent {
-  type: "slash" | "hit" | "kill" | "break" | "pickup" | "hurt" | "jump";
+  type:
+    | "slash"
+    | "hit"
+    | "kill"
+    | "break"
+    | "pickup"
+    | "hurt"
+    | "jump"
+    | "ninpo"
+    | "boss_hit"
+    | "boss_kill"
+    | "stage_clear"
+    | "door_enter"
+    | "sword_upgrade";
   slot: number;
 }
+export type Theme =
+  | "lab"
+  | "canyon"
+  | "forest"
+  | "cavern"
+  | "factory"
+  | "fortress"
+  | "ark"
+  | "theater";
+export type NinpoType =
+  | "none"
+  | "shuriken"
+  | "windmill"
+  | "fire_dragon"
+  | "fire_wheel"
+  | "vacuum_wave"
+  | "invincible_wheel";
+export interface BossState {
+  id: string;
+  name: string;
+  hp: number;
+  maxHp: number;
+  phase: number;
+  hitFlash: number;
+  x: number;
+  y: number;
+  facing: 1 | -1;
+  parts?: Actor[];
+}
+export interface WarpPreset {
+  id: string;
+  label: string;
+  act: number;
+  substage: number;
+  section?: string;
+  isBoss: boolean;
+  bossName?: string;
+  theme: Theme;
+}
+export interface HudState {
+  score: number;
+  lives: number;
+  time: number;
+  stageLabel: string;
+  act: number | null;
+  substage: number | null;
+  section: string | null;
+  ninpo: number;
+  ninpoMax: number;
+  ninpoType: NinpoType;
+  heroHp: number;
+  heroMaxHp: number;
+  bossHp: number | null;
+  bossMaxHp: number | null;
+  bossName: string | null;
+  swordLevel: 1 | 2;
+  unverified?: (keyof Omit<HudState, "unverified">)[];
+}
 export interface RemasterFrameState {
+  stageId: string;
+  section: string | null;
+  theme: Theme;
+  isBossRoom: boolean;
+  boss: BossState | null;
+  hud?: HudState;
   frame: number;
   presentationMode: "theater" | "stage3d" | "voxel-fallback";
   phase: Phase;

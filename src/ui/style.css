@@ -312,3 +312,47 @@ pre {
     margin: 6px 0;
   }
 }
+
+#hud {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 17.5%;
+  pointer-events: none;
+}
+#hud,
+#gl {
+  image-rendering: auto;
+}
+#screens:fullscreen {
+  background: #040911;
+  align-content: center;
+  max-width: none;
+  padding: 2vw;
+  overflow: auto;
+}
+#screens:fullscreen article {
+  max-width: 95vh;
+  margin: auto;
+  width: 100%;
+}
+#bindings,
+#warps {
+  padding: 14px;
+  flex-wrap: wrap;
+}
+#gamepad {
+  color: #6ee7da;
+}
+#lens,
+.row {
+  flex-wrap: wrap;
+}
+
+#hud {
+  background: transparent;
+  opacity: 0.999;
+  transform: translateZ(0);
+}
+input[type="checkbox"] {
+  width: auto;
+}
