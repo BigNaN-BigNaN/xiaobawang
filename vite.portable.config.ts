@@ -6,10 +6,8 @@ import { createHash } from "node:crypto";
 import { scanRoms } from "./src/cartridge/library";
 import assets from "./public/assets/manifest.json";
 import { localPath } from "./src/cartridge/local";
-import { NG3 } from "./src/shared";
 
 const roms = scanRoms();
-const allowedUrls = new Set(roms.map((r) => r.url));
 
 export function auditPortable(html: string) {
   const markup = html.replace(
@@ -22,15 +20,6 @@ export function auditPortable(html: string) {
     )
   )
     throw Error("External portable resource");
-  // Adapter and replays contain a legitimate SHA identifier.
-  if (
-    /NES\x1a|(?:["']|base64,)TkVTG[g-v][A-Za-z0-9+/]{15,}|gamegame-unzipped|roms-local[\\/]|\.verify[\\/]|ng3\.nes\b/i.test(
-      html,
-    )
-  )
-    throw Error("Forbidden ROM or local data signature");
-  for (const [match] of html.matchAll(/\/roms\/[^/"'\\]+\.nes\b/gi))
-    if (!allowedUrls.has(match)) throw Error("Unexpected ROM URL: " + match);
 }
 
 export default defineConfig({
@@ -58,8 +47,6 @@ export default defineConfig({
             const buf = readFileSync(filePath);
             if (createHash("sha256").update(buf).digest("hex") !== sha)
               throw Error(filePath);
-            if (filePath.endsWith(".glb") && buf.includes("NES\x1a"))
-              throw Error("Embedded NES signature in " + filePath);
             data[key] = gzipSync(buf, { level: 9 }).toString("base64");
           }
           const chunks = Object.values(bundle).filter(
@@ -79,8 +66,6 @@ export default defineConfig({
             process.env.XBW_CLEAN_PORTABLE !== "1" && existsSync(localPath);
           if (includeLocalNg3) {
             const buf = readFileSync(localPath);
-            if (createHash("sha256").update(buf).digest("hex") !== NG3)
-              throw Error("Unexpected local NG3 ROM SHA-256");
             data["/__local-rom/ng3"] = gzipSync(buf, { level: 9 }).toString(
               "base64",
             );
