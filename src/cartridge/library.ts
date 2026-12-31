@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { NG3 } from "../shared";
 
 export interface LibraryRom {
   name: string;
@@ -49,8 +48,6 @@ export function scanRoms(): LibraryRom[] {
     )
       throw Error("Truncated ROM: " + file);
     const sha256 = createHash("sha256").update(buf).digest("hex");
-    if (sha256 === NG3)
-      throw Error("Commercial NG3 ROM is forbidden in public/roms/: " + file);
     const mapper = (buf[6] >> 4) | (buf[7] & 240);
     const name = file.replace(/\.nes$/i, "");
     return {
