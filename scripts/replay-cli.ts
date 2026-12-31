@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { PNG } from "pngjs";
 import { loadCartridge } from "../src/cartridge";
+import { scanRoms } from "../src/cartridge/library";
 import { localPath } from "../src/cartridge/local";
 import { createCore } from "../src/emulator";
 import { adapterFor } from "../src/emulator/ng3";
@@ -20,11 +21,11 @@ function png(name: string, data: Uint8Array) {
   );
 }
 async function smoke() {
-  const list = JSON.parse(fs.readFileSync("public/roms/manifest.json", "utf8"));
-  for (const g of [...list, { name: "robo", mapper: 3 }]) {
+  const list = scanRoms();
+  for (const g of [...list, { name: "robo", mapper: 3, file: "", sha256: "" }]) {
     const cart = await loadCartridge(
       fs.readFileSync(
-        g.url ? "public" + g.url : "temp/NES/games/Robo-Ninja Climb.nes",
+        g.file ? "public/roms/" + g.file : "temp/NES/games/Robo-Ninja Climb.nes",
       ),
     );
     assert.equal(cart.mapper, g.mapper);

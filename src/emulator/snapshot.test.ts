@@ -6,7 +6,8 @@ import { localPath } from "../cartridge/local";
 import { parseReplay, record } from "../replay";
 import { NG3 } from "../shared";
 import show from "../../replays/ng3-act1-1-showcase.json";
-import games from "../../public/roms/manifest.json";
+import { scanRoms } from "../cartridge/library";
+const games = scanRoms();
 import type { EmulatorCore } from "../shared";
 
 async function same(a: EmulatorCore, b: EmulatorCore) {
@@ -66,12 +67,12 @@ it("direct cross-core resume F775 and F1100, every sample and frame", async () =
     });
   }
 }, 60000);
-it.each([...games, { mapper: 3, url: "" }])(
+it.each([...games, { mapper: 3, file: "" }])(
   "mapper $mapper binary resume",
   async (g) => {
     const cart = await loadCartridge(
       readFileSync(
-        g.url ? "public" + g.url : "temp/NES/games/Robo-Ninja Climb.nes",
+        g.file ? "public/roms/" + g.file : "temp/NES/games/Robo-Ninja Climb.nes",
       ),
     );
     const a = await createCore(cart),

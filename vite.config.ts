@@ -1,12 +1,12 @@
 import { modelManifest } from "./src/remaster/modelManifest";
-import roms from "./public/roms/manifest.json";
+import { scanRoms } from "./src/cartridge/library";
 import assets from "./public/assets/manifest.json";
 import { defineConfig } from "vite";
 import { createReadStream, existsSync } from "node:fs";
 import { localPath } from "./src/cartridge/local";
 export default defineConfig({
   define: {
-    __ROMS__: JSON.stringify(roms),
+    __ROMS__: JSON.stringify(scanRoms()),
     __MODELS__: JSON.stringify(modelManifest(assets.models)),
   },
   server: {

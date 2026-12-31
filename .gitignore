@@ -35,7 +35,5 @@ Thumbs.db
 .verify/
 .ns/
 
-!public/roms/thwaite.nes
-!public/roms/driar.nes
-!public/roms/240pee.nes
-!public/roms/annalog.nes
+!public/roms/*.nes
+!public/roms/*.NES

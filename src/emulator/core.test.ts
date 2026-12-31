@@ -120,7 +120,8 @@ it("NG3 raster, ownership, audio and deterministic restore", async () => {
 import { createFallbackFrameState } from "./ng3";
 import showcase from "../../replays/ng3-act1-1-showcase.json";
 import regression from "../../replays/ng3-regression.json";
-import games from "../../public/roms/manifest.json";
+import { scanRoms } from "../cartridge/library";
+const games = scanRoms();
 
 it("rejects invalid magic, empty ZIP and mismatched ROM", async () => {
   await expect(loadCartridge(new Uint8Array(32))).rejects.toThrow(/header/);
@@ -146,13 +147,13 @@ it("rejects invalid magic, empty ZIP and mismatched ROM", async () => {
 
 it.each([
   ...games,
-  { name: "Robo-Ninja Climb", mapper: 3, url: "", sha256: "" },
+  { name: "Robo-Ninja Climb", mapper: 3, file: "", sha256: "" },
 ])(
   "Mapper $mapper / $name renders and falls back",
   async (g) => {
     const cart = await loadCartridge(
       readFileSync(
-        g.url ? "public" + g.url : "temp/NES/games/Robo-Ninja Climb.nes",
+        g.file ? "public/roms/" + g.file : "temp/NES/games/Robo-Ninja Climb.nes",
       ),
     );
     expect(cart.mapper).toBe(g.mapper);

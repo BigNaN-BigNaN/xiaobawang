@@ -1,7 +1,8 @@
 import { connect, audioStats } from "./ui/audio";
 import { resource, offline } from "./ui/resources";
 import { hud } from "./ui/hud";
-declare const __ROMS__: typeof import("../public/roms/manifest.json");
+import type { LibraryRom } from "./cartridge/library";
+declare const __ROMS__: LibraryRom[];
 const libraryItems = __ROMS__;
 import { portals, observeVisit, resetVisits } from "./ui/warps";
 const perf = {
@@ -536,7 +537,8 @@ void run(async () => {
       library.querySelector('option[value="/__local-rom/ng3"]')?.remove();
       el("local").hidden = true;
     }
-  await openCart(libraryItems[0].url, libraryItems[0].title);
+  if (libraryItems.length)
+    await openCart(libraryItems[0].url, libraryItems[0].title);
 });
 library.onchange = () => {
   const url = library.value;
