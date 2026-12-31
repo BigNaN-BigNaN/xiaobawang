@@ -34,11 +34,11 @@ jobs:
           version: 11
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Ensure GLB assets are materialized
         run: |
-          if head -c 40 public/assets/models/ryu.glb | grep -q "git-lfs.github.com/spec/v1"; then
+          if node -e 'process.exit(require("fs").readFileSync("public/assets/models/ryu.glb").subarray(0, 64).includes("git-lfs.github.com/spec/v1") ? 0 : 1)'; then
             echo "GLB files are LFS pointers, rebuilding assets..."
             pnpm build:assets
           fi
