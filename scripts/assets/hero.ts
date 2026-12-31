@@ -29,13 +29,13 @@ export function hero(k: Kit) {
     hot,
   } = k;
 
-  const { body, head, grip } = rig(k);
-  const mask = mat("midnight", 0x101a33, 0.12, 1, "cloth");
+  const { body, head, grip } = ninja(k);
+  const mask = mat("midnight", 0x10131c, 0.12, 1, "cloth");
   form(
     head,
     cloth,
     [
-      [0, -2.2],
+      [0, -2.06],
       [1.15, -2],
       [1.72, -1],
       [1.94, 0.2],
@@ -50,7 +50,7 @@ export function hero(k: Kit) {
     0,
     0.89,
   );
-  oval(head, mat("brow", 0xb47c59, 0, 1), 1.14, 0.12, 0, 1.12, 0.81, 1.58);
+  oval(head, mat("brow", 0x0c111b, 0, 1), 1.14, 0.12, 0, 1.12, 0.81, 1.58);
   form(
     head,
     mask,
@@ -86,13 +86,13 @@ export function hero(k: Kit) {
     const socket = mat("obsidian" + s, 0x040915, 0.15, 0.8);
     // The luminous insert follows the same cheek arc as the wider dark recess.
     for (const [material, radius, offset] of [
-      [socket, 0.235, 0],
-      [light, 0.082, 0.172],
+      [socket, 0.28, -0.058],
+      [light, 0.137, 0.116],
     ] as const) {
       k.tendon(
         head,
         material,
-        [1.58 + offset, 0.32, s * 1.22, 0.012],
+        [1.51 + offset, 0.385, s * 1.34, 0.012],
         [1.87 + offset, 0.233, s * 1.05, radius],
         [2.105 + offset, 0.135, s * 0.65, radius * 0.86],
         [2.19 + offset, 0.09, s * 0.29, 0.009],
@@ -167,90 +167,103 @@ export function hero(k: Kit) {
     );
     oval(head, brass, 0.4, 0.91, 1.77 * s, 0.14, 0.14, 0.1);
   }
-  oval(head, brass, 2.11, 0.88, 0, 0.18, 0.4, 0.2);
-  form(
-    body,
-    cloth,
-    [
-      [1.4, 9.25],
-      [2.27, 9.54],
-      [2.45, 10.15],
-      [2.19, 10.57],
-      [1.7, 10.85],
-    ],
+  part(
+    head,
+    brass,
+    new T.OctahedronGeometry(1).scale(0.29, 0.62, 0.39),
+    2.1,
+    1,
     0,
-    0,
-    0,
-    1.09,
   );
-  const indigo = mat("indigo", 0x192c63, 0.04, 1, "cloth"),
-    hem = mat("silk", 0x449fb9, 0.38, 0.87, "cloth", 0.17);
-  oval(body, indigo, -2, 10.39, 0, 1.04, 1.12, 1.42, -0.37);
-  for (const s of sides)
-    for (let j = 0; j < 3; j++) {
-      k.tendon(
-        body,
-        indigo,
-        [-2.21, 10.5 + j * 0.33, 0, 0.5],
-        [-1.14, 10.17 + j * 0.39, s * 2.13, 0.58],
-        [0.82, 9.76 + j * 0.51, s * 2.29, 0.45],
-        [2.28, 9.62 + j * 0.54, 0, 0.34],
-      );
-    }
-  let parent = joint(body, "scarfTail1", -1.7, 10.12);
-  for (let i = 1; i <= 5; i++) {
-    if (i === 3) parent = joint(parent, "scarfTail2", -3.4);
-    parent = joint(parent, "scarfSeg" + i, i === 1 || i === 3 ? 0 : -3.4);
-    parent.setRotation([
-      0,
-      0,
-      Math.sin(0.13 * Math.sin(i * 1.4)),
-      Math.cos(0.13 * Math.sin(i * 1.4)),
-    ]);
-    const w = 1.28 - i * 0.094;
+
+  const red = mat("indigo", 0x87091c, 0.04, 1, "cloth"),
+    hem = mat("silk", 0xb50e27, 0.1, 0.86, "cloth");
+  for (const s of sides) {
     shell(
-      parent,
-      indigo,
+      body,
+      red,
       0,
-      0,
-      0,
+      10.38,
+      s * 1.32,
       [
-        [0.15, w],
-        [-1.7, w + 0.24],
-        [-3.434, w - 0.08],
-        [i === 5 ? -2.41 : -3.57, -0.12],
-        [-3.434, -w],
-        [-1.5, 0.18 - w],
-        [0.15, -w],
+        [-2.5, 1.1],
+        [0.7, 0.55],
+        [2.1, 0.85],
+        [1.7, -0.56],
+        [-0.2, -1],
+        [-2.4, -0.25],
       ],
-      0.45,
-      0,
-      0.061,
+      1.28,
+      -0.08,
+      0.08,
     );
+    tube(
+      body,
+      hem,
+      0.065,
+      [-2.3, 10.8, s * 1.98],
+      [0, 10.35, s * 2],
+      [1.82, 10.68, s * 1.98],
+    );
+    // Swept silver horns converge on the forehead crest.
+    k.tendon(
+      head,
+      brass,
+      [2.23, 0.56, 0.03 * s, 0.06],
+      [2.19, 1.18, 0.32 * s, 0.18],
+      [1.55, 1.64, 1.06 * s, 0.025],
+    );
+  }
+  let parent = joint(body, "scarfTail1", -1.7, 10.12);
+  const wave = [0, 1.56, 1.15, 2.54, 2.2, 3.05];
+  for (let i = 0; i < 5; i++) {
+    if (i === 2) parent = joint(parent, "scarfTail2", -3.4);
+    parent = joint(parent, "scarfSeg" + (i + 1), i === 0 || i === 2 ? 0 : -3.4);
     for (const s of sides) {
+      const fold = (j: number) =>
+        wave[j] + s * [0.49, 0.77, 1.33, 1.12, 1.6, 2.06][j];
+      const y = fold(i),
+        end = fold(i + 1),
+        mid = (y + end) / 2 + 0.38 * Math.cos(i * 2 + s),
+        w = 0.68 - i * 0.054;
+      shell(
+        parent,
+        red,
+        0,
+        0,
+        s * 0.27,
+        [
+          [0.23, y + w],
+          [-1.65, mid + w + 0.16],
+          [-3.52, end + (i === 4 ? 0.06 : w - 0.05)],
+          [-(i === 4 ? 2.39 : 3.55), end - 0.11],
+          [-(i === 4 ? 3.1 : 3.52), end - w],
+          [-1.55, mid - w],
+          [0.23, y - w],
+        ],
+        0.16,
+        0,
+        0.035,
+      );
       tube(
         parent,
         hem,
-        0.063,
-        [0, w - 0.08, s * 0.23],
-        [-1.7, w + 0.14, s * 0.23],
-        [-3.434, w - 0.15, s * 0.23],
-      );
-      k.tendon(
-        parent,
-        cloth,
-        [0, -0.36, s * 0.21, 0.09],
-        [-1.67, 0.01, s * 0.29, 0.15],
-        [-3.41, -0.34, s * 0.21, 0.08],
+        0.052,
+        [0, y + 0.22, s * 0.39],
+        [-1.67, mid + 0.34, s * 0.43],
+        [-3.31, end + 0.1, s * 0.39],
       );
     }
   }
+  // Fit the torn tips inside the original bind envelope.
+  for (const g of [...k.parts.get(parent)!.values()].flat())
+    g.scale(0.90968, 1, 1);
   lathe(grip, mask, -0.56, 0, 0, 0.38, 5.8, 0.38, half);
   for (let i = -3; i <= 2; i += 0.52)
     for (const s of sides)
       tube(
         grip,
-        brass,
+        dark,
         0.053,
         [i - 0.22, -0.32, 0.21 * s],
         [i, 0.02, 0.39 * s],
@@ -271,7 +284,7 @@ export function hero(k: Kit) {
     path.closePath();
     part(
       n,
-      power ? mat("blueSteelBlade", 0x51869f, 0.88, 0.81) : steel,
+      power ? mat("blueSteelBlade", 0x79caeb, 0.88, 0.46) : steel,
       new T.ExtrudeGeometry(path, {
         depth: 0.14,
         bevelThickness: 0.05,
@@ -293,20 +306,24 @@ export function hero(k: Kit) {
         [l * 0.91, 1.39, 0.13 * s],
       );
     if (power) {
-      const cyan = mat("ionEdge", 0x16dffb, 0.18, 0.51, "energy", 1),
-        gold = mat("giltRune", 0xffb32c, 0.34, 0.78, "energy", 0.83);
+      const cyan = mat("ionEdge", 0x64faff, 0.18, 0.51, "energy", 1),
+        gold = mat("giltRune", 0xdafaff, 0.34, 0.78, "energy", 0.83);
       const edge = new T.QuadraticBezierCurve3(
         new T.Vector3(0, -0.47, 0),
         new T.Vector3(l * 0.84, -0.5, 0),
         new T.Vector3(l, 1.88, 0),
       );
-      part(n, cyan, new T.TubeGeometry(edge, 32, 0.126, 8), 0, 0, 0);
+      part(n, cyan, new T.TubeGeometry(edge, 32, 0.178, 6), 0, 0, 0);
       for (const side of sides) {
         k.tendon(
           n,
           gold,
           [0, 0.32, side * 0.13, 0.058],
+          [7, 0.34, side * 0.16, 0.056],
+          [9, 1.04, side * 0.16, 0.06],
           [10, 0.41, side * 0.13, 0.051],
+          [17, 0.6, side * 0.16, 0.05],
+          [20, 1.6, side * 0.16, 0.07],
           [21, 0.85, side * 0.13, 0.043],
           [28, 1.56, side * 0.13, 0.008],
         );
@@ -321,6 +338,282 @@ export function hero(k: Kit) {
       }
     }
   }
+}
+
+function ninja(k: Kit) {
+  const { joint, root, part, sides, cloth, armor, dark, brass, shell } = k;
+  const hip = joint(root, "pelvis", 0, -1),
+    body = joint(hip, "torso"),
+    head = joint(body, "head", 0.32, 13.25);
+  joint(root, "contactShadow", 0, -18.2, 5.8);
+  // Eight-sided sections, with fore/aft offsets for calf and thigh flexion.
+  function facet(node: typeof root, m: typeof cloth, rows: number[][]) {
+    const g = new T.LatheGeometry(
+      rows.map(([y, r]) => new T.Vector2(r, y)),
+      8,
+    );
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const [, , z, x = 0] = rows[i % rows.length];
+      p.setXYZ(i, p.getX(i) + x, p.getY(i), p.getZ(i) * z);
+    }
+    const flat = g.toNonIndexed();
+    flat.computeVertexNormals();
+    part(node, m, flat, 0, 0, 0);
+  }
+  facet(hip, cloth, [
+    [-2, 0, 1],
+    [-1.3, 2, 1.46],
+    [1, 2.1, 1.24],
+  ]);
+  facet(body, cloth, [
+    [0, 2, 1.2],
+    [2, 1.75, 1.19],
+    [6, 2.6, 1.38],
+    [8, 2.7, 1.45],
+    [10, 1.55, 1],
+    [12, 1.2, 1],
+  ]);
+  facet(body, dark, [
+    [0.1, 2.31, 1.3],
+    [1.36, 2.26, 1.24],
+    [1.62, 1.9, 1.24],
+  ]);
+  for (let j = 0; j < 3; j++)
+    facet(body, armor, [
+      [1.5 + j * 1.17, 1.83 + j * 0.19, 1.22],
+      [2.47 + j * 1.17, 2.19 + j * 0.23, 1.23],
+      [2.86 + j * 1.17, 1.82 + j * 0.2, 1.25],
+    ]);
+  facet(body, dark, [
+    [4.6, 2.15, 1.24],
+    [6.4, 3.14, 1.27],
+    [7.88, 3.26, 1.31],
+    [9.55, 1.79, 1.52],
+  ]);
+  for (const s of sides) {
+    const id = s > 0 ? "R" : "L",
+      arm = joint(body, "arm" + id, 0, 8, s * 3.55),
+      elbow = joint(arm, "forearm" + id, 0, -6),
+      leg = joint(hip, "leg" + id, 0, 0, s * 1.57),
+      shin = joint(leg, "shin" + id, 0, -8),
+      pad = joint(arm, "shoulder" + id),
+      hand = joint(elbow, "wrist" + id, 0, -5.72),
+      foot = joint(shin, "ankle" + id, 0, -8);
+    shell(
+      body,
+      armor,
+      0,
+      0,
+      s * 2.21,
+      [
+        [-1.4, 8.6],
+        [1.68, 9.3],
+        [3.17, 7.76],
+        [2.86, 6.2],
+        [0.25, 5.3],
+        [-1.67, 7.63],
+        [-0.72, 6.24],
+      ],
+      0.92,
+      0,
+      0.18,
+    );
+    facet(arm, cloth, [
+      [-6.7, 0.74, 1],
+      [-4, 1.27, 0.92],
+      [-0.5, 1.46, 0.96],
+      [1, 0.6, 1],
+    ]);
+    shell(
+      pad,
+      armor,
+      0,
+      0,
+      s * 0.2091,
+      [
+        [-1.68, -1.1],
+        [-1.76, 0.12],
+        [-1.54, 1],
+        [0.36, 1.72],
+        [1.69, 0.83],
+        [1.94, -0.22],
+        [1.72, -1.04],
+        [0.1, -2.28],
+      ],
+      2.7,
+      0,
+      0.2,
+    );
+    facet(hand, cloth, [
+      [-1.28, 0, 1],
+      [-0.94, 1, 0.83],
+      [0.42, 0.9, 0.8],
+    ]);
+    facet(elbow, cloth, [
+      [-5.3, 0.9, 0.8],
+      [0, 1, 1],
+    ]);
+    facet(elbow, armor, [
+      [-5.22, 0.85, 1],
+      [-2.17, 1.42, 0.84, -0.3],
+      [0.33, 1, 1],
+      [0.63, 0.71, 1],
+    ]);
+    shell(
+      elbow,
+      dark,
+      0,
+      0,
+      s * 0.83,
+      [
+        [-2, 1],
+        [-0.33, -0.5],
+        [0.51, -4.66],
+        [-1.08, -3.9],
+      ],
+      0.41,
+    );
+    facet(leg, cloth, [
+      [-8.6, 0.82, 1, 0.3],
+      [-6.7, 1.43, 0.83, 0.45],
+      [-3.1, 1.97, 0.75, 0.14],
+      [-0.68, 1.62, 0.89],
+      [0.44, 0.7, 1],
+    ]);
+    shell(
+      leg,
+      dark,
+      0,
+      -2,
+      s * 1.25,
+      [
+        [-2, 1.75],
+        [1.34, 1.5],
+        [0.35, -1.8],
+        [-1.64, -2.83],
+      ],
+      0.56,
+    );
+    facet(shin, cloth, [
+      [-9, 1, 0.98],
+      [-6.3, 0.87, 1, -0.46],
+      [-3.12, 1.42, 0.79, -0.62],
+      [0, 1.08, 1, 0.32],
+    ]);
+    shell(
+      shin,
+      armor,
+      0,
+      0,
+      0,
+      [
+        [0.12, 1.26],
+        [1.92, 0.66],
+        [1.46, -1.18],
+        [0.35, -2.09],
+        [-0.62, -0.26],
+      ],
+      1.98,
+    );
+    shell(
+      shin,
+      dark,
+      0,
+      0,
+      0,
+      [
+        [-1.45, -1.62],
+        [1.23, -2.12],
+        [0.46, -7.79],
+        [-0.76, -7.25],
+        [-1.69, -4.62],
+        [-1.83, -2.88],
+      ],
+      1.98,
+    );
+    shell(
+      shin,
+      armor,
+      0,
+      0,
+      s * 0.99,
+      [
+        [1, -2],
+        [-0.75, -3.52],
+        [-0.58, -7.22],
+        [0.28, -6.55],
+      ],
+      0.23,
+    );
+    shell(
+      foot,
+      cloth,
+      0,
+      0,
+      0,
+      [
+        [-1.61, -9.5691],
+        [3.61, -9.5691],
+        [3.19, -8.83],
+        [0.56, -7.76],
+        [-1.16, -7.26],
+      ],
+      1.92,
+    );
+
+    // Sculpt the relaxed stance into the mesh without moving animation pivots.
+    for (const n of [arm, elbow, leg, shin, pad, foot]) {
+      for (const g of [...k.parts.get(n)!.values()].flat()) {
+        const p = g.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const y = p.getY(i),
+            z = p.getZ(i);
+          const spread =
+            n === arm || n === pad
+              ? 0.13 * Math.max(0, -y)
+              : n === elbow
+                ? 0.78 * Math.max(0, 1 + y / 6)
+                : n === leg
+                  ? -0.095 * y
+                  : 0.76 - 0.062 * y;
+          const taper =
+            n === shin || n === foot
+              ? 1 - 0.28 * Math.exp(-((y + 6.4) ** 2) / 3)
+              : (n === arm || n === pad) && y > 0
+                ? 1 - 0.22 * y
+                : 1;
+
+          // Cut the rear corners and pinch the greaves at the ankle.
+          const cut =
+            n === pad
+              ? Math.max(0, -p.getX(i) - 0.5) * 0.32
+              : n === shin
+                ? Math.max(0, -y - 3) * 0.055
+                : 0;
+
+          if (n === pad) {
+            const outer = Math.max(0, s * z);
+            p.setY(i, y - 0.39 * outer);
+            p.setX(i, p.getX(i) * (1 - 0.17 * outer) + 0.12 * outer);
+          }
+          p.setZ(i, z * (taper - cut) + s * spread);
+        }
+        if (n === foot) g.translate(0, 8, 0);
+        g.computeVertexNormals();
+      }
+    }
+  }
+  const grip = joint(
+    body
+      .listChildren()
+      .find((n) => n.getName() === "armR")!
+      .listChildren()[0],
+    "swordPivot",
+    0,
+    -6,
+  );
+  return { body, head, grip };
 }
 // Shared animation pivots follow the existing foot solver. Clothing and weapons are separate.
 export function rig(k: Kit) {

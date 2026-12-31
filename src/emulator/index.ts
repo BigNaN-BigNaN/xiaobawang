@@ -1,4 +1,6 @@
+import { renderedFrame } from "./rendered";
 import { NES } from "@nesjs/core";
+import { NG3 } from "../shared";
 import type {
   Cartridge,
   EmulatorCore,
@@ -25,6 +27,8 @@ class Core implements EmulatorCore {
   private rgb: number[] = [];
   private samples: number[] = [];
   private lines: Raster[] = [];
+  private displayOam?: Uint8Array;
+  private readonly rasterOam = new Uint8Array(256);
   rgba: Uint8Array = new Uint8Array(256 * 240 * 4);
   audio: Float32Array = new Float32Array();
   get frame() {
@@ -33,6 +37,7 @@ class Core implements EmulatorCore {
   async reset() {
     const n = (this.nes = new NES({ audioSampleRate: 44100 }));
     this.count = 0;
+    this.displayOam = undefined;
     this.lines = [];
     this.rgba = new Uint8Array(245760);
     this.audio = new Float32Array();
@@ -65,6 +70,11 @@ class Core implements EmulatorCore {
     const clock = p.clockLine.bind(p);
     p.clockLine = (y: number) => {
       if (y >= 0 && y < 240) {
+        // Door exits clear OAM during vblank, after the last visible line.
+        if (y === 239 && p.spritesOn && this.cartridge.sha256 === NG3) {
+          this.rasterOam.set(p.OAM);
+          this.displayOam = this.rasterOam;
+        }
         const v = p.loopyV,
           prev = this.lines[y - 1];
         const x = (((v & 31) + (v & 1024 ? 32 : 0) - 2) & 63) * 8 + p.loopyX;
@@ -113,16 +123,27 @@ class Core implements EmulatorCore {
     this.samples.length = 0;
     this.lines = [];
     this.nes.setInput(1, mask);
+    const ram = (this.nes as any).cpuram.wram;
+    const before = ram[0x5f];
+    this.displayOam = undefined;
     this.nes.runFrame();
+    const forestDoor = before >= 10 && before <= 14 && !ram[0x17] &&
+      (ram[0x18] === 0x28 || ram[0x18] === 0x2a);
+    if (ram[0x5f] !== before + 1 || !(before === 2 || (before >= 4 && before <= 8) || forestDoor))
+      this.displayOam = undefined;
     this.count++;
     this.audio = Float32Array.from(this.samples);
   }
-  debug({ full = true }: { full?: boolean } = {}): EmulatorDebugSnapshot {
+  debug({ full = true }: { full?: boolean } = {}): EmulatorDebugSnapshot & {
+    [renderedFrame]: Uint8Array;
+  } {
     const { mapper: m, ppu: p, cpuram, cpu } = this.nes as any;
+    const oam = this.displayOam ?? p.OAM;
     const lines = this.lines,
       chr = m.cram || m.haschrram ? Uint8Array.from(m.cram ?? m.chr) : m.chr;
     const chrBanks = Array.from(m.chr_map as number[], (v) => v / 1024);
     return {
+      [renderedFrame]: this.rgba,
       frame: this.frame,
       ram: Uint8Array.from(cpuram.wram),
       cpu: !full ? {} : { ...cpu.getCPUState() },
@@ -135,15 +156,15 @@ class Core implements EmulatorCore {
           ) as Record<string, number | boolean>),
       oam: Array.from({ length: 64 }, (_, index) => {
         const k = index * 4,
-          y = p.OAM[k] + 1;
+          y = oam[k] + 1;
         return {
           index,
           y,
-          x: p.OAM[k + 3],
-          attr: p.OAM[k + 2],
-          tile: p.OAM[k + 1],
+          x: oam[k + 3],
+          attr: oam[k + 2],
+          tile: oam[k + 1],
           height: p.spritesize ? 16 : 8,
-          visible: p.spritesOn && y < 240,
+          visible: (this.displayOam !== undefined || p.spritesOn) && y < 240,
         };
       }),
       rgb: full ? this.rgb.slice() : this.rgb,
@@ -169,7 +190,14 @@ class Core implements EmulatorCore {
       version: 2,
       frame: this.frame,
       romSha256: this.cartridge.sha256,
-      memory: pack(this.nes, this.frame, this.rgba, this.audio, this.lines),
+      memory: pack(
+        this.nes,
+        this.frame,
+        this.rgba,
+        this.audio,
+        this.lines,
+        this.displayOam,
+      ),
     };
   }
   async restore(s: SaveState) {
@@ -180,6 +208,7 @@ class Core implements EmulatorCore {
       this.rgba = restored.rgba;
       this.audio = restored.audio;
       this.lines = restored.lines;
+      this.displayOam = restored.displayOam;
       this.count = s.frame;
       return;
     }

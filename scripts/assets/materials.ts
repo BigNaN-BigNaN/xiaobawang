@@ -56,6 +56,48 @@ export function palette(doc: Document, name: string) {
     pink = mat("plasma", 0xff1973, 0.15, 0.2, "metal", 1),
     hot = mat("ember", 0xff5111, 0.2, 0.3, "metal", 1);
 
+  if (
+    name === "ryu" ||
+    name === "boss_mantis" ||
+    [
+      "chamber",
+      "specimen",
+      "boss_arena_act1",
+      "floor_deck",
+      "steel_girder",
+      "wall_block",
+      "overhead_pipe",
+      "copper_pipe",
+      "valve",
+      "bracket",
+      "fg_truss",
+    ].includes(name)
+  ) {
+    const ninja = name === "ryu";
+    for (const [material, color, metal, rough] of [
+      [steel, ninja ? 0xabc9db : 0x394958, 0.84, 0.78],
+      [dark, 0x171d28, 0.68, 0.88],
+      [brass, ninja ? 0xa1bacc : 0x243039, 0.74, 0.75],
+      [rust, 0x1f3437, 0.66, 0.93],
+      [rock, 0x111821, 0.39, 0.94],
+      [cloth, 0x141624, 0, 1],
+      [armor, 0x293344, 0.76, 0.69],
+    ] as const) {
+      const c = new T.Color(color);
+      material
+        .setBaseColorFactor([c.r, c.g, c.b, 1])
+        .setMetallicFactor(metal)
+        .setRoughnessFactor(rough);
+    }
+    if (!ninja) {
+      light
+        .setBaseColorFactor([0.04, 0.24, 0.31, 1])
+        .setEmissiveFactor([0.024, 0.33, 0.42]);
+      hot
+        .setBaseColorFactor([0.31, 0.014, 0.013, 1])
+        .setEmissiveFactor([0.65, 0.012, 0.006]);
+    }
+  }
   return {
     mat,
     steel,

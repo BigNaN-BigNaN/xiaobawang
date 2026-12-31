@@ -1,4 +1,4 @@
-import { connect } from "./ui/audio";
+import { connect, audioStats } from "./ui/audio";
 import { resource, offline } from "./ui/resources";
 import { hud } from "./ui/hud";
 declare const __ROMS__: typeof import("../public/roms/manifest.json");
@@ -36,13 +36,17 @@ import { adapterFor, createFallbackFrameState } from "./emulator/ng3";
 import { loadCartridge } from "./cartridge";
 import { parseReplay, record } from "./replay";
 import type {
+  VisualResetReason,
   EmulatorCore,
   EmulatorDebugSnapshot,
   RemasterFrameState,
   SaveState,
 } from "./shared";
-import { stage } from "./remaster";
-Object.assign(window, { fc: { perf, createCore, loadCartridge } });
+import { integrity } from "./remaster/integrity";
+import { stage, debugRender } from "./remaster";
+Object.assign(window, {
+  fc: { integrity, debugRender, audioStats, perf, createCore, loadCartridge },
+});
 const input = (id: string) => el<HTMLInputElement>(id),
   canvas = (id: string) => el<HTMLCanvasElement>(id);
 const nes = canvas("nes"),
@@ -76,6 +80,9 @@ const warn = (e: unknown) =>
 stage(canvas("gl"), nes, perf)
   .then((r) => {
     render = r;
+    addEventListener("pagehide", (e) => {
+      if (!e.persisted) r.dispose();
+    });
     draw();
   })
   .catch((e) => warn("3D 初始化失败，原版仍可用 " + e));
@@ -302,7 +309,8 @@ function draw() {
 function snapshot(c: EmulatorCore) {
   return c.debug({ full: voxel || el<HTMLDetailsElement>("debug").open });
 }
-function refresh() {
+function refresh(reason: VisualResetReason) {
+  render?.resetVisuals(reason);
   resetVisits(false);
   feed?.(new Float32Array());
 
@@ -322,7 +330,17 @@ async function advance(audible = false) {
   core.step(mask);
   const prev = replay && idx === 1 ? undefined : debug;
   debug = snapshot(core);
+  const room = state?.stageId;
   state = adapterFor(core.cartridge.sha256)?.read(debug, prev);
+  // Door and stage-clear events depend on the outgoing frame. Preserve them
+  // for replay checks while the renderer starts with a clean room snapshot.
+  const frameEvents = state?.events;
+  if (room !== state?.stageId) {
+    render?.resetVisuals("stage_change");
+    state = adapterFor(core.cartridge.sha256)?.read(debug);
+    lastPickup = -Infinity;
+  }
+  if (state) render?.observe(state);
   if (state) observeVisit(core, state);
   if (audible) {
     perf.simTotalMs += performance.now() - start;
@@ -330,13 +348,18 @@ async function advance(audible = false) {
   }
 
   if (audible) queue(core.audio);
-  const events = state?.events.map((e) => e.type) ?? [];
+  const events = frameEvents?.map((e) => e.type) ?? [];
   if (events.includes("pickup")) lastPickup = debug.frame;
   kills += events.filter((e) => e === "kill").length;
   if (!replay) return;
   const h = state?.hero;
   const status: Record<string, unknown> = {
     frame: idx,
+    stage: state?.stageId,
+    mode: state?.presentationMode,
+    bossHp: state?.hud?.bossHp ?? null,
+    sword: h?.swordLevel,
+    ninpoType: h?.ninpoType,
     phase: state?.phase ?? "unknown",
     action: h?.action,
     hp: h?.hp,
@@ -367,13 +390,27 @@ async function advance(audible = false) {
 let last = performance.now(),
   debt = 0;
 const speed = () => parseFloat(input("speed").value);
-async function run(task: () => Promise<void>, clear = true) {
-  if (busy) return;
+let pending = Promise.resolve();
+let queued = 0;
+function run(task: () => Promise<void>, clear = true) {
+  queued++;
+  busy = true;
+  pending = pending
+    .then(() => execute(task, clear))
+    .catch((e) => {
+      playing = false;
+      warn(e);
+    })
+    .finally(() => {
+      busy = --queued > 0;
+    });
+  return pending;
+}
+async function execute(task: () => Promise<void>, clear: boolean) {
   const begin = performance.now();
   if (!clear) {
     perf.simTotalMs = perf.steps = 0;
   }
-  busy = true;
   if (clear) warn("");
   try {
     await task();
@@ -381,7 +418,6 @@ async function run(task: () => Promise<void>, clear = true) {
     playing = false;
     warn(e);
   } finally {
-    busy = false;
     if (clear) {
       last = performance.now();
       debt = 0;
@@ -425,9 +461,17 @@ function tick(now: number) {
     debt += Math.max(0, Math.min(100, now - last)) * 0.06 * rate;
     const limit = Math.ceil(2 * rate);
     if (debt >= limit + 1) debt = limit + (debt % 1);
-    if (debt >= 1)
+    // At 60 Hz, sub-ms timestamp jitter can alternate a double step with
+    // an idle callback. Carry the fractional balance across the next tick.
+    const steady =
+      rate === 1 &&
+      Math.abs(now - last - 1000 / 60) < 1 &&
+      debt >= 0.94 &&
+      debt < 2.06;
+    const steps = steady ? 1 : Math.floor(debt);
+    if (steps > 0)
       void run(async () => {
-        while (debt >= 1 && playing) {
+        for (let i = 0; i < steps && playing; i++) {
           debt--;
           await advance(true);
         }
@@ -444,6 +488,8 @@ function leave() {
 function protect() {
   if (recording) throw Error("请先停止并导出录制");
 }
+const library = el<HTMLSelectElement>("library");
+const hasLocalNg3 = !offline || Boolean(offline["/__local-rom/ng3"]);
 async function openCart(data: string | File, title: string) {
   protect();
   let blob: Blob;
@@ -460,31 +506,48 @@ async function openCart(data: string | File, title: string) {
   el("voxel").textContent = "CHR 体素";
   leave();
   slots.clear();
-  refresh();
+  refresh("cartridge_change");
   playing = true;
   el("title").textContent = title + "　 /　Mapper " + cart.mapper;
+  library.value = typeof data === "string" ? data : "";
+  if (
+    typeof data !== "string" &&
+    !state &&
+    /忍者龙剑传|ninja\s*gaiden/i.test(title)
+  ) {
+    warn(
+      "当前为非适配改版（已降级为通用 CRT），请切换或载入 [Peacock Wang](JP)[ACT](2Mb) 版本以开启 2.5D PBR 高清重制",
+    );
+  }
 }
-el("local").hidden = !!offline;
+el("local").hidden = !hasLocalNg3;
 el("local").onclick = () =>
   run(() => openCart("/__local-rom/ng3", "忍者龙剑传 3 · 黄泉方舟"));
-const library = el<HTMLSelectElement>("library");
+if (hasLocalNg3)
+  library.add(new Option("忍者龙剑传 3 · 黄泉方舟 · M4", "/__local-rom/ng3"));
 for (const item of libraryItems)
   library.add(new Option(item.title + " · M" + item.mapper, item.url));
 void run(async () => {
-  if (!offline)
+  if (hasLocalNg3)
     try {
       await openCart("/__local-rom/ng3", "忍者龙剑传 3 · 黄泉方舟");
       return;
-    } catch {}
+    } catch {
+      library.querySelector('option[value="/__local-rom/ng3"]')?.remove();
+      el("local").hidden = true;
+    }
   await openCart(libraryItems[0].url, libraryItems[0].title);
 });
 library.onchange = () => {
-  const url = library.value,
-    title = library.selectedOptions[0].text.split(" ·")[0];
-  library.selectedIndex = 0;
-  if (url) void run(() => openCart(url, title));
+  const url = library.value;
+  if (!url) return;
+  const title =
+    url === "/__local-rom/ng3"
+      ? "忍者龙剑传 3 · 黄泉方舟"
+      : library.selectedOptions[0].text.split(" ·")[0];
+  void run(() => openCart(url, title));
 };
-async function restart(target = 0) {
+async function restart(target = 0, seeking = false) {
   if (!core) return;
   protect();
   if (cached !== replay) {
@@ -503,7 +566,7 @@ async function restart(target = 0) {
     passed = cp.passed;
     mask = cp.mask;
   }
-  refresh();
+  refresh(seeking ? "seek" : init ? "restore" : "reset");
   while (idx < target && replay) {
     await advance();
     if (idx % 120 === 0) {
@@ -516,7 +579,7 @@ function demo(script: typeof crossing | typeof showcase) {
   return run(async () => {
     protect();
     if (core?.cartridge.sha256 !== showcase.romSha256) {
-      if (!!offline)
+      if (!hasLocalNg3)
         throw Error("请先拖入《忍者龙剑传 3》本地卡带，再点击示范回放");
       await openCart("/__local-rom/ng3", "忍者龙剑传 3 · 黄泉方舟");
     }
@@ -553,12 +616,14 @@ addEventListener("drop", (e) => {
   e.preventDefault();
   file(e.dataTransfer?.files[0]);
 });
-function bind(id: string, task: () => void | Promise<void>) {
-  el(id).onclick = () =>
-    run(async () => {
+function bind(id: string, task: (slot: string) => void | Promise<void>) {
+  el(id).onclick = () => {
+    const slot = input("slot").value;
+    return run(async () => {
       if (!core) throw Error("请先载入卡带");
-      await task();
+      await task(slot);
     });
+  };
 }
 bind("play", async () => {
   if (replay && idx === replay.masks.length) await restart();
@@ -578,27 +643,30 @@ bind("restart", async () => {
   await restart();
   playing = true;
 });
-seek.onchange = () =>
-  run(async () => {
+seek.onchange = () => {
+  const target = +seek.value;
+  return run(async () => {
     playing = false;
-    await restart(+seek.value);
+    await restart(target, true);
+    refresh("seek");
   });
+};
 seek.oninput = () => {
   playing = false;
   el("count").textContent = seek.value + " / " + seek.max;
 };
-bind("save", () => {
-  slots.set(input("slot").value, { data: core!.save(), kills });
+bind("save", (slot) => {
+  slots.set(slot, { data: core!.save(), kills });
   warn("已存盘 F" + core!.frame);
 });
-bind("load", async () => {
+bind("load", async (slot) => {
   protect();
-  const saved = slots.get(input("slot").value);
+  const saved = slots.get(slot);
   if (!saved) throw Error("暂无存盘");
   leave();
   await core!.restore(saved.data);
   kills = saved.kills;
-  refresh();
+  refresh("restore");
 });
 bind("rec", () => {
   if (!recording) {
@@ -694,7 +762,7 @@ portals((fn) =>
     input("zoom").value = "100";
     await fn(core);
     leave();
-    refresh();
+    refresh("warp");
     playing = true;
   }),
 );

@@ -63,6 +63,7 @@ async function replay() {
       ?.split(/[,\s]+/)
       .map(Number) ?? [];
   const audit = args.includes("--audit-act1"),
+    audit2 = args.includes("--audit-act2"),
     seen = new Set<string>(),
     tiles = new Map<string, Set<string>>();
   let prev: EmulatorDebugSnapshot | undefined,
@@ -78,9 +79,26 @@ async function replay() {
     }
     const d = c.debug(),
       s = a?.read(d, prev);
-    if (audit && s && d.frame >= 680 && d.frame <= 5999) {
-      const expected =
-        d.frame < 1970
+    if (audit2 && d.frame === 12990)
+      assert(s?.act === 3 && s.phase === "playing");
+    if (
+      (audit && d.frame >= 680 && d.frame <= 5999) ||
+      (audit2 && d.frame >= 1000 && d.frame <= 12674)
+    ) {
+      assert(s);
+      const expected = audit2
+        ? f < 3276
+          ? "2-1"
+          : f < 3937
+            ? "2-2A"
+            : f < 5967
+              ? "2-2B"
+              : f < 10538
+                ? "2-2C"
+                : f < 11386
+                  ? "2-2D"
+                  : "2-3"
+        : d.frame < 1970
           ? "1-1A"
           : d.frame < 4196
             ? "1-1B"
@@ -93,7 +111,7 @@ async function replay() {
         assert.notEqual(actor.kind, "unknown", String(d.frame));
         seen.add(expected + " " + actor.typeId.toString(16) + " " + actor.kind);
       }
-      if (d.frame === 5101 || d.frame === 5106)
+      if (audit && (d.frame === 5101 || d.frame === 5106))
         assert(
           s.boss?.parts?.some(
             (a) =>
@@ -106,10 +124,17 @@ async function replay() {
         assert.notEqual(t.semantic, "unknown");
         const key = expected + " " + t.semantic;
         if (!tiles.has(key)) tiles.set(key, new Set());
-        tiles.get(key)!.add(t.palette + "/" + (t.tile & 255).toString(16));
+        tiles
+          .get(key)!
+          .add(
+            (audit2 ? t.bank + ":" : "") +
+              t.palette +
+              "/" +
+              (t.tile & 255).toString(16),
+          );
       }
-      if (d.frame === 5069) assert.equal(s.boss?.hitFlash, 6);
-      if (d.frame === 5488) assert.equal(s.boss?.hp, 0);
+      if (audit && d.frame === 5069) assert.equal(s.boss?.hitFlash, 6);
+      if (audit && d.frame === 5488) assert.equal(s.boss?.hp, 0);
     }
     prev = d;
     if (dump.includes(f)) png(String(f), c.rgba);
@@ -119,7 +144,7 @@ async function replay() {
       frame: f,
       stage: s?.stageId,
       mode: s?.presentationMode,
-      bossHp: s?.boss?.hp,
+      bossHp: s?.hud?.bossHp ?? null,
       sword: s?.hero?.swordLevel,
       ninpoType: s?.hero?.ninpoType,
       phase: s?.phase ?? "unknown",
@@ -170,7 +195,7 @@ async function replay() {
         }),
       );
   }
-  if (audit) {
+  if (audit || audit2) {
     console.log([...seen].sort().join("\n"));
     for (const [key, set] of tiles) console.log(key, [...set].sort().join(" "));
   }

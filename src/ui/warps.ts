@@ -1,3 +1,7 @@
+import { playfieldBlack } from "../remaster/black";
+import presets from "./portals.json";
+import { gunzipSync, strToU8 } from "fflate";
+import { NG3 } from "../shared";
 import { adapterFor } from "../emulator/ng3";
 import type { RemasterFrameState as State } from "../shared";
 import type { EmulatorCore, SaveState } from "../shared";
@@ -6,6 +10,23 @@ import {
   canWarp,
   warpToPreset,
 } from "../emulator/ng3/warps";
+async function enter(core: EmulatorCore, id: string) {
+  if (!(id in presets)) return warpToPreset(core, id);
+  if (core.cartridge.sha256 !== NG3) throw Error("Unsupported cartridge");
+  const { frame, mask, data } = presets[id as keyof typeof presets];
+  const bytes = gunzipSync(strToU8(atob(data), true));
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 8192)
+    binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  await core.restore({
+    version: 2,
+    romSha256: NG3,
+    frame,
+    memory: btoa(binary),
+  });
+  // Rebuild screen, audio and scanline state using the user's cartridge.
+  core.step(mask);
+}
 const visits = new Map<string, SaveState>();
 const buttons = new Map<string, HTMLButtonElement>();
 let last = -1,
@@ -19,15 +40,30 @@ export function resetVisits(clear: boolean) {
   for (const id of visits.keys()) {
     const b = buttons.get(id)!;
     b.classList.remove("on");
-    b.title = canWarp(id) ? "首次进入需要生成快照" : "到达关卡后解锁";
+    b.title =
+      id in presets
+        ? "直达预设实机帧"
+        : canWarp(id)
+          ? "首次进入需要生成快照"
+          : "到达关卡后解锁";
   }
   visits.clear();
 }
-function visible(s: State) {
+export function visible(s: State) {
   if (
     s.phase !== "playing" ||
     s.presentationMode !== "stage3d" ||
-    !s.hero?.oamIndices.length ||
+    !s.hero ||
+    (s.act === 3 && playfieldBlack(s)) ||
+    (!s.hero.oamIndices.length &&
+      !(
+        s.act === 3 &&
+        (s.hero.hp ?? 0) > 0 &&
+        s.isBossRoom &&
+        s.boss?.parts?.some(
+          (a) => a.kind === "boss_beetle" && a.oamIndices.length,
+        )
+      )) ||
     (s.isBossRoom && !(s.boss && s.boss.hp > 0))
   )
     return false;
@@ -62,7 +98,12 @@ function visible(s: State) {
 }
 export function observeVisit(core: EmulatorCore, s: State) {
   const id = s.stageId;
-  if (visits.has(id) || !buttons.has(id) || !visible(s)) {
+  if (
+    (s.act !== null && s.act >= 2 && s.act <= 3 && canWarp(id)) ||
+    visits.has(id) ||
+    !buttons.has(id) ||
+    !visible(s)
+  ) {
     stable = 0;
     return;
   }
@@ -81,34 +122,34 @@ function remember(core: EmulatorCore, id: string) {
 export function portals(
   run: (task: (core: EmulatorCore) => Promise<void>) => void,
 ) {
-  const bosses =
-    "螳螂机甲 夜潜兽 大黄金虫 沙噬巨虫 隼龙克隆体 变异福斯特 克兰西Ⅰ 克兰西Ⅱ 最终核心".split(
-      " ",
-    );
   for (let act = 1; act <= 7; act++) {
     const row = document.createElement("div");
     for (const section of act === 1
       ? ["1A", "1B", "1C", "2"]
-      : act === 7
-        ? ["1", "2", "3", "4", "5", "6"]
-        : ["1", "2", "3"]) {
-      const id = act + "-" + section,
-        boss =
-          act === 1
-            ? section === "2"
-            : act === 7
-              ? +section >= 4
-              : section === "3";
-      const p = list?.find(
-        (p) =>
-          p.id === id ||
-          (p.act === act && String(p.substage) + (p.section ?? "") === section),
-      );
+      : act === 2
+        ? ["1", "2A", "2B", "2C", "2D", "3"]
+        : act === 3
+          ? list.filter((p) => p.act === act).map((p) => p.id.slice(2))
+          : act === 7
+            ? ["1", "2", "3", "4", "5", "6"]
+            : ["1", "2", "3"]) {
+      const id = act + "-" + section;
+      const p = list.find((p) => p.id === id);
+      const bossName =
+        act === 7
+          ? ["克兰西Ⅰ", "克兰西Ⅱ", "最终核心"][+section - 4]
+          : p?.bossName;
       const b = document.createElement("button");
-      b.textContent = id + (boss ? " · " + bosses.shift() : "");
+      const label = id + (p?.isBoss ? " · " + bossName : "");
+      b.textContent = label;
       buttons.set(id, b);
       b.dataset.warp = id;
-      b.title = canWarp(id) ? "首次进入需要生成快照" : "到达关卡后解锁";
+      b.title =
+        id in presets
+          ? "直达预设实机帧"
+          : canWarp(id)
+            ? "首次进入需要生成快照"
+            : "到达关卡后解锁";
       b.onclick = () =>
         !visits.has(id) && !canWarp(id)
           ? (document.getElementById("warn")!.textContent =
@@ -118,9 +159,10 @@ export function portals(
               if (visited) return core.restore(visited);
               if (!p || !canWarp(id)) return;
               const before = core.save();
-              b.textContent = "正在生成快照 " + id;
+              b.textContent =
+                (id in presets ? "正在传送 " : "正在生成快照 ") + id;
               try {
-                await warpToPreset(core, id);
+                await enter(core, id);
                 const result = adapterFor(core.cartridge.sha256)?.read(
                   core.debug({ full: false }),
                 );
@@ -131,7 +173,7 @@ export function portals(
                 await core.restore(before);
                 throw e;
               } finally {
-                b.textContent = p.label;
+                b.textContent = label;
               }
             });
       row.append(b);

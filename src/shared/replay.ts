@@ -12,6 +12,11 @@ export const buttons = [
 export type Button = (typeof buttons)[number];
 export interface Checkpoint {
   frame: number;
+  stage?: string;
+  mode?: string;
+  bossHp?: number | null;
+  sword?: number;
+  ninpoType?: string;
   phase?: string;
   action?: string;
   hp?: number;
@@ -86,6 +91,11 @@ export const replaySchema = obj(
       items: obj(
         {
           frame,
+          stage: str,
+          mode: str,
+          bossHp: { ...integer, nullable: true },
+          sword: integer,
+          ninpoType: str,
           phase: str,
           action: str,
           event: str,

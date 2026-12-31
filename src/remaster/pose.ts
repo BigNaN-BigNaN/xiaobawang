@@ -14,6 +14,7 @@ export function pose(
   a: Actor,
   state: State,
   tiles: State["playfield"],
+  drag?: T.Vector2,
 ) {
   const get = (id: string) => model.getObjectByName(id)!;
   const f = state.frame,
@@ -24,7 +25,7 @@ export function pose(
   if (
     a.kind !== "hero" &&
     a !== state.hero &&
-    !["guard", "crawler", "container", "gunner"].includes(a.kind)
+    !["guard", "crawler", "container", "gunner", "forest_gunner"].includes(a.kind)
   ) {
     model.rotation.z = a.kind.startsWith("ninpo") ? f * 0.28 : wave * 0.12;
     for (const side of ["L", "R"]) {
@@ -119,6 +120,15 @@ export function pose(
         const target =
           (i ? sim.angle[i - 1] * 0.28 : -body.rotation.z) +
           (act === "run" ? 0.19 : 0.1) * Math.sin(f * 0.24 - i * 0.8);
+        if (drag) {
+          const lag = i < 2 ? 1 : 2;
+          joint.rotation.z = sim.angle[i] =
+            (i ? 0 : -body.rotation.z) +
+            (lag === 1 ? drag.x : drag.y) * 0.23 +
+            0.073 * Math.sin((f - lag) * 0.29 - i * 0.68) +
+            0.08 * Math.sin((f - lag) * 0.13 - i * 0.28);
+          continue;
+        }
         sim.v[i] = 0.76 * sim.v[i] + 0.17 * (target - sim.angle[i]);
         joint.rotation.z = sim.angle[i] += sim.v[i];
       }
@@ -217,7 +227,7 @@ export function pose(
     }
   }
   // Align grounded feet after flexion. Airborne positions stay anchored to RAM.
-  if (!air && !high) {
+  if (!air && !high && (hero || state.act !== 2)) {
     let sole = Infinity;
     for (const side of ["L", "R"]) {
       const l = get("leg" + side).rotation.z,

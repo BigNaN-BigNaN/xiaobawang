@@ -1,0 +1,3939 @@
+{
+  "version": 1,
+  "romSha256": "d24b3cd86b785b3b9c10164d6299e26a33208ab6e4bb6d989acde38dc0ab6f36",
+  "frames": 1900,
+  "inputs": [
+    {
+      "from": 120,
+      "to": 123,
+      "buttons": [
+        "Start"
+      ]
+    },
+    {
+      "from": 340,
+      "to": 343,
+      "buttons": [
+        "Down"
+      ]
+    },
+    {
+      "from": 380,
+      "to": 383,
+      "buttons": [
+        "Start"
+      ]
+    },
+    {
+      "from": 420,
+      "to": 423,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 456,
+      "to": 459,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 492,
+      "to": 495,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 528,
+      "to": 531,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 564,
+      "to": 567,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 600,
+      "to": 603,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 636,
+      "to": 639,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 672,
+      "to": 675,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 708,
+      "to": 711,
+      "buttons": [
+        "Up"
+      ]
+    },
+    {
+      "from": 744,
+      "to": 747,
+      "buttons": [
+        "Start"
+      ]
+    },
+    {
+      "from": 1001,
+      "to": 1001,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1002,
+      "to": 1002,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1003,
+      "to": 1003,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1004,
+      "to": 1004,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1005,
+      "to": 1007,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1008,
+      "to": 1008,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1009,
+      "to": 1011,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1012,
+      "to": 1012,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1013,
+      "to": 1013,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1014,
+      "to": 1014,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1015,
+      "to": 1015,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1016,
+      "to": 1016,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1017,
+      "to": 1019,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1020,
+      "to": 1020,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1021,
+      "to": 1023,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1024,
+      "to": 1024,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1025,
+      "to": 1025,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1026,
+      "to": 1026,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1027,
+      "to": 1027,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1028,
+      "to": 1028,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1029,
+      "to": 1031,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1032,
+      "to": 1032,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1033,
+      "to": 1035,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1036,
+      "to": 1036,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1037,
+      "to": 1037,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1038,
+      "to": 1038,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1039,
+      "to": 1039,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1040,
+      "to": 1040,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1041,
+      "to": 1043,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1044,
+      "to": 1044,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1045,
+      "to": 1047,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1048,
+      "to": 1048,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1049,
+      "to": 1049,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1050,
+      "to": 1050,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1051,
+      "to": 1051,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1052,
+      "to": 1052,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1053,
+      "to": 1055,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1056,
+      "to": 1056,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1057,
+      "to": 1059,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1060,
+      "to": 1060,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1061,
+      "to": 1061,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1062,
+      "to": 1062,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1063,
+      "to": 1063,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1064,
+      "to": 1064,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1065,
+      "to": 1067,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1068,
+      "to": 1068,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1069,
+      "to": 1071,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1072,
+      "to": 1072,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1073,
+      "to": 1073,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1074,
+      "to": 1074,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1075,
+      "to": 1075,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1076,
+      "to": 1076,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1077,
+      "to": 1079,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1080,
+      "to": 1080,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1081,
+      "to": 1083,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1084,
+      "to": 1084,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1085,
+      "to": 1085,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1086,
+      "to": 1086,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1087,
+      "to": 1087,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1088,
+      "to": 1088,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1089,
+      "to": 1091,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1092,
+      "to": 1092,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1093,
+      "to": 1095,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1096,
+      "to": 1096,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1097,
+      "to": 1097,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1098,
+      "to": 1098,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1099,
+      "to": 1099,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1100,
+      "to": 1100,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1101,
+      "to": 1103,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1104,
+      "to": 1104,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1105,
+      "to": 1107,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1108,
+      "to": 1108,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1109,
+      "to": 1109,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1110,
+      "to": 1110,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1111,
+      "to": 1111,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1112,
+      "to": 1112,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1113,
+      "to": 1115,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1116,
+      "to": 1116,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1117,
+      "to": 1119,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1120,
+      "to": 1120,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1121,
+      "to": 1121,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1122,
+      "to": 1122,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1123,
+      "to": 1123,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1124,
+      "to": 1124,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1125,
+      "to": 1127,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1128,
+      "to": 1128,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1129,
+      "to": 1131,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1132,
+      "to": 1132,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1133,
+      "to": 1133,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1134,
+      "to": 1134,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1135,
+      "to": 1135,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1136,
+      "to": 1136,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1137,
+      "to": 1139,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1140,
+      "to": 1140,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1141,
+      "to": 1143,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1144,
+      "to": 1144,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1145,
+      "to": 1145,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1146,
+      "to": 1146,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1147,
+      "to": 1147,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1148,
+      "to": 1148,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1149,
+      "to": 1151,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1152,
+      "to": 1152,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1153,
+      "to": 1155,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1156,
+      "to": 1156,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1157,
+      "to": 1157,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1158,
+      "to": 1158,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1159,
+      "to": 1159,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1160,
+      "to": 1160,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1161,
+      "to": 1163,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1164,
+      "to": 1164,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1165,
+      "to": 1167,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1168,
+      "to": 1168,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1169,
+      "to": 1169,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1170,
+      "to": 1170,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1171,
+      "to": 1171,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1172,
+      "to": 1172,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1173,
+      "to": 1175,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1176,
+      "to": 1176,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1177,
+      "to": 1179,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1180,
+      "to": 1180,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1181,
+      "to": 1181,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1182,
+      "to": 1182,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1183,
+      "to": 1183,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1184,
+      "to": 1184,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1185,
+      "to": 1187,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1188,
+      "to": 1188,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1189,
+      "to": 1191,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1192,
+      "to": 1192,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1193,
+      "to": 1193,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1194,
+      "to": 1194,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1195,
+      "to": 1195,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1196,
+      "to": 1196,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1197,
+      "to": 1199,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1200,
+      "to": 1200,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1201,
+      "to": 1203,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1204,
+      "to": 1204,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1205,
+      "to": 1205,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1206,
+      "to": 1206,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1207,
+      "to": 1207,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1208,
+      "to": 1208,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1209,
+      "to": 1211,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1212,
+      "to": 1212,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1213,
+      "to": 1215,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1216,
+      "to": 1216,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1217,
+      "to": 1217,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1218,
+      "to": 1218,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1219,
+      "to": 1219,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1220,
+      "to": 1220,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1221,
+      "to": 1223,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1224,
+      "to": 1224,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1225,
+      "to": 1227,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1228,
+      "to": 1228,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1229,
+      "to": 1229,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1230,
+      "to": 1230,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1231,
+      "to": 1231,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1232,
+      "to": 1232,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1233,
+      "to": 1235,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1236,
+      "to": 1236,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1237,
+      "to": 1239,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1240,
+      "to": 1240,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1241,
+      "to": 1241,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1242,
+      "to": 1242,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1243,
+      "to": 1243,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1244,
+      "to": 1244,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1245,
+      "to": 1247,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1248,
+      "to": 1248,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1249,
+      "to": 1251,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1252,
+      "to": 1252,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1253,
+      "to": 1253,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1254,
+      "to": 1254,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1255,
+      "to": 1255,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1256,
+      "to": 1256,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1257,
+      "to": 1259,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1260,
+      "to": 1260,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1261,
+      "to": 1263,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1264,
+      "to": 1264,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1265,
+      "to": 1265,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1266,
+      "to": 1266,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1267,
+      "to": 1267,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1268,
+      "to": 1268,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1269,
+      "to": 1271,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1272,
+      "to": 1272,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1273,
+      "to": 1275,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1276,
+      "to": 1276,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1277,
+      "to": 1277,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1278,
+      "to": 1278,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1279,
+      "to": 1279,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1280,
+      "to": 1280,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1281,
+      "to": 1283,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1284,
+      "to": 1284,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1285,
+      "to": 1287,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1288,
+      "to": 1288,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1289,
+      "to": 1289,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1290,
+      "to": 1290,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1291,
+      "to": 1291,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1292,
+      "to": 1292,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1293,
+      "to": 1295,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1296,
+      "to": 1296,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1297,
+      "to": 1299,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1300,
+      "to": 1300,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1301,
+      "to": 1301,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1302,
+      "to": 1302,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1303,
+      "to": 1303,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1304,
+      "to": 1304,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1305,
+      "to": 1307,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1308,
+      "to": 1308,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1309,
+      "to": 1311,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1312,
+      "to": 1312,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1313,
+      "to": 1313,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1314,
+      "to": 1314,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1315,
+      "to": 1315,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1316,
+      "to": 1316,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1317,
+      "to": 1319,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1320,
+      "to": 1320,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1321,
+      "to": 1323,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1324,
+      "to": 1324,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1325,
+      "to": 1325,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1326,
+      "to": 1326,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1327,
+      "to": 1327,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1328,
+      "to": 1328,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1329,
+      "to": 1331,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1332,
+      "to": 1332,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1333,
+      "to": 1335,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1336,
+      "to": 1336,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1337,
+      "to": 1337,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1338,
+      "to": 1338,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1339,
+      "to": 1339,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1340,
+      "to": 1340,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1341,
+      "to": 1343,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1344,
+      "to": 1344,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1345,
+      "to": 1347,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1348,
+      "to": 1348,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1349,
+      "to": 1349,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1350,
+      "to": 1350,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1351,
+      "to": 1351,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1352,
+      "to": 1352,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1353,
+      "to": 1355,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1356,
+      "to": 1356,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1357,
+      "to": 1359,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1360,
+      "to": 1360,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1361,
+      "to": 1361,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1362,
+      "to": 1362,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1363,
+      "to": 1363,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1364,
+      "to": 1364,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1365,
+      "to": 1367,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1368,
+      "to": 1368,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1369,
+      "to": 1371,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1372,
+      "to": 1372,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1373,
+      "to": 1373,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1374,
+      "to": 1374,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1375,
+      "to": 1375,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1376,
+      "to": 1376,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1377,
+      "to": 1379,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1380,
+      "to": 1380,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1381,
+      "to": 1383,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1384,
+      "to": 1384,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1385,
+      "to": 1385,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1386,
+      "to": 1386,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1387,
+      "to": 1387,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1388,
+      "to": 1388,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1389,
+      "to": 1391,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1392,
+      "to": 1392,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1393,
+      "to": 1395,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1396,
+      "to": 1396,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1397,
+      "to": 1397,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1398,
+      "to": 1398,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1399,
+      "to": 1399,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1400,
+      "to": 1400,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1401,
+      "to": 1403,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1404,
+      "to": 1404,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1405,
+      "to": 1407,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1408,
+      "to": 1408,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1409,
+      "to": 1409,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1410,
+      "to": 1410,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1411,
+      "to": 1411,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1412,
+      "to": 1412,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1413,
+      "to": 1415,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1416,
+      "to": 1416,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1417,
+      "to": 1419,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1420,
+      "to": 1420,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1421,
+      "to": 1421,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1422,
+      "to": 1422,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1423,
+      "to": 1423,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1424,
+      "to": 1424,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1425,
+      "to": 1427,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1428,
+      "to": 1428,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1429,
+      "to": 1431,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1432,
+      "to": 1432,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1433,
+      "to": 1433,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1434,
+      "to": 1434,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1435,
+      "to": 1435,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1436,
+      "to": 1436,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1437,
+      "to": 1439,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1440,
+      "to": 1440,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1441,
+      "to": 1443,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1444,
+      "to": 1444,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1445,
+      "to": 1445,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1446,
+      "to": 1446,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1447,
+      "to": 1447,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1448,
+      "to": 1448,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1449,
+      "to": 1451,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1452,
+      "to": 1452,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1453,
+      "to": 1455,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1456,
+      "to": 1456,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1457,
+      "to": 1457,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1458,
+      "to": 1458,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1459,
+      "to": 1459,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1460,
+      "to": 1460,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1461,
+      "to": 1463,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1464,
+      "to": 1464,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1465,
+      "to": 1467,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1468,
+      "to": 1468,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1469,
+      "to": 1469,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1470,
+      "to": 1470,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1471,
+      "to": 1471,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1472,
+      "to": 1472,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1473,
+      "to": 1475,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1476,
+      "to": 1476,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1477,
+      "to": 1479,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1480,
+      "to": 1480,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1481,
+      "to": 1481,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1482,
+      "to": 1482,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1483,
+      "to": 1483,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1484,
+      "to": 1484,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1485,
+      "to": 1487,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1488,
+      "to": 1488,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1489,
+      "to": 1491,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1492,
+      "to": 1492,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1493,
+      "to": 1493,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1494,
+      "to": 1494,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1495,
+      "to": 1495,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1496,
+      "to": 1496,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1497,
+      "to": 1499,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1500,
+      "to": 1500,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1501,
+      "to": 1503,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1504,
+      "to": 1504,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1505,
+      "to": 1505,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1506,
+      "to": 1506,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1507,
+      "to": 1507,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1508,
+      "to": 1508,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1509,
+      "to": 1511,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1512,
+      "to": 1512,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1513,
+      "to": 1515,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1516,
+      "to": 1516,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1517,
+      "to": 1517,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1518,
+      "to": 1518,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1519,
+      "to": 1519,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1520,
+      "to": 1520,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1521,
+      "to": 1523,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1524,
+      "to": 1524,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1525,
+      "to": 1527,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1528,
+      "to": 1528,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1529,
+      "to": 1529,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1530,
+      "to": 1530,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1531,
+      "to": 1531,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1532,
+      "to": 1532,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1533,
+      "to": 1535,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1536,
+      "to": 1536,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1537,
+      "to": 1539,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1540,
+      "to": 1540,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1541,
+      "to": 1541,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1542,
+      "to": 1542,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1543,
+      "to": 1543,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1544,
+      "to": 1544,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1545,
+      "to": 1547,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1548,
+      "to": 1548,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1549,
+      "to": 1551,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1552,
+      "to": 1552,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1553,
+      "to": 1553,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1554,
+      "to": 1554,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1555,
+      "to": 1555,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1556,
+      "to": 1556,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1557,
+      "to": 1559,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1560,
+      "to": 1560,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1561,
+      "to": 1563,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1564,
+      "to": 1564,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1565,
+      "to": 1565,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1566,
+      "to": 1566,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1567,
+      "to": 1567,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1568,
+      "to": 1568,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1569,
+      "to": 1571,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1572,
+      "to": 1572,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1573,
+      "to": 1575,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1576,
+      "to": 1576,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1577,
+      "to": 1577,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1578,
+      "to": 1578,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1579,
+      "to": 1579,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1580,
+      "to": 1580,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1581,
+      "to": 1583,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1584,
+      "to": 1584,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1585,
+      "to": 1587,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1588,
+      "to": 1588,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1589,
+      "to": 1589,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1590,
+      "to": 1590,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1591,
+      "to": 1591,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1592,
+      "to": 1592,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1593,
+      "to": 1595,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1596,
+      "to": 1596,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1597,
+      "to": 1599,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1600,
+      "to": 1600,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1601,
+      "to": 1601,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1602,
+      "to": 1602,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1603,
+      "to": 1603,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1604,
+      "to": 1604,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1605,
+      "to": 1607,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1608,
+      "to": 1608,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1609,
+      "to": 1611,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1612,
+      "to": 1612,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1613,
+      "to": 1613,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1614,
+      "to": 1614,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1615,
+      "to": 1615,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1616,
+      "to": 1616,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1617,
+      "to": 1619,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1620,
+      "to": 1620,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1621,
+      "to": 1623,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1624,
+      "to": 1624,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1625,
+      "to": 1625,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1626,
+      "to": 1626,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1627,
+      "to": 1627,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1628,
+      "to": 1628,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1629,
+      "to": 1631,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1632,
+      "to": 1632,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1633,
+      "to": 1635,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1636,
+      "to": 1636,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1637,
+      "to": 1637,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1638,
+      "to": 1638,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1639,
+      "to": 1639,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1640,
+      "to": 1640,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1641,
+      "to": 1643,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1644,
+      "to": 1644,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1645,
+      "to": 1647,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1648,
+      "to": 1648,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1649,
+      "to": 1649,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1650,
+      "to": 1650,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1651,
+      "to": 1651,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1652,
+      "to": 1652,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1653,
+      "to": 1655,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1656,
+      "to": 1656,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1657,
+      "to": 1659,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1660,
+      "to": 1660,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1661,
+      "to": 1661,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1662,
+      "to": 1662,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1663,
+      "to": 1663,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1664,
+      "to": 1664,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1665,
+      "to": 1667,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1668,
+      "to": 1668,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1669,
+      "to": 1671,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1672,
+      "to": 1672,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1673,
+      "to": 1673,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1674,
+      "to": 1674,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1675,
+      "to": 1675,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1676,
+      "to": 1676,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1677,
+      "to": 1679,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1680,
+      "to": 1680,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1681,
+      "to": 1683,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1684,
+      "to": 1684,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1685,
+      "to": 1685,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1686,
+      "to": 1686,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1687,
+      "to": 1687,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1688,
+      "to": 1688,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1689,
+      "to": 1691,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1692,
+      "to": 1692,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1693,
+      "to": 1695,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1696,
+      "to": 1696,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1697,
+      "to": 1697,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1698,
+      "to": 1698,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1699,
+      "to": 1699,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1700,
+      "to": 1700,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1701,
+      "to": 1703,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1704,
+      "to": 1704,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1705,
+      "to": 1707,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1708,
+      "to": 1708,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1709,
+      "to": 1709,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1710,
+      "to": 1710,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1711,
+      "to": 1711,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1712,
+      "to": 1712,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1713,
+      "to": 1715,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1716,
+      "to": 1716,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1717,
+      "to": 1719,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1720,
+      "to": 1720,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1721,
+      "to": 1721,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1722,
+      "to": 1722,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1723,
+      "to": 1723,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1724,
+      "to": 1724,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1725,
+      "to": 1727,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1728,
+      "to": 1728,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1729,
+      "to": 1731,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1732,
+      "to": 1732,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1733,
+      "to": 1733,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1734,
+      "to": 1734,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1735,
+      "to": 1735,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1736,
+      "to": 1736,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1737,
+      "to": 1739,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1740,
+      "to": 1740,
+      "buttons": [
+        "A",
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1741,
+      "to": 1743,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1744,
+      "to": 1744,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1745,
+      "to": 1745,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1746,
+      "to": 1746,
+      "buttons": [
+        "A",
+        "Right"
+      ]
+    },
+    {
+      "from": 1747,
+      "to": 1747,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1748,
+      "to": 1748,
+      "buttons": [
+        "B",
+        "Right"
+      ]
+    },
+    {
+      "from": 1749,
+      "to": 1749,
+      "buttons": [
+        "Right"
+      ]
+    },
+    {
+      "from": 1811,
+      "to": 1819,
+      "buttons": [
+        "B",
+        "Up"
+      ]
+    },
+    {
+      "from": 1820,
+      "to": 1900,
+      "buttons": [
+        "Right"
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "frame": 1816,
+      "event": "ninpo"
+    }
+  ]
+}
+

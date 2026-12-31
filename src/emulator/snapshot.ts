@@ -74,6 +74,7 @@ export function pack(
   rgba: Uint8Array,
   audio: Float32Array,
   lines: Raster[],
+  displayOam?: Uint8Array,
 ) {
   const m = n.mapper,
     noise = n.apu.timers[3].values;
@@ -111,6 +112,7 @@ export function pack(
         ref(l.palette),
         ...l.nametables.map(ref),
       ]),
+      displayOam: displayOam && ref(displayOam),
       sizes: blocks.map((b) => b.length),
     }),
   );
@@ -148,6 +150,12 @@ export function unpack(n: any, frame: number, memory: string) {
     return b.slice(start, pos);
   });
   const [rgba, audio, noise] = blocks;
+  const displayOam =
+    h.displayOam === undefined ? undefined : blocks[h.displayOam];
+  check(
+    h.displayOam === undefined ||
+      (Number.isSafeInteger(h.displayOam) && displayOam?.length === 256),
+  );
   check(
     pos === b.length &&
       rgba.length === 245760 &&
@@ -218,6 +226,6 @@ export function unpack(n: any, frame: number, memory: string) {
   });
   n.apu.timers[3].values = new Uint16Array(noise.buffer);
   for (let i = 0; i < 4; i++) m["nt" + i] = m["pput" + h.mirror[i]];
-  return { rgba, audio: new Float32Array(audio.buffer), lines };
+  return { rgba, audio: new Float32Array(audio.buffer), lines, displayOam };
 }
 export { encode };

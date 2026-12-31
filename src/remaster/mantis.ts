@@ -43,6 +43,18 @@ export function mantis(
   const flame = batch(new T.IcosahedronGeometry(1, 1), 512),
     wave = batch(new T.RingGeometry(0.96, 1, 48), 64, true),
     embers = batch(new T.OctahedronGeometry(1), 2048, true);
+  // Shade the existing instanced shells from the hot front to the smoky limb.
+  const vertices = flame.geometry.getAttribute("position");
+  const shade = new T.BufferAttribute(new Float32Array(vertices.count * 3), 3);
+  for (let i = 0; i < vertices.count; i++) {
+    const front = Math.max(0, vertices.getZ(i));
+    const x = vertices.getX(i), y = vertices.getY(i);
+    const warp = 1 + 0.19 * Math.sin(7 * x + 4 * y + 3 * front);
+    vertices.setXYZ(i, x * warp, y * warp, vertices.getZ(i));
+    shade.setXYZ(i, 0.16 + 0.84 * front, front * front, front * front);
+  }
+  flame.geometry.setAttribute("color", shade);
+  flame.material.vertexColors = true;
   const batches = [flame, wave, embers],
     point = new T.Object3D(),
     color = new T.Color();
@@ -58,6 +70,7 @@ export function mantis(
     h = w,
     a = 0,
   ) {
+    if (m.count >= m.instanceMatrix.count) return;
     // Undo perspective magnification at the effect depth for NES pixel anchors.
     const k = 1 - z / cameraDistance;
     point.position.set(128 + (x - 128) * k, y * k, z);
@@ -83,20 +96,22 @@ export function mantis(
       size * (0.75 + 2 * p),
       size * (0.55 + p),
     );
-    for (let i = 0; i < 7; i++) {
-      const a = i * 2.4 + f * 0.08,
-        k = i ? r * 0.76 : 0;
+    for (let i = 0; i < 6; i++) {
+      const a = i * 2.4 + f * 0.08;
+      const dx = r * Math.cos(a), dy = r * Math.sin(a);
+      const flicker = Math.cos(i + f * 0.44);
+      const width = r * (0.39 + 0.13 * flicker);
+      // Dark drifting fragments sit behind the hotter orange tongues.
       emit(
-        flame,
-        x + k * Math.cos(a),
-        y + k * Math.sin(a),
-        i ? 21 : 25,
-        i ? 1.95 : 4,
-        i ? 0.09 + 0.06 * (i % 3) : 1.45,
-        i ? 0.015 : 0.44,
-        i ? r * (0.34 + 0.22 * Math.cos(i + f * 0.44)) : r * 0.67,
+        flame, x + dx * 0.91, y + dy * 0.91 + p * r * 0.52,
+        16, 0.23, 0.014, 0.008, width * 1.45, width * 1.18, a,
+      );
+      emit(
+        flame, x + dx * 0.63, y + dy * 0.63,
+        22, 3.6, 0.56 + 0.22 * flicker, 0.026, width * (1.65 + 0.24 * flicker), width * 0.76, a,
       );
     }
+    emit(flame, x, y, 28, 6.4, 0.084, 0.022, r * 0.62, r * 0.36, f * 0.21);
     for (let i = 0; i < 26; i++) {
       const a = i * 2.4 + Math.floor(f / 21),
         t = ((f + i * 9) % 23) / 23,
@@ -148,9 +163,10 @@ export function mantis(
       limbs.forEach(({ leg, x, arm, blade, wing }, i) => {
         const side = i ? 1 : -1,
           beat = Math.sin(f * 0.13 + side * 0.75);
-        if (leg) leg.position.x = x + side * (4 + beat * 1.4);
-        if (arm) arm.rotation.z = side * 0.22 + beat * 0.24 + shake * 0.17;
-        if (blade) blade.rotation.z = side * 0.12 - beat * 0.2;
+        if (leg) leg.position.x = x + side * (6.5 + beat * 1.4);
+        if (arm)
+          arm.rotation.z = 0.99 + side * 0.56 + beat * 0.13 + shake * 0.17;
+        if (blade) blade.rotation.z = -0.27 + side * 0.1 - beat * 0.16;
         if (wing)
           wing.rotation.z =
             side * 0.08 + 0.21 * Math.sin(f * 0.48 + side) + shake * 0.19;
@@ -158,9 +174,12 @@ export function mantis(
       for (const [mat, base] of metals) {
         mat.emissive.copy(base);
         if (dying)
-          mat.emissive.add(color.setRGB(0.74 + 0.58 * shake, 0.054, 0.006));
-        else if (boss.hitFlash)
-          mat.emissive.add(color.setRGB(0.88, 0.24, 0.12));
+          mat.emissive.add(color.setRGB(0.14 + 0.11 * shake, 0.016, 0.004));
+        else if (
+          boss.hitFlash &&
+          (mat.name === "weakPulse" || mat.name === "plasmaCut")
+        )
+          mat.emissive.add(color.setRGB(0.24, 0.072, 0.028));
       }
     }
     if (!portrait && state && boss && dying) {

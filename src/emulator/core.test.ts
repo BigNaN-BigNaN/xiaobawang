@@ -8,6 +8,22 @@ import { adapterFor } from "./ng3";
 import { NG3, sampleSprite } from "../shared";
 import { parseReplay, record } from "../replay";
 import script from "../../replays/ng3-act1-1-smoke.json";
+it("accepts nullable boss HP and rejects invalid replay checkpoint types", () => {
+  const checkpoint = {
+    frame: 1,
+    stage: "1-1A",
+    mode: "stage3d",
+    bossHp: null,
+    sword: 1,
+    ninpoType: "shuriken",
+  };
+  const check = (bossHp: unknown) =>
+    parseReplay({ ...script, checkpoints: [{ ...checkpoint, bossHp }] }, NG3);
+  expect(check(null).replay.checkpoints).toEqual([checkpoint]);
+  expect(check(0).replay.checkpoints?.[0].bossHp).toBe(0);
+  expect(() => check("0")).toThrow();
+});
+
 it("ZIP, malformed header and RLE", async () => {
   const bytes = readFileSync("public/roms/thwaite.nes");
   expect((await loadCartridge(zipSync({ "a.nes": bytes }))).sha256).toBe(
@@ -286,7 +302,7 @@ it("showcase partitions visible sprites and preserves distinctive CHR", async ()
       });
     if (f === 788 || f === 827) {
       const actor = s.entities.find(
-        (e) => e.kind === (f === 788 ? "explosion" : "projectile"),
+        (e) => e.kind === (f === 788 ? "explosion" : "ninpo_shuriken"),
       )!;
       expect(actor.isSpecializedModel).toBe(false);
       expect(actor.oamIndices.length).toBeGreaterThan(0);

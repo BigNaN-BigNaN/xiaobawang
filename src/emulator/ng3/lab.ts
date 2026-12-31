@@ -104,9 +104,14 @@ export const classifyArena: typeof classifyLab = (t, y, p, b, right) => {
 export function bridgeTop(
   tile: number,
   palette: number,
+  worldY: number,
   sample: (dx: number, dy: number) => number,
 ) {
   if (palette !== 1 || (tile !== 0x80 && tile !== 0x81)) return false;
+  // The shaft brace scrolls in before its roof is loaded (F2274).
+  if (worldY === 514) return false;
+  // F2500: four pier tiles extend the solid 9C/9D roof without a skirt.
+  if (worldY === 482) return [0x9c, 0x9d].includes(sample(-4, 0));
   for (const direction of [-1, 1]) {
     for (let n = 0; n <= 4; n++) {
       const dx = direction * n;

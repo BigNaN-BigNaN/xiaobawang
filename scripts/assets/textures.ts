@@ -25,6 +25,71 @@ export function bake(style: string) {
         b = 240,
         emission = 248;
       switch (style) {
+        case "sandstone":
+        case "basaltAsh": {
+          const u = x % 128,
+            w = y % 128;
+          const grain = wave(92 * u + 40 * w + 19 * wave(w * 32));
+          const bed = wave(
+            w * 20 + 22 * wave(u * 4) + 11 * wave(w * 12 + 8 * u),
+          );
+          const fault =
+            wave(u * 12 + 43 * wave(w * 8)) +
+            wave(w * 16 - u * 8) +
+            grain * 0.18;
+          const sand = style === "sandstone";
+          h = sand ? bed * 0.28 + grain * 0.09 : Math.round(fault * 4) * 0.12;
+          rough = sand ? 204 : 141 + Math.round(fault * 2) * 12;
+          metal = 0;
+          r =
+            g =
+            b =
+              sand
+                ? bed < -0.72
+                  ? 184
+                  : 231
+                : Math.abs(fault) < 0.13
+                  ? 142
+                  : 207;
+          break;
+        }
+        case "wet_rock":
+        case "concrete":
+        case "water": {
+          const u = x % 128,
+            w = y % 128;
+          const flow =
+            wave(16 * u + 20 * wave(4 * w)) +
+            0.5 * wave(48 * u - 12 * wave(8 * w + 4 * u)) +
+            0.25 * wave(108 * u + 4 * w);
+          const chip =
+            wave(12 * u + 8 * w + 27 * flow) +
+            wave(20 * w + 8 * u) +
+            0.32 * wave(48 * w - 28 * u);
+          metal = 0;
+          if (style === "water") {
+            h = 0.42 * flow;
+            rough = 55;
+            r = flow > 1 ? 248 : 118;
+            g = flow > 1 ? 250 : 202;
+            b = 246;
+          } else if (style === "concrete") {
+            h = 0.17 * chip + 0.07 * flow - (w < 2 || u < 2 ? 0.58 : 0);
+            rough = 165 + Math.round(flow * 2) * 9;
+            r = g = b = flow < -0.95 ? 164 : 217;
+          } else {
+            const fault =
+              wave(4 * u + 32 * wave(8 * w)) +
+              wave(4 * w - 26 * flow) +
+              chip * 0.48;
+            h = 0.45 * fault - 0.65 * Math.exp(-18 * fault * fault);
+            rough = 99 + Math.round(chip * 3) * 10;
+            r = fault > 1.5 ? 126 : 154;
+            g = fault > 1.5 ? 163 : 174;
+            b = fault > 1.5 ? 139 : 186;
+          }
+          break;
+        }
         case "cloth":
           h = weave * 0.85 + 0.16 * wave((x + y) * 128);
           rough = 211;

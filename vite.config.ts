@@ -1,3 +1,4 @@
+import { modelManifest } from "./src/remaster/modelManifest";
 import roms from "./public/roms/manifest.json";
 import assets from "./public/assets/manifest.json";
 import { defineConfig } from "vite";
@@ -6,7 +7,7 @@ import { localPath } from "./src/cartridge/local";
 export default defineConfig({
   define: {
     __ROMS__: JSON.stringify(roms),
-    __MODELS__: JSON.stringify(assets.models.map(({ id }) => ({ id }))),
+    __MODELS__: JSON.stringify(modelManifest(assets.models)),
   },
   server: {
     host: "127.0.0.1",

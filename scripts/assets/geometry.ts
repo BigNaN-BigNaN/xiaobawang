@@ -128,8 +128,9 @@ export function workshop(name: string) {
     const path = new T.CatmullRomCurve3(
       points.map(([x, y, z]) => new T.Vector3(x, y, z)),
     );
-    const steps = (points.length - 1) * 5,
-      segments = 9,
+    const miniature = name === "chamber",
+      steps = (points.length - 1) * (miniature ? 3 : 5),
+      segments = miniature ? 6 : 9,
       g = new T.TubeGeometry(path, steps, 1, segments);
     const v = g.attributes.position,
       normal = g.attributes.normal;

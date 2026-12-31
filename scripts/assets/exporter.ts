@@ -26,7 +26,19 @@ export class BladeEmission extends Extension {
   write(ctx: WriterContext) {
     for (const [m, i] of ctx.materialIndexMap) {
       const strength =
-        m.getName() === "ionEdge" ? 2.4 : m.getName() === "giltRune" ? 1.65 : 1;
+        m.getName() === "weakPulse"
+          ? 6
+          : m.getName() === "plasmaCut"
+            ? 3.8
+            : m.getName() === "magmaHeart"
+              ? 3.2
+              : m.getName() === "liquidFire"
+                ? 1.8
+                : m.getName() === "ionEdge"
+                  ? 2.4
+                  : m.getName() === "giltRune"
+                    ? 1.65
+                    : 1;
       if (strength === 1) continue;
       const material = ctx.jsonDoc.json.materials![i];
       material.extensions ??= {};
@@ -79,6 +91,7 @@ export async function save({ parts, doc, buf, name }: Kit, dir: string) {
     if (!t.listParents().some((p) => p.propertyType === "Material"))
       t.dispose();
   const path = dir + "/" + name + ".glb";
-  if (name === "ryu") doc.createExtension(BladeEmission);
+  if (name === "boss_mantis" || name === "ryu" || name === "lava_geyser")
+    doc.createExtension(BladeEmission);
   publish(path, await io.writeBinary(doc));
 }

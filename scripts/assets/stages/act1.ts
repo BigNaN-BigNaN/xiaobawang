@@ -35,190 +35,175 @@ export function stage(k: Kit) {
       creature.setScale([0.18, 0.18, 0.18]);
       const glass = mat("quartz", 0xa4edff, 0, 0.62, "glass")
         .setAlphaMode("BLEND")
-        .setBaseColorFactor([0.42, 0.84, 1, 0.09]);
+        .setBaseColorFactor([0.06, 0.24, 0.28, 0.095]);
       const fluid = mat("serum", 0x2cfbb6, 0, 1, "glass")
         .setAlphaMode("BLEND")
-        .setBaseColorFactor([0.04, 0.73, 0.49, 0.16])
-        .setEmissiveFactor([0, 0.48, 0.41]);
-      lathe(root, glass, 0, 0, 0, 3.52, 6.8, 3.52, 0, 0, 28);
-      lathe(root, fluid, 0, -0.14, 0, 3.34, 6, 3.34, 0, 0, 24);
-      for (const s of sides) {
-        lathe(root, dark, 0, s * 3.59, 0, 4, 0.82, 4, 0, 0, 12);
-        ring(root, steel, 0, s * 3.56, 0, 3.89, 0.11, half);
-        ring(root, light, 0, s * 3.11, 0, 3.52, 0.12, half);
-        for (let i = 0; i < 12; i++) {
-          const a = (i * Math.PI) / 6;
-          const x = 3.87 * Math.sin(a),
-            z = 3.87 * Math.cos(a);
-          const nut = new T.CylinderGeometry(0.147, 0.164, 0.24, 6);
-          nut.rotateX(half).rotateY(a);
-          part(root, brass, nut, x, s * 3.39, z);
-        }
-        for (const t of sides) {
-          lathe(root, dark, s * 3.07, 0, t * 1.96, 0.21, 6.68);
-          lathe(root, steel, s * 3.01, 0, t * 2.12, 0.12, 6.66);
-          for (const y of [-2.86, 2.86])
-            lathe(root, steel, s * 3.07, y, t * 1.96, 0.31, 0.56);
-        }
-        ring(root, dark, 0, s * 3.86, 0, 3.8, 0.12, half);
-        ring(root, light, 0, s * 2.87, 0, 3.29, 0.042, half);
-        tube(root, brass, 0.1, [s * 2, 3.5, -1], [s * 2.6, 1, -1], [0, 0, -1]);
-      }
-      for (let i = 0; i < 17; i++)
-        oval(
-          root,
-          glass,
-          Math.sin(i * 2) * 2.4,
-          i * 0.34 - 2.8,
-          1.7,
-          0.12,
-          0.15,
-          0.12,
-        );
-    }
+        .setBaseColorFactor([0.01, 0.19, 0.15, 0.22])
+        .setEmissiveFactor([0, 0.108, 0.098]);
 
+      lathe(root, glass, 0, 0, 0, 3.19, 6.45, 3.19, 0, 0, 32);
+      // Backlight behind the suspended body, keeping the front pane clear.
+      fluid.setBaseColorFactor([0.01, 0.19, 0.15, 0.59]);
+      part(
+        root,
+        fluid,
+        new T.CylinderGeometry(
+          3.1,
+          3.1,
+          6.2,
+          32,
+          1,
+          true,
+          Math.PI / 2,
+          Math.PI,
+        ),
+        0,
+        0,
+        0,
+      );
+      fluid.setDoubleSided(true);
+      for (const s of sides) {
+        lathe(root, dark, 0, s * 3.49, 0, 4, 0.58, 4, 0, 0, 24);
+        lathe(
+          root,
+          steel,
+          0,
+          s * 3.84,
+          0,
+          s > 0 ? 3.91 : 3.15,
+          0.32,
+          s > 0 ? 3.15 : 3.91,
+          0,
+          0,
+          24,
+        );
+        lathe(
+          root,
+          dark,
+          0,
+          s * 3.15,
+          0,
+          s > 0 ? 3.24 : 3.85,
+          0.38,
+          s > 0 ? 3.85 : 3.24,
+          0,
+          0,
+          24,
+        );
+        ring(root, light, 0, s * 2.97, 0, 3.22, 0.083, half);
+        ring(root, steel, 0, s * 3.31, 0, 3.94, 0.055, half);
+        for (let i = 0; i < 16; i++) {
+          const a = (i * Math.PI) / 8;
+          part(
+            root,
+            brass,
+            new T.BoxGeometry(0.33, 0.34, 0.19).rotateY(a),
+            3.88 * Math.sin(a),
+            s * 3.53,
+            3.88 * Math.cos(a),
+          );
+        }
+        // Narrow curved highlights and recessed pressure struts.
+        lathe(root, steel, s * 3.33, 0, -0.55, 0.12, 6.35);
+        lathe(root, fluid, s * 2.91, 0, 1.32, 0.064, 5.84);
+        tube(
+          root,
+          dark,
+          0.067,
+          [s * 2.32, 3.2, 0],
+          [s * 2.16, 1.1, 0.1],
+          [s * 0.65, 0.78, 0],
+        );
+      }
+      // Bow the lips toward the viewer in the shallow, nearly orthographic lab view.
+      for (const material of [steel, dark, light, brass])
+        for (const g of k.parts.get(root)!.get(material)!) {
+          const v = g.attributes.position;
+          for (let i = 0; i < v.count; i++) {
+            const y = v.getY(i);
+            if (Math.abs(y) > 2.8 && Math.abs(y) < 3.8)
+              v.setY(i, y - (0.19 * v.getZ(i)) / 4);
+          }
+          g.computeVertexNormals();
+        }
+    }
     const { tendon } = k;
-    const hide = mat("carapace", 0x254253, 0.34, 0.91, "cloth"),
-      bone = mat("chitin", 0x90bcb2, 0.41, 0.86, "lacquer"),
-      neural = mat("neuralPulse", 0x16ffc3, 0, 0.67, "energy", 0.85),
-      eye = mat("ocelli", 0xadff48, 0, 0.72, "energy", 1);
+    const hide = mat("carapace", 0x09151e, 0.34, 0.91),
+      bone = mat("chitin", 0x13272d, 0.41, 0.86),
+      neural = mat("neuralPulse", 0x185355, 0, 0.67, "energy", 0.85),
+      eye = mat("ocelli", 0x47bebb, 0, 0.72, "energy", 1);
     const dome = mat("cranialMembrane", 0x5488a4, 0, 0.71, "glass")
       .setAlphaMode("BLEND")
-      .setBaseColorFactor([0.06, 0.36, 0.46, 0.34]);
-    oval(creature, dome, -1.26, 8, 0, 8.32, 3.89, 4.28, -0.37);
-    oval(creature, hide, -1.44, 6.52, 0, 7.72, 2.66, 3.67, -0.33);
-    oval(creature, neural, -2.18, 8.34, 0, 5.87, 2.45, 3.14, -0.36);
-    for (const s of sides) {
-      for (let i = 0; i < 7; i++) {
-        const x = -6.7 + i * 1.44,
-          y = 8.32 - x * 0.36,
-          z = Math.sqrt(1 - (x + 2) ** 2 / 41);
-        tendon(
-          creature,
-          i % 2 ? neural : hide,
-          [x, y + 2.28 * z, 0, 0.23],
-          [x + 0.6, y + 1.66 * z, s * 2.48 * z, 0.45],
-          [x - 0.23, y + 0.28, s * 3.39 * z, 0.34],
-          [x + 0.32, y - 0.94, s * 3.21 * z, 0.19],
-        );
-      }
-      tendon(
-        creature,
-        bone,
-        [-8.66, 10.52, 0, 0.07],
-        [-5, 8.19, 3.4 * s, 0.43],
-        [1.91, 6.38, s * 3.68, 0.76],
-        [5.2, 5.81, s * 2.48, 0.39],
-        [7, 4.08, 0, 0.05],
-      );
-      oval(creature, hide, 4.28, 4.24, s * 1.55, 3.36, 2.33, 1.82, -0.58);
-      for (let i = 0; i < 4; i++) {
-        const x = 2.84 + i * 1.07,
-          y = 5.06 - i * 0.54,
-          z = s * (3.31 - 0.13 * i);
-        oval(creature, dark, x, y, z, 0.85, 0.68, 0.54, -0.34);
-        oval(
-          creature,
-          eye,
-          x + 0.1,
-          y,
-          z + s * 0.38,
-          0.51 - i * 0.05,
-          0.37,
-          0.25,
-          -0.37,
-        );
-      }
-      tendon(
-        creature,
-        bone,
-        [2, 3, s * 2.33, 0.76],
-        [5, 1, s * 2.66, 0.55],
-        [7, 0.76, s * 1.38, 0.33],
-        [8, 2, s * 0.58, 0.028],
-      );
-      for (let i = 0; i < 5; i++)
-        tendon(
-          creature,
-          bone,
-          [4 + i * 0.61, 3.15 - i * 0.16, s * 1.72, 0.27],
-          [4.48 + i * 0.59, 2 - i * 0.24, s * 1.39, 0.018],
-        );
-    }
+      .setBaseColorFactor([0.009, 0.032, 0.04, 0.76]);
+
+    oval(creature, dome, -1.3, 7, 0, 2.93, 3.38, 2.72, 0.4);
+    oval(creature, hide, -1.6, 6.5, 0, 2.55, 2.86, 2.48, 0.4);
     tendon(
       creature,
       hide,
-      [1, 5, 0, 2.22],
-      [-4, 2, 0, 2.54],
-      [-5, -3, 0, 1.87],
-      [-1, -8, 0, 1.26],
-      [4, -10, 0, 0.52],
-      [5, -13, 0, 0.02],
+      [-1, 6, 0, 1.55],
+      [0.4, 3, 0, 3.32],
+      [1, -1, 0, 1.69],
+      [0.2, -3, 0, 2.07],
     );
-    for (let i = 0; i < 10; i++) {
-      const x = -5.6 + 0.179 * (i - 4) ** 2,
-        y = 3 - i * 1.23;
-      oval(
-        creature,
-        bone,
-        x,
-        y,
-        0,
-        1.56 - i * 0.054,
-        0.89,
-        2.17 - i * 0.113,
-        0.16 * (i - 4),
-      );
-      if (i < 7)
-        for (const s of sides) {
-          const z = s * (4.68 - 0.19 * i);
-          tendon(
-            creature,
-            hide,
-            [x, y, 0, 0.97],
-            [-2, y - 0.86, z, 0.64],
-            [2 - i * 0.42, y - 2, z * 0.57, 0.14],
-          );
-          tendon(
-            creature,
-            bone,
-            [x, y + 0.15, 0, 0.62],
-            [-2, y - 0.69, z * 1.06, 0.49],
-            [2.71 - i * 0.51, y - 1.55, z * 0.67, 0.31],
-            [2.16 - i * 0.54, y - 2.51, z * 0.37, 0.016],
-          );
-        }
-    }
     for (const s of sides) {
+      oval(creature, eye, -3, 6, s * 1.84, 0.76, 0.24, 0.34, -0.4);
+      tendon(
+        creature,
+        dark,
+        [s * 8, 13, -2, 0.33],
+        [s * 7, 6, -3, 0.28],
+        [s * 5, 3, -2, 0.41],
+        [s * 2, 3, 0, 0.55],
+      );
       tendon(
         creature,
         hide,
-        [-3, 2, s * 2.6, 1.56],
-        [s * 7, -2, s * 4, 1.12],
-        [s * 8, -6, s * 4, 0.63],
-        [s * 5, -8, s * 5, 0.9],
+        [0, 3, 0, 1.8],
+        [s * 4, 3 - s, s, 1.45],
+        [s * 6, -1 - s, 2 * s, 0.86],
+        [s * 7, -6 - s, 2 * s, 0.57],
       );
-      for (let i = 0; i < 3; i++)
+      for (let i = 0; i < 3; i++) {
         tendon(
           creature,
           bone,
-          [s * 5, -8, s * 5, 0.47],
-          [s * (4 + i), -9, s * (4 + i), 0.29],
-          [2 * s, -10 + i * 0.52, s * 5, 0.02],
+          [s * 7, -6 - s, 2 * s, 0.46],
+          [s * (6 + i), -7 - s, i * s, 0.29],
+          [s * (5 + i), -9 - s + i * 0.4, i * s, 0.04],
         );
-      for (let i = 0; i < 3; i++) {
-        const z = (i - 1) * 3.2;
         tendon(
           creature,
-          i === 1 ? bone : hide,
-          [-2, -6, z * 0.3, 1.13],
-          [s * (4 + i), -7 - i, z, 0.82],
-          [s * (8 - i), -11, z, 0.45],
-          [s * (5 - i * 2), -14 + i, z * 0.48, 0.23],
-          [s * (2 - i * 3), -12 + i, z * 0.69, 0.014],
+          bone,
+          [s * 3, 4 - i * 1.4, 0, 0.53],
+          [s * 2, 3 - i * 1.4, 2.4, 0.54],
+          [0, 2 - i * 1.4, 2.7, 0.18],
         );
       }
+      tendon(
+        creature,
+        hide,
+        [s, -3, 0, 1.5],
+        [s * 2.6, -6 + s, s, 1.21],
+        [s * 2 - 1, -9 + s, 2 * s, 0.76],
+        [s * 3, -13 + s, s, 0.55],
+        [s * 3 - 1, -15 + s, s, 0.11],
+      );
+      tendon(
+        creature,
+        bone,
+        [s * 2, -4, 0, 0.67],
+        [s * 3, -6 + s, s, 0.8],
+        [s * 2 - 1, -9 + s, 2 * s, 0.31],
+      );
     }
+    tendon(
+      creature,
+      neural,
+      [1, 5, 2, 0.25],
+      [0, 2, 3, 0.32],
+      [0.6, -2, 2, 0.11],
+    );
     // Fit both variants into the original free-floating specimen envelope.
     const pieces = [...k.parts.get(creature)!.values()].flat();
     const box = new T.Box3();
@@ -226,13 +211,15 @@ export function stage(k: Kit) {
       g.computeBoundingBox();
       box.union(g.boundingBox!);
     }
-    const fit = new T.Vector3(18.814299, 26.338751, 10.6).divide(
-      box.getSize(new T.Vector3()),
-    );
+    const fit = new T.Vector3(
+      18.814298629760742,
+      26.3387508392334,
+      10.600000381469727,
+    ).divide(box.getSize(new T.Vector3()));
     for (const g of pieces)
       g.translate(-box.min.x, -box.min.y, -box.min.z)
         .scale(fit.x, fit.y, fit.z)
-        .translate(-9.485347, -14.42358, -5);
+        .translate(-9.485346794128418, -14.423580169677734, -5);
   } else if (name === "fg_truss") {
     for (const s of sides) {
       plate(root, dark, 0, s * 6, 0, 96, 2, 6);
@@ -277,64 +264,142 @@ export function stage(k: Kit) {
         ],
         6,
       );
+
+      dark.setBaseColorFactor([0.021, 0.036, 0.056, 1]).setRoughnessFactor(0.7);
+      steel
+        .setBaseColorFactor([0.14, 0.42, 0.55, 1])
+        .setEmissiveFactor([0.02, 0.22, 0.29]);
+      hot.setEmissiveFactor([1, 0.014, 0.009]);
+      for (const t of sides) {
+        shell(
+          leaf,
+          dark,
+          0,
+          0,
+          3.6,
+          [
+            [-11 * s, 3 * t],
+            [4 * s, 3 * t],
+            [12 * s, 11 * t],
+            [12 * s, 30 * t],
+            [-5 * s, 30 * t],
+            [-11 * s, 24 * t],
+          ],
+          1.5,
+        );
+        shell(
+          leaf,
+          steel,
+          0,
+          0,
+          3.4,
+          [
+            [-12 * s, 6 * t],
+            [-11 * s, 6 * t],
+            [-11 * s, 24 * t],
+            [-6 * s, 29 * t],
+            [-12 * s, 25 * t],
+          ],
+          0.4,
+        );
+        for (let i = 0; i < 3; i++)
+          plate(
+            leaf,
+            dark,
+            s * (2 + i * 3),
+            t * 18,
+            4.1,
+            1.3,
+            12,
+            0.8,
+            -s * t * 0.29,
+          );
+      }
       shell(
         leaf,
-        steel,
+        dark,
         0,
         0,
-        3,
+        3.7,
         [
-          [-10, -22],
-          [3, -25],
-          [11, -16],
-          [11, 18],
-          [2, 25],
-          [-10, 21],
+          [-13 * s, -5],
+          [-4 * s, -5],
+          [3 * s, 0],
+          [-4 * s, 5],
+          [-13 * s, 5],
         ],
-        1.4,
+        1.35,
       );
-      plate(leaf, hot, -12 * s, 0, 4, 1, 40, 1);
-      for (let i = -2; i <= 2; i++)
-        plate(leaf, dark, 0, i * 6, 4, 16, 2, 1, 0.42 * s);
+      plate(leaf, hot, -10 * s, 0, 4.25, 1.4, 6, 0.5);
+      plate(leaf, steel, -4 * s, 0, 4.24, 6, 0.54, 0.5);
     }
   } else if (name === "boss_arena_act1") {
-    plate(root, mat("abyss", 0x101a34, 0.2, 1), 0, 0, -56, 300, 240, 4);
-    for (let i = 0; i < 4; i++) {
-      ring(root, dark, 0, -28, -42 + i * 8, 93 + i * 14, 5);
-      ring(root, i % 2 ? hot : light, 0, -28, -37 + i * 8, 93 + i * 14, 0.75);
-    }
-    for (const s of sides)
+    plate(root, mat("abyss", 0x101925, 0.23, 1), 0, -24, -56, 300, 288, 4);
+    for (const s of sides) {
       for (const x of [94, 124]) {
         lathe(root, dark, s * x, 0, 0, 10, 224);
-        for (let j = -90; j <= 90; j += 20) {
-          lathe(root, steel, s * x, j, 0, 11, 4);
-          lathe(root, s > 0 ? hot : light, s * x, j + 4, 0, 10.6, 2);
-        }
+        for (const y of [-87, -23, 47, 89])
+          lathe(root, steel, s * x, y, 0, 11, 4);
+        plate(root, hot, s * x, 46, 10, 2, 3, 1);
       }
+      for (const z of [-44, -19]) {
+        plate(root, dark, s * 83, 3, z, 8, 106, 7);
+        plate(root, steel, s * 62, 69, z, 7, 59, 6, s * 0.81);
+        plate(root, dark, s * 21, 89, z, 43, 8, 8);
+      }
+
+      plate(root, dark, s * 21, 74, -36, 43, 3, 6);
+      plate(root, steel, s * 21, 68, -43, 42, 1.8, 3);
+      if (s === 1) {
+        // Recess one oblique clerestory below the HUD behind the lintel.
+        plate(root, dark, 9, 70, -50, 27, 12, 3, -0.29);
+        shell(
+          root,
+          light,
+          9,
+          70,
+          -47,
+          [
+            [-10, 2],
+            [9, -3],
+            [11, -1],
+            [-7, 4],
+          ],
+          0.36,
+        );
+        plate(root, steel, 9, 68.95, -46, 24, 1.3, 1, -0.28);
+      }
+      tube(
+        root,
+        dark,
+        1.2,
+        [s * 114, 98, -8],
+        [s * 76, 62, -8],
+        [s * 35, 78, -8],
+        [s * 19, 97, -8],
+      );
+      tube(
+        root,
+        steel,
+        0.6,
+        [s * 88, 87, -6],
+        [s * 59, 59, -6],
+        [s * 27, 86, -6],
+      );
+    }
   } else if (name === "floor_deck") {
-    plate(
-      root,
-      mat("caution", 0xffffff, 0.6, 1, "warning"),
-      0,
-      -3.4,
-      11.51,
-      32,
-      3,
-      0.18,
-    );
+    const wet = mat("caution", 0x293645, 0.87, 0.42);
+    plate(root, steel, 0, -0.65, 0, 32, 1.3, 23, 0, 0.23);
+    plate(root, wet, 0, -0.09, 0, 31.91, 0.32, 21, 0, 0.09);
+    plate(root, dark, 0, -3, 0, 32, 5, 22);
     plate(root, rock, 0, -17, 0, 31.9, 27, 18, 0, 1);
-    plate(root, dark, 0, -3, 0, 32, 6, 22);
-    plate(root, steel, 0, -0.65, 0, 32, 1.3, 23);
-    for (let i = -14; i < 16; i += 4) {
-      plate(root, brass, i, -3.4, 11, 1.8, 3, 0.6, 0.52);
-      plate(root, dark, i, -0.1, 0, 0.9, 0.5, 16, 0.05);
+    for (let x = -14; x < 16; x += 2)
+      plate(root, dark, x, 0.04, -7, 0.53, 0.2393668, 4, 0, 0.08);
+    for (const y of [-7, -24]) {
+      plate(root, brass, 0, y, 10, 32, 2, 3);
+      for (const x of [-12, 12]) bolt(root, x, y, 11.6, 0.65);
     }
-    for (const s of sides) {
-      plate(root, dark, 0, -17 + s * 8, 10, 32, 2, 3);
-      for (const x of [-12, 0, 12]) bolt(root, x, -17 + s * 8, 11.6, 0.85);
-      plate(root, rock, s * 8, -17, 9, 15.6, 12, 3, 0, 1);
-      plate(root, rust, s * 8, -17, 11, 2, 15, 2, s * 0.7);
-    }
+    for (const x of [-13, 13]) plate(root, rust, x, -15, 10, 2, 23, 4);
   } else if (name === "steel_girder") {
     for (const s of sides) {
       plate(root, rust, s * 14, 0, 0, 3.8, 32, 7);
@@ -392,7 +457,7 @@ export function stage(k: Kit) {
       0.27,
     );
   } else if (name === "wall_block") {
-    const alloy = mat("blueSteel", 0x405368, 0.79, 0.99);
+    const alloy = mat("blueSteel", 0x232d39, 0.79, 0.99);
     plate(root, dark, 0, 0, 0, 15.98, 7.98, 4.88, 0, 0.28);
     shell(
       root,
@@ -431,28 +496,54 @@ export function stage(k: Kit) {
     const city = joint(root, "windows", 0, 0, -28),
       wire = joint(root, "fence"),
       duct = joint(root, "ducts", 0, 0, -14);
-    const dusk = mat("night", 0x112037, 0.25, 1),
-      dim = mat("lab", 0x317788, 0.12, 1, "metal", 0.36);
-    plate(city, dusk, 0, 0, 0, 128, 224, 6);
-    for (let i = -54; i < 64; i += 22) {
-      const h = 110 + Math.sin(i) * 56;
-      plate(city, dark, i, h / 2 - 110, 5, 20, h, 5);
-      lathe(duct, dusk, i, 0, 0, 3, 220);
-      for (let j = -95; j < h - 110; j += 18) {
-        for (let k = 0; k < 3; k++)
-          if ((i + j + k) % 4)
-            plate(city, dim, i + 4 + k * 2.18, j, 8, 1, 2, 1);
-        lathe(duct, dark, i, j, 0, 3.45, 1);
+
+    const dusk = mat("night", 0x11192d, 0.28, 0.94),
+      dim = mat("lab", 0x438899, 0.24, 0.72, "metal", 0.32);
+    dark.setBaseColorFactor([0.018, 0.031, 0.052, 1]).setRoughnessFactor(0.79);
+    const bar = (
+      p: typeof root,
+      m: typeof dark,
+      x: number,
+      y: number,
+      z: number,
+      w: number,
+      h: number,
+      d: number,
+      a = 0,
+    ) => part(p, m, new T.BoxGeometry(w, h, d), x, y, z, a);
+    bar(city, dusk, 0, 0, 0, 128, 224, 6);
+    for (const x of [-44, 19]) {
+      for (const y of [-70, 14, 82]) {
+        bar(city, dark, x, y, 6, 30, 47, 5);
+        bar(city, dusk, x, y, 9, 26, 41, 3);
+        for (let i = -3; i <= 3; i++)
+          part(
+            city,
+            dark,
+            new T.BoxGeometry(24, 3, 4).rotateX(-0.55),
+            x,
+            y + i * 5,
+            11,
+          );
+        bar(city, dim, x, y + 20, 11, 21, 0.8, 1);
       }
     }
-    for (const x of [-48, 0, 48]) {
-      plate(wire, dark, x, 0, 0, 8, 224, 6);
-      plate(wire, dim, x, 0, 3, 1, 222, 0.6);
-      for (const y of [-72, 0, 72]) {
-        plate(wire, dark, x, y, 4, 19, 15, 4);
-        for (let j = 0; j < 4; j++)
-          plate(wire, dim, x - 3, y + j * 2 - 3, 6, 9 - j, 0.6, 0.6);
-        plate(wire, hot, x + 5, y + 2, 6, 1, 2, 0.5);
+    for (const x of [-60, -27, -19, 38, 44, 61]) {
+      const r = x === -19 ? 4 : 2;
+      lathe(duct, dark, x, 0, 0, r, 224, r, 0, 0, 8);
+      for (const y of [-87, -24, 46, 92])
+        lathe(duct, dusk, x, y, 0, r + 1, 4, r + 1, 0, 0, 8);
+    }
+    for (const x of [-8, 55]) {
+      bar(wire, dark, x, 0, 0, 10, 224, 6);
+      bar(wire, dusk, x, 0, 3, 6, 224, 2);
+      for (const y of [-75, 0, 75]) {
+        for (const t of sides)
+          bar(wire, dark, x - 23, y + 15 * t, -3, 53, 4, 5, t * 0.62);
+        bar(wire, dark, x, y, 4, 22, 12, 4);
+        bar(wire, hot, x + 6, y, 6, 1, 2, 0.6);
+        bar(wire, dim, x - 2, y, 6, 9, 1, 0.6);
+        bar(wire, dim, x - 2, y + 24, 4, 1, 26, 0.5);
       }
     }
   } else {

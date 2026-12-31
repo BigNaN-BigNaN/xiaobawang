@@ -1,4 +1,6 @@
-﻿import type { Kit } from "./geometry";
+import * as T from "three";
+import { fitEnvelope } from "./envelope";
+import type { Kit } from "./geometry";
 export function effect(k: Kit) {
   const {
     name,
@@ -31,34 +33,53 @@ export function effect(k: Kit) {
   const fire = mat("solar", 0xffad19, 0.17, 0.8, "energy", 1);
   if (name === "container" || name === "pickup_orb") {
     const r = joint(root, "runes");
-    oval(root, pink, 0, 0, 0, 4, 4, 4);
-    ring(r, brass, 0, 0, 0, 6, 0.44);
-    for (let i = 0; i < 12; i++) {
-      const a = (Math.PI * i) / 6;
+
+    const capsule = name === "container";
+    brass.setBaseColorFactor([0.055, 0.094, 0.15, 1]).setRoughnessFactor(0.57);
+    pink.setEmissiveFactor([0.63, 0.028, 0.81]);
+    k.part(root, pink, new T.OctahedronGeometry(4), 0, 0, 0);
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      shell(
+        r,
+        brass,
+        0,
+        0,
+        0,
+        [
+          [4, -2],
+          [6, -2],
+          [7, 1],
+          [5, 3],
+          [4, 1],
+        ],
+        2,
+        a,
+      );
       shell(
         r,
         light,
-        6 * Math.cos(a),
-        6 * Math.sin(a),
-        0.48,
+        0,
+        0,
+        1.12,
         [
-          [-0.7, 0.2],
-          [0.74, 0.56],
-          [0.38, -0.24],
-          [-0.51, -0.49],
+          [5, -1.8],
+          [6, 0.8],
+          [5, 2],
+          [5.3, 0.8],
         ],
-        0.2,
+        0.36,
         a,
       );
     }
-    if (name === "container")
+    if (capsule)
       for (const s of sides) {
-        lathe(root, dark, 0, s * 4, 0, 5.5, 1.5, 5, 0, 0, 8);
-        ring(root, light, 0, s * 3, 0, 4.73, 0.27, half);
-        lathe(root, brass, 0, s * 5, 0, 4, 0.65, 4, 0, 0, 8);
+        lathe(root, dark, 0, s * 4, 0, 5, 1.8, 5, 0, 0, 8);
+        lathe(root, light, 0, s * 3, 0, 4.4, 0.45, 4.4, 0, 0, 8);
+        lathe(root, brass, 0, s * 5, 0, 3.6, 0.8, 3.6, 0, 0, 8);
       }
   } else if (name === "ninpo_fire_dragon") {
-    oval(root, hot, 0, 0, 0, 5, 4.6, 4);
+    k.part(root, hot, new T.OctahedronGeometry(4), 0, 0, 0);
     for (const s of sides) {
       shell(
         root,
@@ -95,8 +116,32 @@ export function effect(k: Kit) {
         ],
         1.7,
       );
-      oval(root, dark, 2, 1, s * 3.21, 2, 0.84, 0.33, -0.36);
-      oval(root, light, 2, 1, s * 3.56, 1, 0.32, 0.18, -0.36);
+      shell(
+        root,
+        dark,
+        2,
+        1,
+        s * 3.2,
+        [
+          [-3, 2],
+          [3, 0],
+          [1, -1],
+        ],
+        0.6,
+      );
+      shell(
+        root,
+        light,
+        2,
+        1,
+        s * 3.6,
+        [
+          [-1, 1],
+          [2, 0],
+          [1, -0.6],
+        ],
+        0.3,
+      );
       for (let i = 0; i < 4; i++)
         lathe(root, steel, 4 + i, -1.37, s * 2, 0.04, 1.4, 0.43);
       tube(
@@ -110,6 +155,24 @@ export function effect(k: Kit) {
       );
     }
   } else if (name === "ninpo_vacuum") {
+    shell(
+      root,
+      steel,
+      0,
+      0,
+      0,
+      [
+        [-9, 14],
+        [3, 10],
+        [7, 2],
+        [4, -7],
+        [-7, -13],
+        [2, -5],
+        [4, 2],
+        [1, 8],
+      ],
+      0.45,
+    );
     for (let i = 0; i < 3; i++)
       tube(
         root,
@@ -124,11 +187,48 @@ export function effect(k: Kit) {
   } else {
     const wheel = name.endsWith("wheel"),
       wind = name.endsWith("windmill");
-    ring(root, wheel ? hot : dark, 0, 0, 0, wheel ? 9 : 2, wheel ? 1 : 0.77);
+    if (!wheel)
+      steel.setRoughnessFactor(0.57).setBaseColorFactor([0.32, 0.54, 0.73, 1]);
+    k.part(
+      root,
+      wheel ? hot : dark,
+      new T.TorusGeometry(wheel ? 9 : 2, wheel ? 1 : 0.77, 4, wheel ? 12 : 8),
+      0,
+      0,
+      0,
+    );
     ring(root, wheel ? fire : brass, 0, 0, 0.53, wheel ? 8 : 2, 0.25);
     const count = wheel ? 12 : wind ? 3 : 4;
     for (let i = 0; i < count; i++) {
       const a = (i * 2 * Math.PI) / count;
+      shell(
+        root,
+        wheel ? hot : brass,
+        0,
+        0,
+        0.34,
+        wheel
+          ? [
+              [9, 0],
+              [11, 3],
+              [10, 7],
+              [9, 4],
+            ]
+          : wind
+            ? [
+                [2, 0],
+                [9, -2],
+                [10, 2],
+                [8, -1],
+              ]
+            : [
+                [2, 0],
+                [5, -1.5],
+                [3, 0],
+              ],
+        0.19,
+        a,
+      );
       shell(
         root,
         wheel ? fire : steel,
@@ -162,4 +262,5 @@ export function effect(k: Kit) {
       );
     }
   }
+  fitEnvelope(k);
 }

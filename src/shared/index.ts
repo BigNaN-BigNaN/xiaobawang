@@ -88,6 +88,7 @@ export type Action =
   | "hurt"
   | "unknown";
 export interface Actor {
+  hitFlash?: number;
   x: number;
   y: number;
   worldX: number;
@@ -103,7 +104,7 @@ export interface Actor {
 export interface Hero extends Actor {
   maxHp: number;
   swordLevel: 1 | 2;
-  ninpoType: NinpoType;
+  ninpoType: NinpoType | "fire_up";
   wallSide?: -1 | 0 | 1;
   action: Action;
   slashFrame: number;
@@ -144,6 +145,10 @@ export interface Tile {
   semantic: Semantic;
 }
 export interface FrameEvent {
+  /** NES screen pixel at the target pivot, including the HUD offset. */
+  x?: number;
+  y?: number;
+  kind?: string;
   type:
     | "slash"
     | "hit"
@@ -218,7 +223,26 @@ export interface HudState {
   swordLevel: 1 | 2;
   unverified?: (keyof Omit<HudState, "unverified">)[];
 }
+export type VisualResetReason =
+  | "reset"
+  | "restore"
+  | "warp"
+  | "seek"
+  | "stage_change"
+  | "cartridge_change";
+
+/** Visible top edge in NES screen pixels. Both endpoints are inclusive. */
+export interface PlatformSurface {
+  id: string;
+  x0: number;
+  x1: number;
+  y: number;
+  layer: "primary_floor" | "upper_bridge" | "ledge" | "dry_platform";
+  materialHint?: "steel" | "stone" | "sand" | "lava_deck";
+}
+
 export interface RemasterFrameState {
+  surfaces?: PlatformSurface[];
   stageId: string;
   section: string | null;
   theme: Theme;

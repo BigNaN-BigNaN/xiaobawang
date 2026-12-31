@@ -10,7 +10,7 @@ it("enters lab rooms and seven chapter starts through controller input and resto
   const c = await createCore(await loadCartridge(readFileSync(localPath)));
   const adapter = adapterFor(NG3)!;
   expect(WARP_PRESETS.filter((p) => p.isBoss)).toHaveLength(9);
-  await expect(warpToPreset(c, "2-3")).rejects.toThrow();
+  await expect(warpToPreset(c, "4-3")).rejects.toThrow();
   expect(c.frame).toBe(0);
   for (const p of WARP_PRESETS.filter((p) => canWarp(p.id))) {
     const start = performance.now();
@@ -21,12 +21,21 @@ it("enters lab rooms and seven chapter starts through controller input and resto
     expect(s.act).toBe(p.act);
     expect(s.substage).toBe(p.substage);
     expect(s.presentationMode).toBe("stage3d");
-    if (p.act === 1) {
+    if (p.act <= 3) {
       expect(s.stageId).toBe(p.id);
       expect(s.playfield.some((t) => t.semantic === "unknown")).toBe(false);
     }
     if (p.isBoss) {
-      expect(s.boss).toMatchObject({ hp: 16, maxHp: 16, id: "boss_mantis" });
+      expect(s.boss).toMatchObject({
+        hp: 16,
+        maxHp: 16,
+        id:
+          p.act === 1
+            ? "boss_mantis"
+            : p.act === 2
+              ? "boss_night_diver"
+              : "boss_beetle",
+      });
       expect(s.boss?.parts?.[0].oamIndices.length).toBeGreaterThan(5);
     }
     const hash = await c.hash(),
@@ -51,4 +60,4 @@ it("enters lab rooms and seven chapter starts through controller input and resto
       warm.toFixed(1),
     );
   }
-}, 180000);
+}, 420000);
